@@ -16,12 +16,12 @@ Needs Node 24.15+ and pnpm 12. The backend also needs Go 1.27+.
 pnpm install
 pnpm dev                    # web app on http://localhost:3000
 
-cd backend && go run .      # API on http://localhost:8080; only payments need it
+pnpm dev:api                # API on http://localhost:8080; only payments need it
 ```
 
-Payments are off by default, and downloads are then free. To turn them on, set the values in
-`backend/.env.example` in the API's environment, and `NEXT_PUBLIC_API_URL` in
-`frontend/web/.env.local`. The API does not read `.env` files itself.
+`pnpm dev:api` reads `backend/.env`; copy it from `backend/.env.example` first. Payments are off by
+default, and downloads are then free. To turn them on, set the key and the price in `backend/.env`,
+and `NEXT_PUBLIC_API_URL` in `frontend/web/.env.local`. Git ignores both files.
 
 ## Check it
 

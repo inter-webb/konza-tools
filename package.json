@@ -5,6 +5,7 @@
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "dev": "turbo run dev",
+    "dev:api": "cd backend && node --env-file=.env -e \"process.exit(require('child_process').spawnSync('go', ['run', '.'], { stdio: 'inherit' }).status ?? 1)\"",
     "build": "turbo run build",
     "lint": "turbo run lint",
     "type-check": "turbo run type-check",
