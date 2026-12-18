@@ -1,0 +1,16 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "globalDependencies": ["pnpm-workspace.yaml", "pnpm-lock.yaml"],
+  "tasks": {
+    "build": {
+      "env": ["NEXT_PUBLIC_*"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "lint": {},
+    "type-check": {},
+    "test:run": {},
+    "test:coverage": { "outputs": ["coverage/**"] },
+    "dev": { "cache": false, "persistent": true }
+  }
+}

@@ -1,7 +1,35 @@
-Dockerfile
-.dockerignore
-node_modules
-npm-debug.log
-README.md
-.next
-.git
+node_modules/
+.pnpm-store/
+.turbo/
+
+# pnpm is the package manager
+package-lock.json
+yarn.lock
+bun.lock
+
+# builds and reports
+.next/
+coverage/
+coverage.out
+*.tsbuildinfo
+next-env.d.ts
+backend/bin/
+backend/tmp/
+*.exe
+*.log
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# local tools
+.vscode/
+.vercel/
+.claude/
+CLAUDE.md
+.DS_Store
+
+.git/
+docs/

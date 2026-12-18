@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* HeroUI theme variables: https://heroui.com/docs/react/getting-started/theming */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --accent: oklch(0.205 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --accent: oklch(0.985 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.708 0 0);
+  --border: oklch(0.269 0 0);
+}
+
+/* shadcn color names, mapped onto the HeroUI variables */
+@theme inline {
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-primary-light: #9dc4ff;
+  --color-primary-50: #f0f6ff;
+  --color-primary-100: #e1edff;
+  --color-primary-200: #bbd6ff;
+  --color-primary-300: #9dc4ff;
+  --color-primary-400: #3b81e1;
+  --color-primary-500: #1b64ce;
+  --color-primary-600: #175abc;
+  --color-primary-700: #1551a9;
+  --color-primary-800: #10438d;
+  --color-primary-900: #071e40;
+  --color-secondary: var(--default);
+  --color-secondary-foreground: var(--default-foreground);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--danger-foreground);
+  --color-popover: var(--overlay);
+  --color-popover-foreground: var(--overlay-foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--surface-foreground);
+  --color-input: var(--border);
+  --color-ring: var(--focus);
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Tailwind v4 no longer sets this */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    /* background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /></svg>"); */
+    background-image: url("data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg'fill='none'viewBox='0 0 24 24'stroke-width='1.5'stroke='currentColor'class='size-6'><path stroke-linecap='round'stroke-linejoin='round'd='m19.5 8.25-7.5 7.5-7.5-7.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position-x: 100%;
+    /* background-position-y: 5px; */
+    padding-right: 2rem;
+  }
+}
+
+@layer utilities {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"] {
+    -webkit-appearance: none; /* IE and Edge */
+    -moz-appearance: textfield; /* Firefox */
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  /* BACKGROUND */
+  ::-webkit-scrollbar {
+    width: 8px;
+    /* background: #ecedf0; */
+    background: #f5f5f5;
+    border-radius: 5px;
+    height: 6px;
+  }
+
+  /* SCROLL-THUMB */
+  ::-webkit-scrollbar-thumb {
+    width: 8px;
+    height: 2px;
+    background-color: #bcc2d2;
+    border-radius: 3px;
+  }
+
+  /* CODE JSON SNIPPETS */
+
+  .black-gradient {
+    background: linear-gradient(90deg, #000000 0%, #333333 100%);
+  }
+
+  .dark-gradient {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #333333 100%);
+  }
+
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
+
+@layer base {
+  /* Fix animation speed issues - separate transition and animation properties */
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms; /* Default faster speed */
+  }
+
+  /* Override slow animations */
+  .duration-300 {
+    transition-duration: 200ms !important; /* Faster than original 300ms */
+    animation-duration: 200ms !important;
+  }
+
+  .duration-200 {
+    transition-duration: 150ms !important; /* Faster than original 200ms */
+    animation-duration: 150ms !important;
+  }
+
+  /* Fix specific slow animations */
+  .animate-bounce {
+    animation-duration: 800ms !important; /* Faster bounce */
+  }
+
+  .animate-pulse {
+    animation-duration: 1.5s !important; /* Faster pulse for general use */
+  }
+
+  /* Slower pulse specifically for skeleton loaders */
+  .animate-pulse-slow {
+    animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-spin {
+    animation-duration: 800ms !important; /* Faster spin */
+  }
+}

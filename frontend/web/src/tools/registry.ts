@@ -1,0 +1,163 @@
+/**
+ * Every tool in the app. The home page, sidebar and tool finder all read this
+ * list, so a tool is added or changed here once.
+ *
+ * `id` is also the tool's folder (src/tools/<id>) and its URL (/<id>).
+ * Only `ready` tools are linked. A tool is `ready` when its Screen, Real
+ * result, Download and Tests boxes are ticked in docs/TOOLS.md.
+ */
+export type ToolStatus = 'ready' | 'building' | 'planned';
+
+export const categories = [
+  { id: 'image', name: 'Image' },
+  { id: 'pdf', name: 'PDF' },
+  { id: 'documents', name: 'Documents' },
+  { id: 'business', name: 'Business' },
+] as const;
+
+export type Tool = {
+  id: string;
+  name: string;
+  description: string;
+  category: (typeof categories)[number]['id'];
+  status: ToolStatus;
+  /** Extra words people may type in the tool finder. */
+  keywords: string[];
+};
+
+export const tools: Tool[] = [
+  {
+    id: 'invoice',
+    name: 'Invoices & Receipts',
+    description: 'Make an invoice, quotation or receipt as a PDF',
+    category: 'business',
+    status: 'planned',
+    keywords: ['quotation', 'quote', 'bill'],
+  },
+  {
+    id: 'materials-estimator',
+    name: 'Building Materials Estimator',
+    description: 'Work out blocks, cement and sand for a building job',
+    category: 'business',
+    status: 'planned',
+    keywords: ['cement', 'blocks', 'construction'],
+  },
+  {
+    id: 'cv-builder',
+    name: 'CV & Cover Letter',
+    description: 'Fill in a form and download a ready CV',
+    category: 'documents',
+    status: 'planned',
+    keywords: ['resume', 'job'],
+  },
+  {
+    id: 'passport-photo',
+    name: 'Passport & ID Photos',
+    description: 'Crop a photo to size and lay it out for printing',
+    category: 'documents',
+    status: 'planned',
+    keywords: ['visa', 'id'],
+  },
+  {
+    id: 'pdf-merge',
+    name: 'PDF Merge',
+    description: 'Combine several PDF files into one',
+    category: 'pdf',
+    status: 'building',
+    keywords: ['combine', 'join'],
+  },
+  {
+    id: 'pdf-split',
+    name: 'PDF Split',
+    description: 'Take pages out of a PDF or cut it into parts',
+    category: 'pdf',
+    status: 'planned',
+    keywords: ['extract', 'pages', 'separate'],
+  },
+  {
+    id: 'pdf-compress',
+    name: 'PDF Compress',
+    description: 'Make a PDF smaller so it is easier to send',
+    category: 'pdf',
+    status: 'building',
+    keywords: ['smaller', 'reduce', 'size'],
+  },
+  {
+    id: 'pdf-convert',
+    name: 'PDF Convert',
+    description: 'Turn images into a PDF, and PDF pages into images',
+    category: 'pdf',
+    status: 'building',
+    keywords: ['word', 'docx', 'jpg'],
+  },
+  {
+    id: 'image-compress',
+    name: 'Image Compress',
+    description: 'Make photos smaller for web, email and WhatsApp',
+    category: 'image',
+    status: 'ready',
+    keywords: ['photo', 'picture', 'smaller', 'reduce', 'size', 'webp'],
+  },
+  {
+    id: 'image-resize',
+    name: 'Image Resize',
+    description: 'Change the width and height of a picture',
+    category: 'image',
+    status: 'planned',
+    keywords: ['photo', 'crop', 'dimensions'],
+  },
+  {
+    id: 'image-convert',
+    name: 'Image Convert',
+    description: 'Switch a picture between JPEG, PNG and WebP',
+    category: 'image',
+    status: 'planned',
+    keywords: ['photo', 'format', 'jpg'],
+  },
+  {
+    id: 'background-removal',
+    name: 'Background Removal',
+    description: 'Cut the background out of a photo',
+    category: 'image',
+    status: 'building',
+    keywords: ['photo', 'transparent', 'remove'],
+  },
+  {
+    id: 'text-extractor',
+    name: 'Text Extractor',
+    description: 'Copy the text out of a scan or photo',
+    category: 'documents',
+    status: 'planned',
+    keywords: ['ocr', 'scan'],
+  },
+  {
+    id: 'qr-code',
+    name: 'QR Code',
+    description: 'Make a QR code for a link or text',
+    category: 'business',
+    status: 'planned',
+    keywords: ['link', 'barcode'],
+  },
+];
+
+/** Tools matching any word of the question, best match first. */
+export function findTools(question: string): Tool[] {
+  const words = question.toLowerCase().match(/[a-z]{2,}/g) ?? [];
+
+  return tools
+    .map((tool) => {
+      const terms = [
+        ...tool.name.toLowerCase().split(/\W+/),
+        ...tool.keywords,
+      ].filter(Boolean);
+      // "images" and "image" should both match
+      const score = words.filter((word) =>
+        terms.some((term) => word === term || word === `${term}s`),
+      ).length;
+
+      return { tool, score };
+    })
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ tool }) => tool);
+}

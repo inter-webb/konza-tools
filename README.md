@@ -1,28 +1,55 @@
 # Konza
 
-Pay-per-use tools for Zambia. Sort it. Pay only when you use it.
+A toolbox for everyday jobs, made for phones first. Sort it. Pay only when you use it.
 
-## Setup
+- **No accounts.** Open a tool, use it, go.
+- **Nothing is kept.** Files are handled in the browser's memory and are gone when the page closes.
+- **No server unless a job needs one.**
 
-Requires Node 20.9+ and [Bun](https://bun.sh).
+Which tools work today, and how far the rest are: [docs/TOOLS.md](docs/TOOLS.md).
+
+## Run it
+
+Needs Node 24.15+ and pnpm 12. The backend also needs Go 1.27+.
 
 ```bash
-bun install
-bun run dev
+pnpm install
+pnpm dev                    # web app on http://localhost:3000
+
+cd backend && go run .      # API on http://localhost:8080; no tool needs it yet
 ```
 
-Set `AUTH_SECRET` (at least 32 characters) in `.env.local`. `docker compose up` reads it from the environment or a `.env` file.
+## Check it
 
-## Scripts
+```bash
+pnpm lint
+pnpm type-check
+pnpm build
+pnpm test:coverage          # fails under 85%
 
-- `bun run dev`: development server
-- `bun run build`: production build
-- `bun run lint`: ESLint
-- `bun run type-check`: TypeScript
-- `bun run format`: Prettier
+cd backend
+go test ./... -coverpkg=./... -coverprofile=coverage.out
+bash ../tools/check-go-coverage.sh 85
+```
 
-## Stack
+## Layout
 
-Next.js 16, React 19, TypeScript 6, Tailwind CSS 4 and HeroUI 3.
+```
+konza/
+├── frontend/web/src/
+│   ├── tools/            one folder per tool, plus registry.ts, the list of all tools
+│   ├── app/(tools)/      one page per tool
+│   ├── components/       shared UI: ui/, layout/, tools/
+│   ├── lib/              shared helpers
+│   └── __tests__/        all tests
+├── backend/              stateless Go API: config/, handlers/, routes/
+├── docs/                 tool checklist, architecture, conventions
+└── tools/                repo scripts (not the user-facing tools)
+```
 
-Theme colors live in `src/app/globals.css`.
+## Docs
+
+- [Tool checklist](docs/TOOLS.md)
+- [How the system works](docs/architecture/00-system.md)
+- [Conventions and adding a tool](docs/development/00-conventions.md)
+- [Handoff](HANDOFF.md)
