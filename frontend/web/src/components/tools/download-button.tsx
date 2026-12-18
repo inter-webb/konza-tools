@@ -2,6 +2,7 @@
 
 import { Download } from 'lucide-react';
 
+import { ShortName } from '@/components/tools/short-name';
 import { Button } from '@/components/ui/button';
 import { downloadBlob } from '@/lib/files';
 import { forgetReference } from '@/lib/payments';
@@ -17,9 +18,8 @@ export function DownloadButton({ blob, name }: { blob: Blob; name: string }) {
         forgetReference();
       }}
     >
-      {/* Wraps, because names from WhatsApp differ only at the end */}
-      <span className="min-w-0 whitespace-normal wrap-anywhere">
-        Download {name}
+      <span className="min-w-0 leading-tight">
+        Download <ShortName>{name}</ShortName>
       </span>
     </Button>
   );

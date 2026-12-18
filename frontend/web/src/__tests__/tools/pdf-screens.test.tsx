@@ -93,7 +93,7 @@ describe('PDF Split', () => {
     vi.mocked(countPages).mockResolvedValue(9);
     vi.mocked(takePages).mockResolvedValue(blob);
     await choose();
-    expect(await screen.findByText(/pages: 9/)).toBeInTheDocument();
+    expect(await screen.findByText(/Pages: 9/)).toBeInTheDocument();
 
     const pages = screen.getByLabelText(/Pages to keep/);
 

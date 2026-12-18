@@ -182,7 +182,8 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
         accept={{ 'application/pdf': ['.pdf'] }}
         icon={FileText}
         label="Choose a PDF"
-        text="Lease agreement.pdf (pages: 12). Tap to change"
+        chosen="Lease agreement for the shop in Kitwe, signed.pdf"
+        text="Pages: 12. Tap to change"
         onChoose={ignore}
       />
     </Demo>

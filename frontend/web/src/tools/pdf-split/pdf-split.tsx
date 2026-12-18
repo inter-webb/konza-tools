@@ -75,9 +75,10 @@ export function PDFSplit() {
         icon={FileText}
         label="Choose a PDF"
         multiple={false}
+        chosen={source?.file.name}
         text={
           source
-            ? `${source.file.name} (pages: ${source.pages}). Tap to change`
+            ? `Pages: ${source.pages}. Tap to change`
             : 'Tap to choose a PDF'
         }
         onChoose={handleChoose}

@@ -76,6 +76,7 @@ do not add `tracking-*` to a heading.
 - Anything the user types in is 16px or more. Smaller text makes an iPhone zoom in.
 - Headings use sentence case. Tool names keep their capitals.
 - Let long file names wrap with `wrap-anywhere`. Names from WhatsApp differ only near the end.
+- A button stays one height. `<ShortName>` cuts a long name in the middle, so the end still shows.
 - No text under 14px.
 
 ## Space and shape

@@ -125,7 +125,8 @@ export function PassportPhoto() {
         icon={ImageIcon}
         label="Choose a photo"
         multiple={false}
-        text={file ? `${file.name}. Tap to change` : 'Tap to choose a photo'}
+        chosen={file?.name}
+        text={file ? 'Tap to change' : 'Tap to choose a photo'}
         onChoose={([chosen]) => {
           reset();
           setFile(chosen);

@@ -99,9 +99,10 @@ export function PDFCompress() {
         icon={FileText}
         label="Choose a PDF"
         multiple={false}
+        chosen={file?.name}
         text={
           file
-            ? `${file.name} (${formatFileSize(file.size)}). Tap to change`
+            ? `${formatFileSize(file.size)}. Tap to change`
             : 'Tap to choose a PDF'
         }
         onChoose={([chosen]) => {

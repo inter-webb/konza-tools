@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 
 import { ErrorMessage } from '@/components/tools/error-message';
+import { ShortName } from '@/components/tools/short-name';
 import { cn } from '@/lib/utils';
 
 /** The large box where the user chooses files. */
@@ -12,6 +13,7 @@ export function FilePicker({
   icon: Icon,
   label,
   text,
+  chosen,
   accept,
   multiple = true,
   disabled,
@@ -21,6 +23,8 @@ export function FilePicker({
   /** What to choose, such as "Choose photos". */
   label: string;
   text: string;
+  /** Name of the chosen file, for a tool that takes one. */
+  chosen?: string;
   accept: Record<string, string[]>;
   multiple?: boolean;
   disabled?: boolean;
@@ -54,7 +58,7 @@ export function FilePicker({
           role: 'button',
           'aria-disabled': disabled,
           className: cn(
-            'group cursor-pointer grid justify-items-center gap-4 rounded-4xl bg-field-cyan px-4 py-8 transition-[background-color,transform] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]',
+            'group cursor-pointer grid grid-cols-1 justify-items-center gap-4 rounded-4xl bg-field-cyan px-4 py-8 transition-[background-color,transform] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]',
             isDragActive && 'bg-field-amber',
             disabled && 'pointer-events-none opacity-60',
           ),
@@ -69,7 +73,9 @@ export function FilePicker({
           )}
         />
         <p className="flex min-h-14 max-w-full items-center gap-4 rounded-4xl bg-gray-900 py-1.5 pr-1.5 pl-6 font-semibold text-white">
-          <span className="min-w-0 wrap-anywhere">{text}</span>
+          <span className="min-w-0 leading-tight">
+            {text} {chosen && <ShortName>{chosen}</ShortName>}
+          </span>
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-gray-900">
             <Plus aria-hidden className="size-5" />
           </span>

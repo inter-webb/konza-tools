@@ -128,7 +128,7 @@ it('Image Resize waits for a size, then resizes and downloads', async () => {
   await userEvent.type(screen.getByLabelText(/Height/), '300');
   expect(screen.getByText(/exactly this size/)).toBeInTheDocument();
   await click('Resize');
-  await screen.findByText('a_resized.png');
+  await screen.findByText('a_resized.png', { selector: 'p' });
   expect(sizeFor(4000, 3000)).toMatchObject({ width: 300, height: 300 });
   await click('Download a_resized.png');
   expect(downloadBlob).toHaveBeenCalledWith(expect.any(Blob), 'a_resized.png');
@@ -138,7 +138,9 @@ it('Image Convert saves in the chosen format', async () => {
   render(<ImageConvertPage />);
   await choose(file('a.png', 'image/png'), file('b.webp', 'image/webp'));
   await click('Convert');
-  expect(await screen.findByText('b.jpg')).toBeInTheDocument();
+  expect(
+    await screen.findByText('b.jpg', { selector: 'p' }),
+  ).toBeInTheDocument();
 
   await userEvent.click(screen.getByRole('radio', { name: 'WebP' }));
   expect(screen.getByText(/Small files for websites/)).toBeInTheDocument();

@@ -67,7 +67,9 @@ it('reports a bad file and still finishes the others', async () => {
   await makeSmaller();
 
   expect(await screen.findByRole('alert')).toHaveTextContent('bad.png');
-  expect(await screen.findByText('good_compressed.jpg')).toBeInTheDocument();
+  expect(
+    await screen.findByText('good_compressed.jpg', { selector: 'p' }),
+  ).toBeInTheDocument();
 });
 
 it('says so when the result is not smaller', async () => {
@@ -85,7 +87,7 @@ it('frees the images when the user leaves', async () => {
 
   await choose(photo('a.png'));
   await makeSmaller();
-  await screen.findByText('a_compressed.jpg');
+  await screen.findByText('a_compressed.jpg', { selector: 'p' });
   unmount();
 
   await waitFor(() =>
@@ -111,7 +113,9 @@ it('names a file it cannot use and keeps the finished photos', async () => {
     },
   });
   expect(await screen.findByRole('alert')).toHaveTextContent('notes.txt');
-  expect(screen.getByText('a_compressed.jpg')).toBeInTheDocument();
+  expect(
+    screen.getByText('a_compressed.jpg', { selector: 'p' }),
+  ).toBeInTheDocument();
 });
 
 it('shows the new size in pixels', async () => {
@@ -119,7 +123,7 @@ it('shows the new size in pixels', async () => {
 
   await choose(photo('a.png'));
   await makeSmaller();
-  await screen.findByText('a_compressed.jpg');
+  await screen.findByText('a_compressed.jpg', { selector: 'p' });
   fireEvent.load(container.querySelector('img')!);
   expect(screen.getByText(/pixels/)).toBeInTheDocument();
 });
