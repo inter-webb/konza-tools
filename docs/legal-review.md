@@ -22,6 +22,9 @@ read them. Both pages say that they are drafts; remove that line from
   than the refund section does?
 - Is the limit on our responsibility valid in Zambia?
 - Do the pages need a minimum age?
+- The invoice tool prints "This is not a ZRA tax invoice" and has no VAT, because VAT-registered
+  businesses must use ZRA Smart Invoice. Published guides disagree on whether other businesses must
+  too. Ask ZRA, and check that the wording is enough.
 - Does each payment need a tax invoice or receipt (ZRA)?
 
 ## Promises the business must keep

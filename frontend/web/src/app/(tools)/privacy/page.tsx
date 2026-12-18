@@ -47,13 +47,25 @@ export default function PrivacyPage() {
       </ul>
 
       <h2>What is saved on your device</h2>
+      <ul>
+        <li>
+          When you pay, your browser saves the payment reference so that you do
+          not pay twice if the page closes. It is removed when you download, or
+          when we learn that the payment failed. It does not contain your number
+          or your files.
+        </li>
+        <li>
+          When you make an invoice, quotation or receipt, your browser can
+          remember the business name, phone, address and TPIN you typed. Untick
+          the box on that page if you do not want this, and they are removed
+          when you make the next document. Customers, items and amounts are not
+          saved.
+        </li>
+      </ul>
       <p>
-        When you pay, your browser saves the payment reference so that you do
-        not pay twice if the page closes. It is removed when you download, or
-        when we learn that the payment failed. It does not contain your number
-        or your files. You can remove it at any time by clearing this
-        site&apos;s data in your browser. We use no cookies, adverts or
-        tracking.
+        These stay in your browser and are not sent to us. You can remove them
+        at any time by clearing this site&apos;s data. We use no cookies,
+        adverts or tracking.
       </p>
 
       <h2>Technical records</h2>

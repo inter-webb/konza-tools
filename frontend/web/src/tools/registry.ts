@@ -31,8 +31,8 @@ export const tools: Tool[] = [
     name: 'Invoices & Receipts',
     description: 'Make an invoice, quotation or receipt as a PDF',
     category: 'business',
-    status: 'planned',
-    keywords: ['quotation', 'quote', 'bill'],
+    status: 'ready',
+    keywords: ['invoice', 'receipt', 'quotation', 'quote', 'bill'],
   },
   {
     id: 'materials-estimator',

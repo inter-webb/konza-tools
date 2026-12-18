@@ -53,6 +53,25 @@ function Sheet({
 }
 
 const pictures: Record<string, { field: string; art: ReactNode }> = {
+  invoice: {
+    field: 'bg-field-green',
+    art: (
+      <>
+        <Sheet className="fill-accent" x={34} y={18} />
+        <g className="fix" style={from('translate(22px, -16px) scale(0.5)')}>
+          <circle className="fill-sun" cx="78" cy="68" r="15" />
+          <path
+            className="stroke-accent"
+            d="M74 60v16M84 60l-9 8 9 8"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="3.5"
+          />
+        </g>
+      </>
+    ),
+  },
   'image-compress': {
     field: 'bg-field-green',
     art: (

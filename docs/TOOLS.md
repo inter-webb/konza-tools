@@ -25,7 +25,7 @@ Built first, in this order. None of these needs a server.
 | 4   | Images to PDF (`pdf-convert`) |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 5   | Image Resize                  |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 6   | Image Convert                 |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
-| 7   | Invoices, quotes, receipts    |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 7   | Invoices, quotes, receipts    |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 8   | CV and cover letter           |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 | 9   | QR Code                       |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 | 10  | Passport and ID photos        |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
@@ -46,8 +46,9 @@ Built first, in this order. None of these needs a server.
 - **Image Resize:** a check on a real phone. With both sides filled in, it crops from the middle.
 - **Image Convert:** a check on a real phone. iPhones cannot write WebP, so that choice fails there
   with a message.
-- **Invoices:** form, PDF layout, and remembering the business's own details in `localStorage`.
-  Check the ZRA invoice rules first.
+- **Invoices, quotes, receipts:** a check on a real phone, and ZRA's answer on who may use a plain
+  invoice (see [legal review](legal-review.md)). The PDF shows Western letters only; other
+  characters are refused with a message. No logo, discount or VAT.
 - **CV:** form, a few templates, PDF output.
 - **QR Code:** a small QR library and a PNG download.
 - **Passport photos:** crop to size and a print sheet. Needs confirmed photo sizes per document.

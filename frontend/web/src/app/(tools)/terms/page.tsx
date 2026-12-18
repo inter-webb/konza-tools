@@ -68,6 +68,14 @@ export default function TermsPage() {
         for that use.
       </p>
 
+      <h2>Invoices and tax</h2>
+      <p>
+        Invoices, quotations and receipts made with Konza are not tax invoices.
+        If the law requires your business to use the Zambia Revenue
+        Authority&apos;s Smart Invoice, you must still use it. You are
+        responsible for what you write on a document.
+      </p>
+
       <h2>Privacy</h2>
       <p>
         The{' '}

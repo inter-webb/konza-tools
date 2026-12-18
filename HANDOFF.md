@@ -13,8 +13,9 @@ that need no server before anything else. Keep test coverage at 85% or more in b
 
 - The app moved here from `D:\dev\web\webbx-ai`, with its git history and the same GitHub remote.
   Work only in this folder; the old one is a backup.
-- **Six tools work:** Image Compress, Image Resize, Image Convert, PDF Merge, PDF Split and Images
-  to PDF. Background Removal and PDF Compress are still placeholders; the other six are not started.
+- **Seven tools work:** Image Compress, Image Resize, Image Convert, PDF Merge, PDF Split, Images to
+  PDF, and Invoices, quotes and receipts. Background Removal and PDF Compress are still
+  placeholders; the other five are not started.
 - **Payment is built** with Lipila, mobile money only. How it works, and what was decided:
   `docs/architecture/00-system.md`. It is off until the settings are given.
 - **Draft terms and privacy pages** are at `/terms` and `/privacy`. What to review:
@@ -35,7 +36,7 @@ font and old Docker files.
 
 ## Next
 
-1. Invoices, quotes and receipts. Check the ZRA invoice rules first.
+1. CV and cover letter: a form, a few templates and a PDF.
 2. Continue down the list in `docs/TOOLS.md`.
 
 ## Waiting on the owner
@@ -43,7 +44,7 @@ font and old Docker files.
 - A Lipila key for Konza and the price of one use. Both go in the API's environment, never in this
   public repository.
 - Where the site and the API will be hosted. The API needs `PROXY_HEADER` if it is behind a proxy.
-- The legal review.
+- The legal review, and ZRA's answer on plain invoices.
 - The product document still describes a prepaid wallet with accounts. Pay and use replaces that.
 
 ## Local notes
