@@ -115,8 +115,32 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
       </>
     ),
   },
-  'qr-code': {
+  'text-extractor': {
     field: 'bg-field-sun',
+    art: (
+      <>
+        <Sheet className="fill-accent" x={40} y={20} />
+        <path
+          className="stroke-accent"
+          d="M30 26V12h14M76 12h14v14M90 70v14H76M44 84H30V70"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="4"
+        />
+        <g className="fix" style={from('translate(0, -24px)')}>
+          <path
+            className="stroke-accent"
+            d="M24 60h72"
+            strokeLinecap="round"
+            strokeWidth="5"
+          />
+        </g>
+      </>
+    ),
+  },
+  'qr-code': {
+    field: 'bg-field-clay',
     art: (
       <>
         <rect fill="#fff" height="64" rx="6" width="64" x="28" y="16" />

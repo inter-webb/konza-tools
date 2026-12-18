@@ -32,7 +32,7 @@ Built first, in this order. None of these needs a server.
 | 11  | Background Removal            |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
 | 12  | PDF Compress                  |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
 | 13  | Building materials estimator  |   ✅   |     ⬜      |    ✅    |  ✅   |  ⬜   |   ✅    | 4/6  |
-| 14  | Text Extractor                |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 14  | Text Extractor                |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 
 ### What each one still needs
 
@@ -64,7 +64,10 @@ Built first, in this order. None of these needs a server.
 - **Estimator:** built at `/materials-estimator`, but not linked. A quantity surveyor has to confirm
   [the figures](materials-estimator.md) first: those for mortar and plaster have no good source. No
   prices, because nobody keeps a price list up to date.
-- **Text Extractor:** in-browser OCR. Language files are large; check the data cost first.
+- **Text Extractor:** a check on a real phone, with real photos and a slow connection. Uses
+  `tesseract.js`. The first use downloads about 4.5 MB, all from our own server; the page says so.
+  English only: Zambian languages use the same letters and come out with more mistakes. No
+  handwriting and no scanned PDFs. The host must not rename or unpack `/ocr/eng.traineddata`.
 
 ## Stage 2: needs the backend
 

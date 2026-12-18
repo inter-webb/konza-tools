@@ -127,8 +127,8 @@ export const tools: Tool[] = [
     name: 'Text Extractor',
     description: 'Copy the text out of a scan or photo',
     category: 'documents',
-    status: 'planned',
-    keywords: ['ocr', 'scan'],
+    status: 'ready',
+    keywords: ['ocr', 'scan', 'read', 'words', 'type'],
   },
   {
     id: 'qr-code',
