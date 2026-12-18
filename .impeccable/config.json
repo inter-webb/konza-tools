@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brand/atlas/index.html"
+        ],
+        "createdAt": "2026-12-18T20:57:05.028Z",
+        "reason": "Claude: measured false positive, padding is set by padding-block and by app.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brand/atlas/start.html"
+        ],
+        "createdAt": "2026-12-18T20:57:05.159Z",
+        "reason": "Claude: measured false positive, padding is set by padding-block and by app.css"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "docs/brand/atlas/index.html"
+        ],
+        "createdAt": "2026-12-18T20:57:05.302Z",
+        "reason": "Claude: the phrase is quoted in the Not column, as wording to avoid"
+      }
+    ]
+  }
+}
