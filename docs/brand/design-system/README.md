@@ -106,7 +106,18 @@ Every ready tool has one, in `src/components/tools/tool-picture.tsx`. Point at o
 
 ## Components
 
-These are the real components, not copies. Look here before you make a new one.
+These are the real components, not copies. When a screen needs a part, take the first that does the
+job:
+
+- **What is here.** Look in `src/components/` before you make anything.
+- **A native element.** Button, field, slider, radio, dialog. It weighs nothing, works with the
+  keyboard and opens the phone's own pickers. Style it with our colors.
+- **A HeroUI component**, when native falls short: a searchable list, a date range, tabs. Add
+  `@heroui/react` back for it, load it only in the tool that needs it, and import only that part's
+  styles in `globals.css`.
+
+Do not add a third component library. The Radix files in `components/ui` serve only two old screens
+and go when those are rebuilt.
 
 ### Button
 

@@ -17,6 +17,9 @@ in `tokens.json` beside it; `pnpm atlas --check` in `frontend/web` tests its con
    browser tool.
 5. **Never fake a result.** A tool stays `building` in `registry.ts`, and unlinked, until it really
    works.
+6. **Native first.** Use a part from `src/components/`, then a native element. Use a HeroUI
+   component only when native falls short, and load it only in the tool that needs it. Add no other
+   component library.
 
 ## Layout
 
