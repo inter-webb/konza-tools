@@ -90,4 +90,5 @@ Built first, in this order. None of these needs a server.
       [what to review](legal-review.md)
 - [x] A support contact: support@inter-webb.com
 - [x] Final icon
-- [ ] Share image
+- [x] Share image. Its source, with the command that draws it, is `docs/brand/share-image.html`
+- [ ] The live site's address in `NEXT_PUBLIC_SITE_URL`. Without it, shared links show no picture

@@ -1,0 +1,151 @@
+<!doctype html>
+<!--
+  The picture that WhatsApp and Facebook show with a link to Konza. To make it
+  again after a change of color or wording, from the root of the repository:
+
+  chrome --headless --window-size=1200,630 --hide-scrollbars
+    --allow-file-access-from-files
+    --screenshot=frontend/web/src/app/opengraph-image.png
+    docs/brand/share-image.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Konza share image</title>
+    <link rel="stylesheet" href="atlas/app.css" />
+    <style>
+      @font-face {
+        font-family: 'Manrope';
+        font-weight: 500 800;
+        src: url('../../frontend/web/src/app/fonts/manrope.woff2');
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--background);
+        color: var(--color-gray-900);
+        font: 27px/1.4 system-ui;
+      }
+      h1,
+      b {
+        font-family: Manrope;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+      }
+      .brand {
+        position: absolute;
+        top: 56px;
+        left: 64px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand svg {
+        width: 72px;
+      }
+      .brand b {
+        font-size: 46px;
+      }
+      h1 {
+        position: absolute;
+        top: 190px;
+        left: 64px;
+        width: 500px;
+        font-size: 78px;
+        line-height: 1.04;
+      }
+      .what {
+        position: absolute;
+        bottom: 56px;
+        left: 64px;
+        font-size: 30px;
+        color: var(--color-gray-600);
+      }
+      .stage {
+        position: absolute;
+        top: 32px;
+        right: 32px;
+        bottom: 32px;
+        width: 564px;
+        border-radius: 48px;
+        background: var(--color-cyan);
+      }
+      .paper {
+        position: absolute;
+        top: 88px;
+        right: 74px;
+        width: 480px;
+        padding: 36px;
+        border-radius: 32px;
+        background: #fff;
+        transform: rotate(-2deg);
+      }
+      .paper b {
+        display: block;
+        font-size: 42px;
+        line-height: 1.2;
+      }
+      .paper small {
+        font-size: 27px;
+        color: var(--color-gray-600);
+      }
+      .paper p {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 18px;
+      }
+      .paper p:first-of-type {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 3px solid var(--color-gray-100);
+      }
+      .total {
+        position: absolute;
+        right: 64px;
+        bottom: 64px;
+        padding: 20px 28px;
+        border-radius: 26px;
+        background: var(--color-gray-900);
+        color: #fff;
+        line-height: 1.25;
+      }
+      .total b {
+        display: block;
+        font-size: 42px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <svg viewBox="0 0 48 48">
+        <path
+          fill="var(--color-cyan)"
+          d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"
+        />
+        <path
+          d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z"
+          fill="var(--accent)"
+          paint-order="stroke"
+          stroke="var(--background)"
+          stroke-linejoin="round"
+          stroke-width="2.6"
+          transform="rotate(45 24 24)"
+        />
+      </svg>
+      <b>Konza</b>
+    </div>
+    <h1>Paperwork, fixed on the spot.</h1>
+    <p class="what">Invoices, CVs, photos and PDFs</p>
+    <div class="stage"></div>
+    <div class="paper">
+      <b>Invoice 014</b>
+      <small>For Mwansa Hardware</small>
+      <p><span>Cement, 20 bags</span><span>K 3,300</span></p>
+      <p><span>Building sand</span><span>K 1,200</span></p>
+      <p><span>Delivery</span><span>K 360</span></p>
+    </div>
+    <div class="total"><b>K 4,860</b>added up for you</div>
+  </body>
+</html>

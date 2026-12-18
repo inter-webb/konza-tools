@@ -5,7 +5,11 @@ import './globals.css';
 
 import Providers from './providers';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
 export const metadata: Metadata = {
+  // WhatsApp and Facebook need the full address of the share image
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
     template: '%s | Konza',
     default: 'Konza - Sort it. Pay only when you use it.',
