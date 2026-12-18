@@ -12,7 +12,7 @@ const wrenchPath =
 export function LogoMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg aria-hidden viewBox="0 0 48 48" {...props}>
-      <path className="gear fill-sun" d={gearPath} />
+      <path className="gear fill-cyan" d={gearPath} />
       <path
         d={wrenchPath}
         fill="var(--mark-wrench, var(--accent))"

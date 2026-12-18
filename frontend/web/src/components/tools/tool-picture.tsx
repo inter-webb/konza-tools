@@ -13,7 +13,7 @@ function Photo({ x, y, width }: { x: number; y: number; width: number }) {
     <g transform={`translate(${x} ${y})`}>
       <rect fill="#fff" height={height} rx="4" width={width} />
       <circle
-        className="fill-sun"
+        className="fill-coral"
         cx={width * 0.28}
         cy={height * 0.32}
         r={width * 0.09}
@@ -54,7 +54,7 @@ function Sheet({
 
 const pictures: Record<string, { field: string; art: ReactNode }> = {
   'materials-estimator': {
-    field: 'bg-field-sky',
+    field: 'bg-field-violet',
     art: (
       <>
         <rect
@@ -76,7 +76,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
         <rect fill="#fff" height="18" rx="2" width="36" x="42" y="40" />
         <g className="fix" style={from('translate(22px, -14px)')}>
           <rect
-            className="fill-sun"
+            className="fill-cyan"
             height="18"
             rx="2"
             width="36"
@@ -88,7 +88,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'passport-photo': {
-    field: 'bg-field-sky',
+    field: 'bg-field-violet',
     art: (
       <>
         {[0, 1, 2, 3].map((index) => (
@@ -107,7 +107,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
               }
             >
               <rect fill="#fff" height="36" rx="3" width="28" />
-              <circle className="fill-sun" cx="14" cy="14" r="6" />
+              <circle className="fill-cyan" cx="14" cy="14" r="6" />
               <path className="fill-accent" d="M4 33a10 10 0 0 1 20 0Z" />
             </g>
           </g>
@@ -116,7 +116,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'text-extractor': {
-    field: 'bg-field-sun',
+    field: 'bg-field-amber',
     art: (
       <>
         <Sheet className="fill-accent" x={40} y={20} />
@@ -140,7 +140,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'qr-code': {
-    field: 'bg-field-clay',
+    field: 'bg-field-coral',
     art: (
       <>
         <rect fill="#fff" height="64" rx="6" width="64" x="28" y="16" />
@@ -168,24 +168,24 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'cv-builder': {
-    field: 'bg-field-green',
+    field: 'bg-field-cyan',
     art: (
       <>
         <Sheet className="fill-accent" x={48} y={14} />
         <g className="fix" style={from('translate(-22px, 14px) scale(0.5)')}>
-          <circle className="fill-sun" cx="40" cy="50" r="10" />
+          <circle className="fill-cyan" cx="40" cy="50" r="10" />
           <path className="fill-accent" d="M22 82a18 18 0 0 1 36 0Z" />
         </g>
       </>
     ),
   },
   invoice: {
-    field: 'bg-field-green',
+    field: 'bg-field-cyan',
     art: (
       <>
         <Sheet className="fill-accent" x={34} y={18} />
         <g className="fix" style={from('translate(22px, -16px) scale(0.5)')}>
-          <circle className="fill-sun" cx="78" cy="68" r="15" />
+          <circle className="fill-cyan" cx="78" cy="68" r="15" />
           <path
             className="stroke-accent"
             d="M74 60v16M84 60l-9 8 9 8"
@@ -199,7 +199,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'image-compress': {
-    field: 'bg-field-green',
+    field: 'bg-field-cyan',
     art: (
       <>
         <rect
@@ -221,7 +221,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'image-resize': {
-    field: 'bg-field-clay',
+    field: 'bg-field-coral',
     art: (
       <>
         <g className="fix" style={from('scale(0.6)')}>
@@ -249,7 +249,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'background-removal': {
-    field: 'bg-field-sun',
+    field: 'bg-field-amber',
     art: (
       <>
         <rect fill="#fff" height="64" rx="6" width="84" x="18" y="16" />
@@ -275,7 +275,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'image-convert': {
-    field: 'bg-field-sky',
+    field: 'bg-field-violet',
     art: (
       <>
         <g className="fix" style={from('translate(24px, 18px)')}>
@@ -290,7 +290,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
         </g>
         <g className="fix" style={from('translate(-24px, -18px)')}>
           <rect
-            className="fill-field-sky"
+            className="fill-field-violet"
             height="50"
             rx="7"
             width="65"
@@ -303,20 +303,20 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'pdf-merge': {
-    field: 'bg-field-green',
+    field: 'bg-field-cyan',
     art: (
       <>
         <g className="fix" style={from('translate(-26px, 4px) rotate(-10deg)')}>
           <Sheet className="fill-accent" x={30} y={14} />
         </g>
         <g className="fix" style={from('translate(26px, 6px) rotate(10deg)')}>
-          <Sheet className="fill-sun" x={49} y={26} />
+          <Sheet className="fill-cyan" x={49} y={26} />
         </g>
       </>
     ),
   },
   'pdf-split': {
-    field: 'bg-field-sky',
+    field: 'bg-field-violet',
     art: (
       <>
         <Sheet className="fill-accent" x={18} y={20} />
@@ -327,7 +327,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'pdf-compress': {
-    field: 'bg-field-sun',
+    field: 'bg-field-amber',
     art: (
       <>
         <rect
@@ -349,7 +349,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'pdf-convert': {
-    field: 'bg-field-clay',
+    field: 'bg-field-coral',
     art: (
       <>
         <path
@@ -362,7 +362,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
           style={from('translate(-34px, -14px) rotate(-12deg)')}
         >
           <rect
-            className="fill-field-clay"
+            className="fill-field-coral"
             height="33"
             rx="4"
             width="44"

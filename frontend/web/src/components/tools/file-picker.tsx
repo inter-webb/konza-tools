@@ -54,8 +54,8 @@ export function FilePicker({
           role: 'button',
           'aria-disabled': disabled,
           className: cn(
-            'group cursor-pointer grid justify-items-center gap-4 rounded-4xl bg-field-green px-4 py-8 transition-[background-color,transform] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]',
-            isDragActive && 'bg-field-sun',
+            'group cursor-pointer grid justify-items-center gap-4 rounded-4xl bg-field-cyan px-4 py-8 transition-[background-color,transform] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]',
+            isDragActive && 'bg-field-amber',
             disabled && 'pointer-events-none opacity-60',
           ),
         })}

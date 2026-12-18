@@ -19,14 +19,14 @@
 
 /* HeroUI theme variables: https://heroui.com/docs/react/getting-started/theming */
 :root {
-  --background: oklch(0.99 0.004 155);
-  --foreground: oklch(0.225 0.028 165);
-  --accent: #0b6b45;
+  --background: #fcfcfc;
+  --foreground: #020101;
+  --accent: #0b1f4d;
   --accent-foreground: #fff;
-  --default: oklch(0.94 0.014 155);
+  --default: #eceef0;
   --default-foreground: var(--foreground);
-  --muted: oklch(0.48 0.025 165);
-  --border: oklch(0.9 0.014 155);
+  --muted: #55585e;
+  --border: #e3e5e9;
   color-scheme: light;
 }
 
@@ -38,26 +38,30 @@
   --radius-2xl: 1.25rem;
   --radius-4xl: 1.75rem;
 
-  /* Neutrals with a little of the brand green in them */
-  --color-gray-50: oklch(0.99 0.004 155);
-  --color-gray-100: oklch(0.955 0.01 155);
-  --color-gray-200: oklch(0.9 0.014 155);
-  --color-gray-300: oklch(0.82 0.018 158);
-  --color-gray-400: oklch(0.66 0.022 160);
-  --color-gray-500: oklch(0.53 0.025 163);
-  --color-gray-600: oklch(0.46 0.027 165);
-  --color-gray-700: oklch(0.38 0.03 165);
-  --color-gray-900: oklch(0.225 0.028 165);
+  /* Near-black ink and cool grays */
+  --color-gray-50: #fcfcfc;
+  --color-gray-100: #eff0f3;
+  --color-gray-200: #e3e5e9;
+  --color-gray-300: #c3c6ca;
+  --color-gray-400: #a9acb1;
+  --color-gray-500: #6c6f75;
+  --color-gray-600: #55585e;
+  --color-gray-700: #33353c;
+  --color-gray-900: #020101;
 
-  --color-sun: #ffb21a;
+  /* Bright grounds. Only ink or navy may sit on them, never white text */
+  --color-cyan: #06bfff;
+  --color-coral: #ff856a;
+  --color-violet: #d47efc;
+  --color-aqua: #7ef9fc;
   /* Outline of things you can press or type in: 3:1 on white */
-  --color-control: oklch(0.62 0.03 160);
+  --color-control: #8b8f94;
 
-  /* One flat field per kind of job */
-  --color-field-green: #d3ecdb;
-  --color-field-sun: #ffe3a3;
-  --color-field-sky: #cfe5f5;
-  --color-field-clay: #fbd3c6;
+  /* Pale versions, for tool pictures and quiet boxes */
+  --color-field-cyan: #b4ecff;
+  --color-field-amber: #ffe3b8;
+  --color-field-violet: #f0d2fe;
+  --color-field-coral: #ffd4ca;
 
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-rise: rise 420ms var(--ease-out-strong) backwards;
@@ -118,7 +122,7 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--color-sun);
+    background: var(--color-cyan);
     color: var(--foreground);
   }
   /* Tailwind v4 no longer sets this */
@@ -178,7 +182,7 @@
     }
   }
   .nav-drawer::backdrop {
-    background: rgb(10 35 25 / 0.55);
+    background: rgb(2 1 1 / 0.55);
   }
 }
 

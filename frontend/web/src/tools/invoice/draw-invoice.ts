@@ -21,9 +21,9 @@ export async function drawInvoice(
   const pdf = await PDFDocument.create();
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-  const ink = rgb(0.1, 0.13, 0.12);
-  const soft = rgb(0.36, 0.4, 0.38);
-  const rule = rgb(0.8, 0.83, 0.81);
+  const ink = rgb(0.07, 0.07, 0.1);
+  const soft = rgb(0.33, 0.35, 0.37);
+  const rule = rgb(0.8, 0.82, 0.84);
   const { label, to, until, total } = kinds[invoice.kind];
   const { business } = invoice;
 

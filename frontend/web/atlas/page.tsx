@@ -42,7 +42,7 @@ const onInk = {
 const file = (name: string, size: number) => ({ name, size }) as File;
 
 const photo = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1920" viewBox="0 0 48 64"><path fill="#cfe5f5" d="M0 0h48v64H0z"/><circle cx="15" cy="22" r="6" fill="#ffb21a"/><path fill="#0b6b45" d="M0 50l16-18 11 12 7-8 14 14v14H0z"/></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1920" viewBox="0 0 48 64"><path fill="#b4ecff" d="M0 0h48v64H0z"/><circle cx="15" cy="22" r="6" fill="#ff856a"/><path fill="#0b1f4d" d="M0 50l16-18 11 12 7-8 14 14v14H0z"/></svg>',
 )}`;
 
 const result = (

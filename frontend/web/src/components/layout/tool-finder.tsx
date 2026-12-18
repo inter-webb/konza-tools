@@ -53,7 +53,7 @@ export function ToolFinder() {
             {ready.map((tool) => (
               <li key={tool.id} className="animate-rise">
                 <Link
-                  className="group flex min-h-11 items-center gap-2 rounded-full bg-sun px-4 font-semibold text-gray-900 transition-transform active:scale-[0.97]"
+                  className="group flex min-h-11 items-center gap-2 rounded-full bg-cyan px-4 font-semibold text-gray-900 transition-transform active:scale-[0.97]"
                   href={`/${tool.id}`}
                 >
                   {tool.name}

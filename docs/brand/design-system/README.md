@@ -26,8 +26,8 @@ it stays calm: ink buttons, medium type, a lot of plain ground.
 
 ## Logo
 
-A wrench across a gear: the tool, and the thing that works again. The gear is sun, the wrench is
-accent green.
+A wrench across a gear: the tool, and the thing that works again. The gear is cyan, the wrench is
+accent navy.
 
 - The drawing lives in `src/components/layout/logo.tsx`. Use `<LogoMark>`, not a copy of it.
 - On a colored ground, set `--mark-gap` to that ground and `--mark-wrench` to a color that shows on
@@ -39,14 +39,14 @@ accent green.
 
 ## Color
 
-Ink (`gray-900`) is for what you press and what you have chosen. Green is the brand: the wrench,
-icons, links, focus and drawings. Sun is for small bright moments. The four fields are flat grounds
-behind a finished job, a tool picture or the place to put files.
+Ink (`gray-900`) is for what you press and what you have chosen. Navy (`accent`) is for the wrench,
+icons, links, focus and drawings. Cyan is the bright brand color: the gear, small details and large
+grounds. Coral, violet and aqua go with it on the examples of the home page. The four fields are
+pale, flat grounds behind a finished job, a tool picture or the place to put files.
 
-- Sun never carries text or meaning on white, because it is too pale there. Dark text on sun is
-  fine.
-- Neutrals have a little green in them. Do not use pure gray or black, and do not add a second
-  accent.
+- Cyan never carries text or meaning on white, because it is too pale there: about 2:1. Use navy.
+- Text on cyan, coral, violet or aqua is ink or navy, never white.
+- Grays are cool and the ink is near black. Use ours, not Tailwind's.
 - Fields are flat. No gradients.
 - Color never carries a message alone. Say it in words too.
 - Konza is light only for now. `providers.tsx` forces it.
@@ -108,8 +108,7 @@ Motion shows what happened. It is CSS only, so it costs almost no data.
 
 Every ready tool has one, in `src/components/tools/tool-picture.tsx`. Point at one to play it again.
 
-- Draw on a 120 by 96 grid with flat shapes: white for the paper or photo, accent and sun for
-  detail.
+- Draw on a 120 by 96 grid with flat shapes: white for the paper or photo, navy and cyan for detail.
 - Draw the finished state. Give each moving part a `--from` that says where it came from.
 - Choose one field color.
 - No faces, no sparkles, no emoji.
@@ -137,8 +136,8 @@ something: open a tool, choose a file, download. The label says what will happen
 
 ### File picker
 
-`src/components/tools/file-picker.tsx`. The first thing on each tool screen that takes files: a
-green panel with one ink button. It turns sun while a file is held over it. It names any file it
+`src/components/tools/file-picker.tsx`. The first thing on each tool screen that takes files: a pale
+cyan panel with one ink button. It turns amber while a file is held over it. It names any file it
 refuses and keeps the work already done.
 
 ### Input

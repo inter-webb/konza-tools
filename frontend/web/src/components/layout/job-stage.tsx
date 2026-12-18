@@ -37,18 +37,18 @@ function Row({ name, value }: { name: ReactNode; value: string }) {
 function ShopPhoto() {
   return (
     <svg className="w-full rounded-xl" viewBox="0 0 400 300">
-      <path className="fill-field-sky" d="M0 0h400v300H0z" />
-      <circle className="fill-sun" cx="300" cy="92" r="38" />
+      <path className="fill-field-cyan" d="M0 0h400v300H0z" />
+      <circle className="fill-field-amber" cx="300" cy="92" r="38" />
       <path className="fill-accent/50" d="M0 190q90-66 190-24t210-30v164H0z" />
       <path className="fill-accent" d="M0 236q120-34 400-8v72H0z" />
       <path className="fill-white" d="M70 136h150v112H70z" />
-      <path className="fill-sun" d="M58 136l18-34h138l18 34z" />
+      <path className="fill-cyan" d="M58 136l18-34h138l18 34z" />
       <path
-        className="fill-field-clay"
+        className="fill-field-coral"
         d="M58 136h29v12q-14 12-29 0zM116 136h29v12q-14 12-29 0zM174 136h29v12q-14 12-29 0z"
       />
       <path className="fill-gray-900" d="M92 168h40v80H92z" />
-      <path className="fill-field-sun" d="M150 168h52v38h-52z" />
+      <path className="fill-field-amber" d="M150 168h52v38h-52z" />
       <path className="fill-gray-900" d="M318 250v-62h10v62z" />
       <circle className="fill-accent" cx="323" cy="176" r="32" />
     </svg>
@@ -69,7 +69,7 @@ const jobs: {
     id: 'invoice',
     tab: 'Invoice',
     action: 'Make an invoice',
-    field: 'bg-field-sun',
+    field: 'bg-cyan',
     picture: (
       <Paper
         className="-rotate-2"
@@ -87,7 +87,7 @@ const jobs: {
     id: 'image-compress',
     tab: 'Photo',
     action: 'Make a photo smaller',
-    field: 'bg-field-clay',
+    field: 'bg-coral',
     picture: <ShopPhoto />,
     before: ['3.4 MB', 'before'],
     after: ['412 KB', 'after'],
@@ -96,12 +96,12 @@ const jobs: {
     id: 'pdf-merge',
     tab: 'PDF',
     action: 'Join PDF files',
-    field: 'bg-field-green',
+    field: 'bg-violet',
     picture: (
       <div className="grid w-full grid-cols-3 text-sm">
         {[
           ['Letter', '2 pages', 'translate-x-2 translate-y-2 -rotate-5'],
-          ['NRC copy', '1 page', 'z-1 bg-field-sun'],
+          ['NRC copy', '1 page', 'z-1 bg-field-amber'],
           ['Results', '4 pages', '-translate-x-2 translate-y-2 rotate-5'],
         ].map(([name, pages, place]) => (
           <div
@@ -122,7 +122,7 @@ const jobs: {
     id: 'cv-builder',
     tab: 'CV',
     action: 'Write your CV',
-    field: 'bg-field-sky',
+    field: 'bg-aqua',
     picture: (
       <Paper
         className="rotate-2"
