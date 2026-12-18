@@ -39,7 +39,7 @@ export const tools: Tool[] = [
     name: 'Building Materials Estimator',
     description: 'Work out blocks, cement and sand for a building job',
     category: 'business',
-    status: 'planned',
+    status: 'building',
     keywords: ['cement', 'blocks', 'construction'],
   },
   {

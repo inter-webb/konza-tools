@@ -31,7 +31,7 @@ Built first, in this order. None of these needs a server.
 | 10  | Passport and ID photos        |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 11  | Background Removal            |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
 | 12  | PDF Compress                  |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
-| 13  | Building materials estimator  |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 13  | Building materials estimator  |   ✅   |     ⬜      |    ✅    |  ✅   |  ⬜   |   ✅    | 4/6  |
 | 14  | Text Extractor                |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 
 ### What each one still needs
@@ -61,7 +61,9 @@ Built first, in this order. None of these needs a server.
   the download size, because users pay for that data.
 - **PDF Compress:** the old screen returns the original file and shows an invented size. The hardest
   of the PDF tools: shrinking the images inside a PDF in a browser needs research first.
-- **Estimator:** formulas checked by a quantity surveyor, and a price list someone keeps up to date.
+- **Estimator:** built at `/materials-estimator`, but not linked. A quantity surveyor has to confirm
+  [the figures](materials-estimator.md) first: those for mortar and plaster have no good source. No
+  prices, because nobody keeps a price list up to date.
 - **Text Extractor:** in-browser OCR. Language files are large; check the data cost first.
 
 ## Stage 2: needs the backend

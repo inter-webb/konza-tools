@@ -53,6 +53,40 @@ function Sheet({
 }
 
 const pictures: Record<string, { field: string; art: ReactNode }> = {
+  'materials-estimator': {
+    field: 'bg-field-sky',
+    art: (
+      <>
+        <rect
+          className="fill-accent"
+          height="18"
+          rx="2"
+          width="36"
+          x="22"
+          y="62"
+        />
+        <rect
+          className="fill-accent"
+          height="18"
+          rx="2"
+          width="36"
+          x="62"
+          y="62"
+        />
+        <rect fill="#fff" height="18" rx="2" width="36" x="42" y="40" />
+        <g className="fix" style={from('translate(22px, -14px)')}>
+          <rect
+            className="fill-sun"
+            height="18"
+            rx="2"
+            width="36"
+            x="22"
+            y="18"
+          />
+        </g>
+      </>
+    ),
+  },
   'passport-photo': {
     field: 'bg-field-clay',
     art: (
