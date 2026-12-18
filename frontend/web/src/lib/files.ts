@@ -10,11 +10,14 @@ export function formatFileSize(bytes: number): string {
   return `${Number((bytes / 1024 ** unit).toFixed(2))} ${units[unit]}`;
 }
 
-/** Saves an object URL to the user's device. */
-export function downloadUrl(url: string, fileName: string): void {
+/** Saves a file to the user's device. */
+export function downloadBlob(blob: Blob, fileName: string): void {
   const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
 
   link.href = url;
   link.download = fileName;
   link.click();
+  // Freed later, because the browser reads it after the click
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }

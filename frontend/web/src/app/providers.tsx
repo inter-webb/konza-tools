@@ -1,5 +1,4 @@
 'use client';
-import { Toast } from '@heroui/react';
 import { ThemeProvider } from 'next-themes';
 import type { PropsWithChildren } from 'react';
 
@@ -9,7 +8,6 @@ export default function Providers({ children }: PropsWithChildren) {
   return (
     <ThemeProvider attribute="class" forcedTheme="light">
       {children}
-      <Toast.Provider placement="top end" />
     </ThemeProvider>
   );
 }

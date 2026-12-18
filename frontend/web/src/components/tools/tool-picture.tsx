@@ -1,0 +1,212 @@
+import type { CSSProperties, ReactNode } from 'react';
+
+import { cn } from '@/lib/utils';
+
+/** Where a moving part starts, and its turn in the order. See .fix in globals.css. */
+const from = (transform: string, order = 0) =>
+  ({ '--from': transform, '--i': order }) as CSSProperties;
+
+function Photo({ x, y, width }: { x: number; y: number; width: number }) {
+  const height = width * 0.75;
+
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect fill="#fff" height={height} rx="4" width={width} />
+      <circle
+        className="fill-sun"
+        cx={width * 0.28}
+        cy={height * 0.32}
+        r={width * 0.09}
+      />
+      <path
+        className="fill-accent"
+        d={`M${width * 0.1} ${height * 0.86}L${width * 0.42} ${height * 0.42}L${width * 0.6} ${height * 0.64}L${width * 0.7} ${height * 0.52}L${width * 0.9} ${height * 0.86}Z`}
+      />
+    </g>
+  );
+}
+
+function Sheet({
+  x,
+  y,
+  className,
+}: {
+  x: number;
+  y: number;
+  className: string;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path
+        d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z"
+        fill="#fff"
+      />
+      <path className={className} d="M28 0l12 12H28Z" />
+      <path
+        className="stroke-gray-300"
+        d="M8 22h24M8 31h24M8 40h15"
+        strokeLinecap="round"
+        strokeWidth="4"
+      />
+    </g>
+  );
+}
+
+const pictures: Record<string, { field: string; art: ReactNode }> = {
+  'image-compress': {
+    field: 'bg-field-green',
+    art: (
+      <>
+        <rect
+          className="stroke-accent"
+          fill="none"
+          height="72"
+          opacity="0.45"
+          rx="6"
+          strokeDasharray="5 5"
+          strokeWidth="2"
+          width="96"
+          x="12"
+          y="12"
+        />
+        <g className="fix" style={from('scale(1.8)')}>
+          <Photo width={52} x={34} y={28} />
+        </g>
+      </>
+    ),
+  },
+  'image-resize': {
+    field: 'bg-field-clay',
+    art: (
+      <>
+        <g className="fix" style={from('scale(0.6)')}>
+          <Photo width={76} x={22} y={19.5} />
+        </g>
+        <g
+          className="stroke-accent"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="4"
+        >
+          <path
+            className="fix"
+            d="M14 26V12h14"
+            style={from('translate(14px, 11px)', 1)}
+          />
+          <path
+            className="fix"
+            d="M106 70v14H92"
+            style={from('translate(-14px, -11px)', 1)}
+          />
+        </g>
+      </>
+    ),
+  },
+  'image-convert': {
+    field: 'bg-field-sky',
+    art: (
+      <>
+        <g className="fix" style={from('translate(24px, 18px)')}>
+          <rect
+            className="fill-accent"
+            height="45"
+            rx="6"
+            width="60"
+            x="14"
+            y="12"
+          />
+        </g>
+        <g className="fix" style={from('translate(-24px, -18px)')}>
+          <rect
+            className="fill-field-sky"
+            height="50"
+            rx="7"
+            width="65"
+            x="43"
+            y="33"
+          />
+          <Photo width={60} x={46} y={35.5} />
+        </g>
+      </>
+    ),
+  },
+  'pdf-merge': {
+    field: 'bg-field-sky',
+    art: (
+      <>
+        <g className="fix" style={from('translate(-26px, 4px) rotate(-10deg)')}>
+          <Sheet className="fill-accent" x={30} y={14} />
+        </g>
+        <g className="fix" style={from('translate(26px, 6px) rotate(10deg)')}>
+          <Sheet className="fill-sun" x={49} y={26} />
+        </g>
+      </>
+    ),
+  },
+  'pdf-split': {
+    field: 'bg-field-sun',
+    art: (
+      <>
+        <Sheet className="fill-accent" x={18} y={20} />
+        <g className="fix" style={from('translate(-40px, 8px)')}>
+          <Sheet className="fill-accent" x={64} y={12} />
+        </g>
+      </>
+    ),
+  },
+  'pdf-convert': {
+    field: 'bg-field-clay',
+    art: (
+      <>
+        <path
+          d="M30 14a6 6 0 0 1 6-6h34l20 20v54a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6Z"
+          fill="#fff"
+        />
+        <path className="fill-accent" d="M70 8l20 20H70Z" />
+        <g
+          className="fix"
+          style={from('translate(-34px, -14px) rotate(-12deg)')}
+        >
+          <rect
+            className="fill-field-clay"
+            height="33"
+            rx="4"
+            width="44"
+            x="38"
+            y="42"
+          />
+          <Photo width={40} x={40} y={43.5} />
+        </g>
+      </>
+    ),
+  },
+};
+
+/** A small drawing of what a tool does. Tools without one show nothing. */
+export function ToolPicture({
+  id,
+  className,
+}: {
+  id: string;
+  className?: string;
+}) {
+  const picture = pictures[id];
+
+  if (!picture) return null;
+
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        'grid place-items-center overflow-hidden',
+        picture.field,
+        className,
+      )}
+    >
+      <svg className="h-auto w-full max-w-40" viewBox="0 0 120 96">
+        {picture.art}
+      </svg>
+    </div>
+  );
+}

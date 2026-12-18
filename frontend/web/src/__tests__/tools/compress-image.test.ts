@@ -1,17 +1,14 @@
-import {
-  compressImage,
-  fitWithin,
-  outputFileName,
-} from '@/tools/image-compress/compress-image';
+import { encodeImage, fitWithin, imageName } from '@/lib/images';
+import { compressImage } from '@/tools/image-compress/compress-image';
 
 describe('fitWithin', () => {
   it.each([
     ['small image is left alone', 800, 600, 800, 600],
     ['wide image', 3840, 1080, 1920, 540],
-    ['tall phone photo', 3000, 4000, 810, 1080],
+    ['tall phone photo', 3000, 4000, 1440, 1920],
     ['very thin image keeps at least 1px', 100000, 10, 1920, 1],
   ])('%s', (_name, width, height, newWidth, newHeight) => {
-    expect(fitWithin(width, height)).toEqual({
+    expect(fitWithin(width, height, { width: 1920, height: 1920 })).toEqual({
       width: newWidth,
       height: newHeight,
     });
@@ -19,10 +16,10 @@ describe('fitWithin', () => {
 });
 
 it('names the output after the format', () => {
-  expect(outputFileName('my.photo.png', 'jpeg')).toBe(
+  expect(imageName('my.photo.png', 'jpeg', '_compressed')).toBe(
     'my.photo_compressed.jpg',
   );
-  expect(outputFileName('photo', 'webp')).toBe('photo_compressed.webp');
+  expect(imageName('photo', 'webp')).toBe('photo.webp');
 });
 
 describe('compressImage', () => {
@@ -64,6 +61,21 @@ describe('compressImage', () => {
     );
     expect(context.fillRect).not.toHaveBeenCalled();
     expect(close).toHaveBeenCalled();
+  });
+
+  it('crops from the middle without changing the shape', async () => {
+    await encodeImage(new Blob(), 'png', 80, () => ({
+      width: 1080,
+      height: 1080,
+      crop: true,
+    }));
+    expect(context.drawImage).toHaveBeenCalledWith(
+      expect.anything(),
+      -420,
+      0,
+      1920,
+      1080,
+    );
   });
 
   it('puts white behind JPEG', async () => {

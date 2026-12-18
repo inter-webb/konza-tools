@@ -1,135 +1,94 @@
 'use client';
 
-import { MessageCircle, Send, X } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { type CSSProperties, useState } from 'react';
 
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { findTools, type Tool, tools } from '@/tools/registry';
+import { gearPath } from '@/components/layout/logo';
+import { paymentsOn } from '@/lib/payments';
+import { findTools } from '@/tools/registry';
 
-type Message = { from: 'user' | 'konza'; text: string; tools?: Tool[] };
-
-const ready = (list: Tool[]) => list.filter((tool) => tool.status === 'ready');
-
-function reply(question: string): Message {
-  const matches = findTools(question);
-  const usable = ready(matches);
-
-  if (usable.length > 0) {
-    return { from: 'konza', text: 'This should help:', tools: usable };
-  }
-  if (matches.length > 0) {
-    return {
-      from: 'konza',
-      text: `${matches[0].name} is coming soon. These work today:`,
-      tools: ready(tools),
-    };
-  }
-
-  return {
-    from: 'konza',
-    text: 'I could not match that to a tool. These work today:',
-    tools: ready(tools),
-  };
-}
-
-/** Matches words to tools. It is a search box, not AI. */
+/** The top of the home page. Matches words to tools as the user types. */
 export function ToolFinder() {
-  const [open, setOpen] = useState(false);
-  const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<Message[]>([
-    { from: 'konza', text: 'What do you need to get done?' },
-  ]);
+  const [question, setQuestion] = useState('');
+  const matches = findTools(question);
+  const ready = matches.filter((tool) => tool.status === 'ready').slice(0, 3);
+  const asked = question.trim().length > 2;
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    const question = input.trim();
+  let answer = '';
 
-    if (!question) return;
-    setMessages((previous) => [
-      ...previous,
-      { from: 'user', text: question },
-      reply(question),
-    ]);
-    setInput('');
-  };
-
-  if (!open) {
-    return (
-      <Button
-        aria-label="Find a tool"
-        className="fixed bottom-6 right-6 z-30 h-14 w-14 min-w-0 rounded-full"
-        onClick={() => setOpen(true)}
-      >
-        <MessageCircle className="h-6 w-6" />
-      </Button>
-    );
+  if (asked && matches.length === 0) {
+    answer = 'No tool for that yet. Everything we have is below.';
+  } else if (asked && matches[0].status !== 'ready') {
+    answer = `${matches[0].name} is coming soon.`;
+    if (ready.length > 0) answer += ' This may help for now:';
+  } else if (asked) {
+    answer = 'This should help:';
   }
 
   return (
-    <Card className="fixed inset-x-4 bottom-4 z-30 flex h-[28rem] flex-col shadow-2xl sm:left-auto sm:right-6 sm:w-96">
-      <div className="flex items-center justify-between border-b p-4">
-        <h2 className="font-semibold">Find a tool</h2>
-        <Button
-          aria-label="Close tool finder"
-          size="sm"
-          variant="ghost"
-          onClick={() => setOpen(false)}
-        >
-          <X className="h-4 w-4" />
-        </Button>
-      </div>
+    <section
+      className="relative overflow-hidden bg-accent px-4 pt-7 pb-6 text-white lg:rounded-3xl lg:px-8 lg:py-10"
+      style={{ '--focus': '#ffb21a' } as CSSProperties}
+    >
+      {/* The gear turns one tooth for each letter typed */}
+      <svg
+        aria-hidden
+        className="absolute -top-12 -right-14 size-40 sm:size-52 lg:-top-8 lg:-right-12 lg:size-72"
+        viewBox="9 0 39 39"
+      >
+        <path
+          className="gear fill-sun"
+          d={`${gearPath}M22.5 19.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z`}
+          fillRule="evenodd"
+          style={{ transform: `rotate(${question.length * 45}deg)` }}
+        />
+      </svg>
 
-      <div aria-live="polite" className="flex-1 space-y-4 overflow-y-auto p-4">
-        {messages.map((message, index) => (
-          <div
-            key={index}
-            className={message.from === 'user' ? 'text-right' : ''}
-          >
-            <p
-              className={`inline-block rounded-lg p-3 text-sm ${
-                message.from === 'user'
-                  ? 'bg-purple-600 text-white'
-                  : 'bg-gray-100 text-gray-900'
-              }`}
-            >
-              {message.text}
+      <div className="relative max-w-lg">
+        <h1 className="max-w-[10ch] text-4xl leading-none font-extrabold lg:max-w-none lg:text-5xl">
+          What needs fixing?
+        </h1>
+        <p className="mt-3 max-w-[34ch] text-white/90">
+          Photos and PDFs, sorted on your device. Your files never leave it.{' '}
+          {paymentsOn() ? 'Pay only when you use it.' : 'Free for now.'}
+        </p>
+        <input
+          aria-label="What do you need to do?"
+          autoComplete="off"
+          className="mt-5 h-13 w-full rounded-xl border-0 bg-white px-4 text-base text-gray-900 caret-accent outline-none placeholder:text-gray-600 [&::-webkit-search-cancel-button]:grayscale focus-visible:ring-4 focus-visible:ring-sun"
+          enterKeyHint="search"
+          placeholder="Try: make a photo smaller"
+          type="search"
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+        />
+        <div role="status">
+          {answer && (
+            <p key={answer} className="mt-4 animate-rise font-medium">
+              {answer}
             </p>
-            {message.tools && (
-              <div className="mt-2 flex flex-wrap gap-2">
-                {message.tools.map((tool) => (
-                  <Button
-                    key={tool.id}
+          )}
+          {asked && ready.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {ready.map((tool) => (
+                <li key={tool.id} className="animate-rise">
+                  <Link
+                    className="group flex min-h-11 items-center gap-2 rounded-xl bg-sun px-4 font-semibold text-gray-900 transition-transform active:scale-[0.97]"
                     href={`/${tool.id}`}
-                    size="sm"
-                    variant="outline"
                   >
                     {tool.name}
-                  </Button>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+                    <ArrowRight
+                      aria-hidden
+                      className="size-5 transition-transform group-hover:translate-x-1"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
-
-      <form className="flex gap-2 border-t p-4" onSubmit={handleSubmit}>
-        <Input
-          aria-label="What do you need?"
-          placeholder="Make a photo smaller..."
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-        />
-        <Button
-          aria-label="Search"
-          className="min-w-0"
-          isDisabled={!input.trim()}
-          type="submit"
-        >
-          <Send className="h-4 w-4" />
-        </Button>
-      </form>
-    </Card>
+    </section>
   );
 }

@@ -1,13 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { downloadUrl } from '@/lib/files';
+import { downloadBlob } from '@/lib/files';
 import { compressImage } from '@/tools/image-compress/compress-image';
 import { ImageCompress } from '@/tools/image-compress/image-compress';
 
 vi.mock('@/lib/files', async (original) => ({
   ...(await original<typeof import('@/lib/files')>()),
-  downloadUrl: vi.fn(),
+  downloadBlob: vi.fn(),
 }));
 vi.mock('@/tools/image-compress/compress-image', async (original) => ({
   ...(await original<typeof import('@/tools/image-compress/compress-image')>()),
@@ -54,7 +54,10 @@ it('compresses a photo and downloads it', async () => {
   await userEvent.click(
     screen.getByRole('button', { name: 'Download a_compressed.webp' }),
   );
-  expect(downloadUrl).toHaveBeenCalledWith('blob:1', 'a_compressed.webp');
+  expect(downloadBlob).toHaveBeenCalledWith(
+    expect.any(Blob),
+    'a_compressed.webp',
+  );
 });
 
 it('reports a bad file and still finishes the others', async () => {
@@ -88,4 +91,35 @@ it('frees the images when the user leaves', async () => {
   await waitFor(() =>
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:1'),
   );
+});
+
+it('names a file it cannot use and keeps the finished photos', async () => {
+  render(<ImageCompress />);
+  await choose(photo('a.png'));
+  await makeSmaller();
+  expect(
+    await screen.findByRole('heading', { name: 'Your photo is ready' }),
+  ).toHaveFocus();
+
+  const notes = new File(['x'], 'notes.txt', { type: 'text/plain' });
+
+  fireEvent.drop(screen.getByLabelText('Choose photos'), {
+    dataTransfer: {
+      types: ['Files'],
+      files: [notes],
+      items: [{ kind: 'file', type: notes.type, getAsFile: () => notes }],
+    },
+  });
+  expect(await screen.findByRole('alert')).toHaveTextContent('notes.txt');
+  expect(screen.getByText('a_compressed.jpg')).toBeInTheDocument();
+});
+
+it('shows the new size in pixels', async () => {
+  const { container } = render(<ImageCompress />);
+
+  await choose(photo('a.png'));
+  await makeSmaller();
+  await screen.findByText('a_compressed.jpg');
+  fireEvent.load(container.querySelector('img')!);
+  expect(screen.getByText(/pixels/)).toBeInTheDocument();
 });

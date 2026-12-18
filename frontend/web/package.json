@@ -17,6 +17,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "@internationalized/date": "^3.12.4",

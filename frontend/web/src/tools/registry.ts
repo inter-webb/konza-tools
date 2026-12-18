@@ -63,15 +63,15 @@ export const tools: Tool[] = [
     name: 'PDF Merge',
     description: 'Combine several PDF files into one',
     category: 'pdf',
-    status: 'building',
+    status: 'ready',
     keywords: ['combine', 'join'],
   },
   {
     id: 'pdf-split',
     name: 'PDF Split',
-    description: 'Take pages out of a PDF or cut it into parts',
+    description: 'Take the pages you need out of a PDF',
     category: 'pdf',
-    status: 'planned',
+    status: 'ready',
     keywords: ['extract', 'pages', 'separate'],
   },
   {
@@ -84,11 +84,11 @@ export const tools: Tool[] = [
   },
   {
     id: 'pdf-convert',
-    name: 'PDF Convert',
-    description: 'Turn images into a PDF, and PDF pages into images',
+    name: 'Images to PDF',
+    description: 'Turn photos and scans into one PDF',
     category: 'pdf',
-    status: 'building',
-    keywords: ['word', 'docx', 'jpg'],
+    status: 'ready',
+    keywords: ['convert', 'photo', 'picture', 'scan', 'jpg'],
   },
   {
     id: 'image-compress',
@@ -103,7 +103,7 @@ export const tools: Tool[] = [
     name: 'Image Resize',
     description: 'Change the width and height of a picture',
     category: 'image',
-    status: 'planned',
+    status: 'ready',
     keywords: ['photo', 'crop', 'dimensions'],
   },
   {
@@ -111,7 +111,7 @@ export const tools: Tool[] = [
     name: 'Image Convert',
     description: 'Switch a picture between JPEG, PNG and WebP',
     category: 'image',
-    status: 'planned',
+    status: 'ready',
     keywords: ['photo', 'format', 'jpg'],
   },
   {
@@ -140,6 +140,9 @@ export const tools: Tool[] = [
   },
 ];
 
+// "images" and "image" should match, whichever one the list has
+const singular = (word: string) => word.replace(/s$/, '');
+
 /** Tools matching any word of the question, best match first. */
 export function findTools(question: string): Tool[] {
   const words = question.toLowerCase().match(/[a-z]{2,}/g) ?? [];
@@ -150,9 +153,8 @@ export function findTools(question: string): Tool[] {
         ...tool.name.toLowerCase().split(/\W+/),
         ...tool.keywords,
       ].filter(Boolean);
-      // "images" and "image" should both match
       const score = words.filter((word) =>
-        terms.some((term) => word === term || word === `${term}s`),
+        terms.some((term) => singular(word) === singular(term)),
       ).length;
 
       return { tool, score };

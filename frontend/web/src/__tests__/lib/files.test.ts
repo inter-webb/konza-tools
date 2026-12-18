@@ -1,4 +1,4 @@
-import { downloadUrl, formatFileSize } from '@/lib/files';
+import { downloadBlob, formatFileSize } from '@/lib/files';
 
 describe('formatFileSize', () => {
   it.each([
@@ -12,15 +12,22 @@ describe('formatFileSize', () => {
   });
 });
 
-it('downloadUrl clicks a link with the file name', () => {
+it('downloadBlob clicks a link with the file name, then frees it', () => {
+  vi.useFakeTimers();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:abc');
+  const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
   const click = vi
     .spyOn(HTMLAnchorElement.prototype, 'click')
     .mockImplementation(() => {});
 
-  downloadUrl('blob:abc', 'photo.jpg');
+  downloadBlob(new Blob(), 'photo.jpg');
 
   const link = click.mock.contexts[0] as HTMLAnchorElement;
 
   expect(link.href).toBe('blob:abc');
   expect(link.download).toBe('photo.jpg');
+  expect(revoke).not.toHaveBeenCalled();
+  vi.runAllTimers();
+  expect(revoke).toHaveBeenCalledWith('blob:abc');
+  vi.useRealTimers();
 });

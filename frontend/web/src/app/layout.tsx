@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   applicationName: 'Konza',
 };
 
-export const viewport: Viewport = { themeColor: '#ffffff' };
+export const viewport: Viewport = { themeColor: '#0b6b45' };
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (
-    <html suppressHydrationWarning lang="en">
+    <html suppressHydrationWarning data-scroll-behavior="smooth" lang="en">
       <body className="bg-background antialiased">
         <Providers>{children}</Providers>
       </body>

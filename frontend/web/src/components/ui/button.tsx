@@ -27,7 +27,11 @@ export function Button({
   href,
   ...props
 }: ButtonProps) {
-  const classes = cn('min-w-max rounded-md font-semibold', className);
+  const classes = cn(
+    // 44px high at every width, so it can be tapped on a tablet too
+    'h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto',
+    className,
+  );
 
   if (href) {
     return (

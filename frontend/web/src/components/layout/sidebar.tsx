@@ -1,73 +1,92 @@
 'use client';
 
-import { Sparkles, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
+import { LogoMark } from '@/components/layout/logo';
 import { Button } from '@/components/ui/button';
+import { supportEmail } from '@/lib/contact';
 import { cn } from '@/lib/utils';
-import { categories } from '@/tools/registry';
+import { tools } from '@/tools/registry';
 
 const links = [
   { name: 'All tools', href: '/' },
-  ...categories.map(({ id, name }) => ({ name, href: `/#${id}` })),
+  ...tools
+    .filter((tool) => tool.status === 'ready')
+    .map(({ id, name }) => ({ name, href: `/${id}` })),
 ];
 
-export function Sidebar({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
-  return (
-    <>
-      {open && (
-        <div
-          aria-hidden
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
-          onClick={onClose}
-        />
-      )}
+/** The menu. Give `onClose` when it is shown as a drawer. */
+export function Sidebar({ onClose }: { onClose?: () => void }) {
+  const pathname = usePathname();
 
-      <aside
-        className={cn(
-          'fixed z-50 h-full w-64 shrink-0 flex-col border-r border-gray-200 bg-white p-6 lg:static lg:flex',
-          open ? 'flex' : 'hidden',
-        )}
-      >
-        <div className="mb-8 flex items-center justify-between">
-          <Link
-            className="flex items-center gap-2 text-xl font-bold text-gray-900"
-            href="/"
-            onClick={onClose}
-          >
-            <Sparkles className="h-5 w-5 text-purple-600" />
-            Konza
-          </Link>
+  return (
+    <div className="flex h-full flex-col overflow-y-auto p-4">
+      <div className="mb-6 flex items-center justify-between">
+        <Link
+          className="group flex min-h-11 items-center gap-2 rounded-lg px-2 font-display text-2xl font-extrabold text-gray-900"
+          href="/"
+          onClick={onClose}
+        >
+          <LogoMark className="size-9" />
+          Konza
+        </Link>
+        {onClose && (
           <Button
             aria-label="Close menu"
-            className="lg:hidden"
-            size="sm"
+            className="min-w-11 px-0"
             variant="ghost"
             onClick={onClose}
           >
-            <X className="h-4 w-4" />
+            <X />
           </Button>
-        </div>
+        )}
+      </div>
 
-        <nav className="flex flex-col gap-1">
-          {links.map((link) => (
+      <nav aria-label="Tools" className="flex flex-col gap-1">
+        {links.map((link) => {
+          const current = link.href === pathname;
+
+          return (
             <Link
               key={link.href}
-              className="rounded-xl px-4 py-3 font-medium text-gray-700 hover:bg-purple-50 hover:text-purple-700"
+              aria-current={current ? 'page' : undefined}
+              className={cn(
+                'rounded-xl px-3 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 active:bg-gray-200',
+                current && 'bg-gray-200 font-semibold text-gray-900',
+              )}
               href={link.href}
               onClick={onClose}
             >
               {link.name}
             </Link>
-          ))}
-        </nav>
-      </aside>
-    </>
+          );
+        })}
+      </nav>
+
+      <div className="mt-auto flex flex-col pt-6 text-sm text-gray-600">
+        <Link
+          className="px-3 py-3 hover:underline"
+          href="/terms"
+          onClick={onClose}
+        >
+          Terms of use
+        </Link>
+        <Link
+          className="px-3 py-3 hover:underline"
+          href="/privacy"
+          onClick={onClose}
+        >
+          Privacy policy
+        </Link>
+        <a
+          className="px-3 py-3 hover:underline"
+          href={`mailto:${supportEmail}`}
+        >
+          {supportEmail}
+        </a>
+      </div>
+    </div>
   );
 }

@@ -1,35 +1,56 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { AppShell } from '@/components/layout/app-shell';
 import { ToolFinder } from '@/components/layout/tool-finder';
 
+vi.mock('next/navigation', () => ({ usePathname: () => '/pdf-merge' }));
+
 describe('AppShell', () => {
-  it('opens the menu, and closes it from the button or a link', async () => {
-    const { container } = render(<AppShell>content</AppShell>);
-    const overlay = () => container.querySelector('[aria-hidden].fixed');
+  it('opens the menu, and closes it from the button, a link or outside', async () => {
+    render(<AppShell>content</AppShell>);
+    const menu = () => screen.queryByRole('dialog', { name: 'Menu' });
+    const open = async () => {
+      await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+
+      return menu()!;
+    };
 
     expect(screen.getByRole('main')).toHaveTextContent('content');
-    expect(overlay()).toBeNull();
+    expect(menu()).toBeNull();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
-    expect(overlay()).not.toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Close menu' }));
-    expect(overlay()).toBeNull();
+    await userEvent.click(
+      within(await open()).getByRole('button', { name: 'Close menu' }),
+    );
+    expect(menu()).toBeNull();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
-    await userEvent.click(screen.getByRole('link', { name: 'PDF' }));
-    expect(overlay()).toBeNull();
+    await userEvent.click(
+      within(await open()).getByRole('link', { name: 'PDF Split' }),
+    );
+    expect(menu()).toBeNull();
+
+    fireEvent.click(await open());
+    expect(menu()).toBeNull();
+  });
+
+  it('marks the open tool in the menu', () => {
+    render(<AppShell>content</AppShell>);
+    expect(screen.getByRole('link', { name: 'PDF Merge' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(screen.getByRole('link', { name: 'All tools' })).not.toHaveAttribute(
+      'aria-current',
+    );
   });
 });
 
 describe('ToolFinder', () => {
   async function ask(question: string) {
     render(<ToolFinder />);
-    await userEvent.click(screen.getByRole('button', { name: 'Find a tool' }));
     await userEvent.type(
-      screen.getByLabelText('What do you need?'),
-      `${question}{Enter}`,
+      screen.getByLabelText('What do you need to do?'),
+      question,
     );
   }
 
@@ -41,29 +62,21 @@ describe('ToolFinder', () => {
     ).toHaveAttribute('href', '/image-compress');
   });
 
-  it('says when a tool is not built yet, without linking it', async () => {
-    await ask('merge pdf');
-    expect(screen.getByText(/PDF Merge is coming soon/)).toBeInTheDocument();
+  it('says when the best match is not built yet, without linking it', async () => {
+    await ask('passport photo');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Passport & ID Photos is coming soon. This may help for now:',
+    );
     expect(
-      screen.queryByRole('link', { name: 'PDF Merge' }),
+      screen.queryByRole('link', { name: 'Passport & ID Photos' }),
     ).not.toBeInTheDocument();
   });
 
-  it('handles no match, ignores empty input, and closes', async () => {
+  it('says when nothing matches, and stays quiet without a question', async () => {
     await ask('weather');
-    expect(screen.getByText(/could not match/)).toBeInTheDocument();
+    expect(screen.getByText(/No tool for that yet/)).toBeInTheDocument();
 
-    await userEvent.type(
-      screen.getByLabelText('What do you need?'),
-      '   {Enter}',
-    );
-    expect(screen.getAllByText(/could not match/)).toHaveLength(1);
-
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Close tool finder' }),
-    );
-    expect(
-      screen.getByRole('button', { name: 'Find a tool' }),
-    ).toBeInTheDocument();
+    await userEvent.clear(screen.getByLabelText('What do you need to do?'));
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 });

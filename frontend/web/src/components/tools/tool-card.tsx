@@ -1,35 +1,33 @@
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 
-import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
+import { ToolPicture } from '@/components/tools/tool-picture';
 import type { Tool } from '@/tools/registry';
 
-export function ToolCard({ tool }: { tool: Tool }) {
-  const ready = tool.status === 'ready';
-  const card = (
-    <Card
-      className={cn(
-        'h-full rounded-2xl p-6',
-        ready ? 'transition-shadow hover:shadow-lg' : 'opacity-60',
-      )}
+/** A tool that works today. `order` staggers the entrance. */
+export function ToolCard({ tool, order = 0 }: { tool: Tool; order?: number }) {
+  return (
+    <Link
+      className="group flex h-full animate-rise overflow-hidden rounded-2xl border bg-white transition-[border-color,transform] duration-200 hover:border-accent active:scale-[0.98]"
+      href={`/${tool.id}`}
+      style={{ animationDelay: `${order * 70}ms` } as CSSProperties}
     >
-      <h3 className="mb-2 font-bold text-gray-900">{tool.name}</h3>
-      <p className="mb-4 text-sm leading-relaxed text-gray-600">
-        {tool.description}
-      </p>
-      <Badge
-        className={
-          ready
-            ? 'border-green-200 bg-green-50 text-green-700'
-            : 'border-yellow-200 bg-yellow-50 text-yellow-800'
-        }
-        variant="outline"
-      >
-        {ready ? 'Ready to use' : 'Coming soon'}
-      </Badge>
-    </Card>
+      <ToolPicture className="w-28 shrink-0 p-2 sm:w-40 sm:p-4" id={tool.id} />
+      <div className="flex min-w-0 flex-1 items-center gap-3 p-4 sm:p-5">
+        <div className="flex-1">
+          <h3 className="text-lg leading-tight font-bold text-gray-900 sm:text-xl">
+            {tool.name}
+          </h3>
+          <div className="mt-1 text-sm leading-snug text-gray-600">
+            {tool.description}
+          </div>
+        </div>
+        <ArrowRight
+          aria-hidden
+          className="size-5 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-1"
+        />
+      </div>
+    </Link>
   );
-
-  return ready ? <Link href={`/${tool.id}`}>{card}</Link> : card;
 }

@@ -29,6 +29,7 @@ describe('findTools', () => {
 
   it('finds tools by keyword', () => {
     expect(findTools('quotation')[0].id).toBe('invoice');
+    expect(findTools('I need an invoice')[0].id).toBe('invoice');
   });
 
   it('returns nothing without a match', () => {

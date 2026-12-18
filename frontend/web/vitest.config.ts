@@ -22,8 +22,6 @@ export default defineConfig({
         // app. Delete a tool's line here when you build it for real.
         'src/tools/background-removal/**',
         'src/tools/pdf-compress/**',
-        'src/tools/pdf-convert/**',
-        'src/tools/pdf-merge/**',
         // Used only by those placeholder tools
         'src/components/ui/{label,progress,select,slider,switch}.tsx',
       ],

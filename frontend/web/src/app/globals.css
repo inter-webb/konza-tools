@@ -1,40 +1,73 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
-/* HeroUI theme variables: https://heroui.com/docs/react/getting-started/theming */
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --accent: oklch(0.205 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.556 0 0);
-  --border: oklch(0.922 0 0);
+/* Gabarito, SIL Open Font License 1.1. Cut down to basic Latin: 18 KB. */
+@font-face {
+  font-family: "Gabarito";
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("./fonts/gabarito.woff2") format("woff2");
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --accent: oklch(0.985 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.708 0 0);
-  --border: oklch(0.269 0 0);
+/* HeroUI theme variables: https://heroui.com/docs/react/getting-started/theming */
+:root {
+  --background: oklch(0.974 0.008 155);
+  --foreground: oklch(0.25 0.03 165);
+  --accent: #0b6b45;
+  --accent-foreground: #fff;
+  --default: oklch(0.94 0.014 155);
+  --muted: oklch(0.48 0.025 165);
+  --border: oklch(0.9 0.014 155);
+  color-scheme: light;
+}
+
+@theme {
+  --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Neutrals with a little of the brand green in them */
+  --color-gray-50: oklch(0.974 0.008 155);
+  --color-gray-100: oklch(0.955 0.01 155);
+  --color-gray-200: oklch(0.9 0.014 155);
+  --color-gray-300: oklch(0.82 0.018 158);
+  --color-gray-400: oklch(0.66 0.022 160);
+  --color-gray-500: oklch(0.53 0.025 163);
+  --color-gray-600: oklch(0.46 0.027 165);
+  --color-gray-700: oklch(0.38 0.03 165);
+  --color-gray-900: oklch(0.25 0.03 165);
+
+  --color-sun: #ffb21a;
+  /* Outline of things you can press or type in: 3:1 on white */
+  --color-control: oklch(0.62 0.03 160);
+
+  /* One flat field per kind of job */
+  --color-field-green: #d3ecdb;
+  --color-field-sun: #ffe3a3;
+  --color-field-sky: #cfe5f5;
+  --color-field-clay: #fbd3c6;
+
+  --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 420ms var(--ease-out-strong) backwards;
+  /* Starts at full width, then settles at the share that is left */
+  --animate-shrink: shrink 900ms var(--ease-out-strong) 250ms backwards;
+  --animate-turn: spin 2.4s linear infinite;
+
+  @keyframes shrink {
+    from {
+      width: 100%;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
 }
 
 /* shadcn color names, mapped onto the HeroUI variables */
 @theme inline {
   --color-primary: var(--accent);
   --color-primary-foreground: var(--accent-foreground);
-  --color-primary-light: #9dc4ff;
-  --color-primary-50: #f0f6ff;
-  --color-primary-100: #e1edff;
-  --color-primary-200: #bbd6ff;
-  --color-primary-300: #9dc4ff;
-  --color-primary-400: #3b81e1;
-  --color-primary-500: #1b64ce;
-  --color-primary-600: #175abc;
-  --color-primary-700: #1551a9;
-  --color-primary-800: #10438d;
-  --color-primary-900: #071e40;
   --color-secondary: var(--default);
   --color-secondary-foreground: var(--default-foreground);
   --color-muted-foreground: var(--muted);
@@ -48,126 +81,98 @@
   --color-ring: var(--focus);
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply motion-safe:scroll-smooth;
+    scrollbar-color: var(--color-gray-400) transparent;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--foreground);
   }
   /* Tailwind v4 no longer sets this */
   button:not(:disabled) {
     cursor: pointer;
   }
-
-  select {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background: transparent;
-    /* background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /></svg>"); */
-    background-image: url("data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg'fill='none'viewBox='0 0 24 24'stroke-width='1.5'stroke='currentColor'class='size-6'><path stroke-linecap='round'stroke-linejoin='round'd='m19.5 8.25-7.5 7.5-7.5-7.5'/></svg>");
-    background-repeat: no-repeat;
-    background-position-x: 100%;
-    /* background-position-y: 5px; */
-    padding-right: 2rem;
-  }
 }
 
-@layer utilities {
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button,
-  input[type="number"] {
-    -webkit-appearance: none; /* IE and Edge */
-    -moz-appearance: textfield; /* Firefox */
-    margin: 0;
+/*
+ * Tool pictures. They rest in the finished state. Each moving part says where
+ * it came from with --from, and plays from there once on load, and again when
+ * its card is pointed at or focused.
+ */
+@layer components {
+  .fix {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fix 900ms var(--ease-out-strong)
+      calc(350ms + var(--i, 0) * 120ms) backwards;
   }
-}
-
-@layer utilities {
-  /* BACKGROUND */
-  ::-webkit-scrollbar {
-    width: 8px;
-    /* background: #ecedf0; */
-    background: #f5f5f5;
-    border-radius: 5px;
-    height: 6px;
+  .group:hover .fix,
+  .group:focus-visible .fix {
+    animation-name: fix-again;
+    animation-delay: 0ms;
   }
-
-  /* SCROLL-THUMB */
-  ::-webkit-scrollbar-thumb {
-    width: 8px;
-    height: 2px;
-    background-color: #bcc2d2;
-    border-radius: 3px;
-  }
-
-  /* CODE JSON SNIPPETS */
-
-  .black-gradient {
-    background: linear-gradient(90deg, #000000 0%, #333333 100%);
-  }
-
-  .dark-gradient {
-    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #333333 100%);
-  }
-
-  /* Chrome, Safari and Opera */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
-  }
-
-  @media print {
-    .no-print {
-      display: none !important;
+  @keyframes fix {
+    from {
+      transform: var(--from);
     }
   }
+  @keyframes fix-again {
+    from {
+      transform: var(--from);
+    }
+  }
+
+  /* The gear in the logo. The wrench stays still and the gear turns. */
+  .gear {
+    transform-origin: 28.5px 19.5px;
+    transition: transform 700ms var(--ease-out-strong);
+  }
+  .group:hover .gear {
+    transform: rotate(90deg);
+  }
+
+  .nav-drawer {
+    transform: translateX(-100%);
+    transition:
+      transform 260ms var(--ease-out-strong),
+      overlay 260ms allow-discrete,
+      display 260ms allow-discrete;
+  }
+  .nav-drawer[open] {
+    transform: none;
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+  .nav-drawer::backdrop {
+    background: rgb(10 35 25 / 0.55);
+  }
 }
 
-@layer base {
-  /* Fix animation speed issues - separate transition and animation properties */
-  .transition-all {
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 150ms; /* Default faster speed */
-  }
-
-  /* Override slow animations */
-  .duration-300 {
-    transition-duration: 200ms !important; /* Faster than original 300ms */
-    animation-duration: 200ms !important;
-  }
-
-  .duration-200 {
-    transition-duration: 150ms !important; /* Faster than original 200ms */
-    animation-duration: 150ms !important;
-  }
-
-  /* Fix specific slow animations */
-  .animate-bounce {
-    animation-duration: 800ms !important; /* Faster bounce */
-  }
-
-  .animate-pulse {
-    animation-duration: 1.5s !important; /* Faster pulse for general use */
-  }
-
-  /* Slower pulse specifically for skeleton loaders */
-  .animate-pulse-slow {
-    animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  .animate-spin {
-    animation-duration: 800ms !important; /* Faster spin */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
 }

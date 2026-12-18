@@ -1,0 +1,87 @@
+import type { Metadata } from 'next';
+
+import { LegalPage } from '@/components/layout/legal-page';
+
+export const metadata: Metadata = { title: 'Privacy policy' };
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy policy" updated="18 December 2026">
+      <p>
+        Konza has no accounts and no database. Your files stay on your device.
+        This page lists the few places where information about you is used.
+      </p>
+
+      <h2>Your files and what you type</h2>
+      <p>
+        The tools work inside your browser. Your files, and what you type into a
+        tool, are not sent to us. They are held in your device&apos;s memory and
+        are gone when you close the page. Files you download stay on your device
+        until you delete them.
+      </p>
+
+      <h2>When you pay</h2>
+      <ul>
+        <li>
+          You enter a mobile money number. Our server passes it to Lipila, the
+          company that handles the payment, with the amount and a random
+          reference.
+        </li>
+        <li>
+          We do not write your number to a database, a file or a log. To stop
+          people from sending many payment prompts, our server holds your number
+          and your internet (IP) address in its memory for a short time, about
+          10 minutes.
+        </li>
+        <li>
+          Lipila and your mobile network keep their own record of the payment
+          under their own policies. We can see payments made to us in our Lipila
+          account, including the number, amount, time and reference. We use this
+          to answer questions about payments, to make refunds and to keep the
+          accounts that the law requires.
+        </li>
+        <li>
+          We never see or ask for your mobile money PIN. Enter it only in the
+          prompt from your network.
+        </li>
+      </ul>
+
+      <h2>What is saved on your device</h2>
+      <p>
+        When you pay, your browser saves the payment reference so that you do
+        not pay twice if the page closes. It is removed when you download, or
+        when we learn that the payment failed. It does not contain your number
+        or your files. You can remove it at any time by clearing this
+        site&apos;s data in your browser. We use no cookies, adverts or
+        tracking.
+      </p>
+
+      <h2>Technical records</h2>
+      <p>
+        The companies that host this site may keep short technical logs, such as
+        IP addresses and the pages requested, to keep the service running and
+        safe.
+      </p>
+
+      <h2>If you email us</h2>
+      <p>
+        We receive your email address and what you write. We use them only to
+        help you. Please do not send us your PIN or private files.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Under Zambia&apos;s Data Protection Act you can ask what information we
+        have about you, and ask us to correct or delete it. Because we keep so
+        little, this will normally be only emails and payment records. You can
+        also complain to the Data Protection Commissioner.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, we will update this page and the date at the
+        top.
+      </p>
+    </LegalPage>
+  );
+}
