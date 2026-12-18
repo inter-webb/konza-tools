@@ -78,6 +78,21 @@ describe('compressImage', () => {
     );
   });
 
+  it('uses only the chosen area', async () => {
+    await encodeImage(new Blob(), 'png', 80, () => ({
+      width: 500,
+      height: 500,
+      area: { left: 200, top: 100, width: 1000, height: 1000 },
+    }));
+    expect(context.drawImage).toHaveBeenCalledWith(
+      expect.anything(),
+      -100,
+      -50,
+      1920,
+      1080,
+    );
+  });
+
   it('puts white behind JPEG', async () => {
     await compressImage(new Blob(), 'jpeg', 80);
     expect(context.fillRect).toHaveBeenCalledWith(0, 0, 1920, 1080);

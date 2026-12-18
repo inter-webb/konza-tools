@@ -63,12 +63,12 @@ describe('ToolFinder', () => {
   });
 
   it('says when the best match is not built yet, without linking it', async () => {
-    await ask('passport photo');
+    await ask('remove photo background');
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Passport & ID Photos is coming soon. This may help for now:',
+      'Background Removal is coming soon. This may help for now:',
     );
     expect(
-      screen.queryByRole('link', { name: 'Passport & ID Photos' }),
+      screen.queryByRole('link', { name: 'Background Removal' }),
     ).not.toBeInTheDocument();
   });
 

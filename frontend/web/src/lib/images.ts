@@ -24,9 +24,12 @@ export function imageName(original: string, format: string, suffix = '') {
   return `${base}${suffix}.${format === 'jpeg' ? 'jpg' : format}`;
 }
 
+type Area = { left: number; top: number; width: number; height: number };
+
 /**
  * Writes an image again in the browser, at the size that `sizeFor` returns.
  * With `crop` the image keeps its shape and loses its outer edges instead.
+ * With `area` only that part of the image is used, in the image's own pixels.
  * `quality` is 0 to 100; PNG ignores it.
  */
 export async function encodeImage(
@@ -36,12 +39,12 @@ export async function encodeImage(
   sizeFor: (
     width: number,
     height: number,
-  ) => { width: number; height: number; crop?: boolean },
+  ) => { width: number; height: number; crop?: boolean; area?: Area },
 ): Promise<Blob> {
   const image = await createImageBitmap(file);
 
   try {
-    const { width, height, crop } = sizeFor(image.width, image.height);
+    const { width, height, crop, area } = sizeFor(image.width, image.height);
     const canvas = document.createElement('canvas');
 
     Object.assign(canvas, { width, height });
@@ -57,18 +60,30 @@ export async function encodeImage(
     }
     context.imageSmoothingQuality = 'high';
 
-    const scale = Math.max(width / image.width, height / image.height);
-    const drawn = crop
-      ? { width: image.width * scale, height: image.height * scale }
-      : { width, height };
+    if (area) {
+      const scale = width / area.width;
 
-    context.drawImage(
-      image,
-      (width - drawn.width) / 2,
-      (height - drawn.height) / 2,
-      drawn.width,
-      drawn.height,
-    );
+      context.drawImage(
+        image,
+        -area.left * scale,
+        -area.top * scale,
+        image.width * scale,
+        image.height * scale,
+      );
+    } else {
+      const scale = Math.max(width / image.width, height / image.height);
+      const drawn = crop
+        ? { width: image.width * scale, height: image.height * scale }
+        : { width, height };
+
+      context.drawImage(
+        image,
+        (width - drawn.width) / 2,
+        (height - drawn.height) / 2,
+        drawn.width,
+        drawn.height,
+      );
+    }
 
     const type = `image/${format}`;
     const blob = await new Promise<Blob | null>((resolve) =>

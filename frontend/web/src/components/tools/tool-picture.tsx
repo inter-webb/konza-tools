@@ -53,6 +53,34 @@ function Sheet({
 }
 
 const pictures: Record<string, { field: string; art: ReactNode }> = {
+  'passport-photo': {
+    field: 'bg-field-clay',
+    art: (
+      <>
+        {[0, 1, 2, 3].map((index) => (
+          <g
+            key={index}
+            transform={`translate(${30 + (index % 2) * 32} ${11 + (index >> 1) * 38})`}
+          >
+            <g
+              className={index === 0 ? undefined : 'fix'}
+              style={
+                index === 0
+                  ? undefined
+                  : from(
+                      `translate(${-(index % 2) * 32}px, ${-(index >> 1) * 38}px)`,
+                    )
+              }
+            >
+              <rect fill="#fff" height="36" rx="3" width="28" />
+              <circle className="fill-sun" cx="14" cy="14" r="6" />
+              <path className="fill-accent" d="M4 33a10 10 0 0 1 20 0Z" />
+            </g>
+          </g>
+        ))}
+      </>
+    ),
+  },
   'qr-code': {
     field: 'bg-field-sun',
     art: (

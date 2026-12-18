@@ -28,7 +28,7 @@ Built first, in this order. None of these needs a server.
 | 7   | Invoices, quotes, receipts    |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 8   | CV and cover letter           |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 9   | QR Code                       |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
-| 10  | Passport and ID photos        |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 10  | Passport and ID photos        |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 11  | Background Removal            |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
 | 12  | PDF Compress                  |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
 | 13  | Building materials estimator  |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
@@ -53,7 +53,10 @@ Built first, in this order. None of these needs a server.
   in the invoice tool. Nothing typed is saved, so a closed page means typing it again.
 - **QR Code:** a check on a real phone, including a scan of a printed code. Links and text only. The
   picture shows after payment, because a code works from the screen too.
-- **Passport photos:** crop to size and a print sheet. Needs confirmed photo sizes per document.
+- **Passport photos:** a check on a real phone, and a printed sheet measured with a ruler. The size
+  for a Zambian passport is not confirmed: photo websites disagree and no official page was found.
+  The tool tells people to ask their office. Ask the Passport Office, then name the size. The
+  background is not changed.
 - **Background Removal:** the old screen only clears bright pixels. Needs an in-browser model. Check
   the download size, because users pay for that data.
 - **PDF Compress:** the old screen returns the original file and shows an invented size. The hardest

@@ -55,8 +55,8 @@ export const tools: Tool[] = [
     name: 'Passport & ID Photos',
     description: 'Crop a photo to size and lay it out for printing',
     category: 'documents',
-    status: 'planned',
-    keywords: ['visa', 'id'],
+    status: 'ready',
+    keywords: ['visa', 'id', 'picture'],
   },
   {
     id: 'pdf-merge',
