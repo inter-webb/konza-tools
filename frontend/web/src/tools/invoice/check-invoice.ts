@@ -1,3 +1,5 @@
+import { FormProblem } from '@/lib/pdf-text';
+
 export const kinds = {
   invoice: {
     label: 'Invoice',
@@ -55,9 +57,6 @@ export type CheckedInvoice = Omit<InvoiceForm, 'items'> & {
   total: bigint;
 };
 
-/** A problem the user can put right. */
-export class InvoiceError extends Error {}
-
 /** "1,500.5" with 2 decimals becomes 150050. Null when it is not a number. */
 function readDecimal(text: string, decimals: number): bigint | null {
   const match = text
@@ -90,23 +89,13 @@ export function formatMoney(ngwee: bigint): string {
   return `K${kwacha}.${digits.slice(-2)}`;
 }
 
-/** 2026-12-18 becomes "18 December 2026". */
-export function formatDate(date: string): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
 const MAX_TOTAL = BigInt(99_999_999_999); // what fits in the amount column
 
-/** Works out the amounts, or throws an InvoiceError that says what to fix. */
+/** Works out the amounts, or throws an FormProblem that says what to fix. */
 export function checkInvoice(form: InvoiceForm): CheckedInvoice {
   if (!kinds[form.kind].until) form = { ...form, until: '' };
   if (form.until && form.until < form.date) {
-    throw new InvoiceError(
+    throw new FormProblem(
       `${kinds[form.kind].until} is before the date of the document.`,
     );
   }
@@ -116,7 +105,7 @@ export function checkInvoice(form: InvoiceForm): CheckedInvoice {
     const amount = lineAmount(item);
 
     if (amount === null) {
-      throw new InvoiceError(
+      throw new FormProblem(
         `Item ${index + 1}: check the quantity and price. Write numbers such as 2 and 1500.50.`,
       );
     }
@@ -130,7 +119,7 @@ export function checkInvoice(form: InvoiceForm): CheckedInvoice {
     };
   });
 
-  if (total > MAX_TOTAL) throw new InvoiceError('The total is too large.');
+  if (total > MAX_TOTAL) throw new FormProblem('The total is too large.');
 
   return { ...form, items, total };
 }

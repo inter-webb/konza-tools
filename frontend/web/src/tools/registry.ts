@@ -45,10 +45,10 @@ export const tools: Tool[] = [
   {
     id: 'cv-builder',
     name: 'CV & Cover Letter',
-    description: 'Fill in a form and download a ready CV',
+    description: 'Make a CV or a cover letter as a PDF',
     category: 'documents',
-    status: 'planned',
-    keywords: ['resume', 'job'],
+    status: 'ready',
+    keywords: ['cv', 'cover', 'letter', 'resume', 'job', 'application'],
   },
   {
     id: 'passport-photo',

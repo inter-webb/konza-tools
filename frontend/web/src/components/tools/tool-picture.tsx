@@ -53,6 +53,18 @@ function Sheet({
 }
 
 const pictures: Record<string, { field: string; art: ReactNode }> = {
+  'cv-builder': {
+    field: 'bg-field-sky',
+    art: (
+      <>
+        <Sheet className="fill-accent" x={48} y={14} />
+        <g className="fix" style={from('translate(-22px, 14px) scale(0.5)')}>
+          <circle className="fill-sun" cx="40" cy="50" r="10" />
+          <path className="fill-accent" d="M22 82a18 18 0 0 1 36 0Z" />
+        </g>
+      </>
+    ),
+  },
   invoice: {
     field: 'bg-field-green',
     art: (

@@ -16,12 +16,14 @@ import { Working } from '@/components/tools/working';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { today } from '@/lib/dates';
+import { FormProblem } from '@/lib/pdf-text';
 
 import {
   type Business,
   checkInvoice,
   formatMoney,
-  InvoiceError,
   type InvoiceForm,
   type Item,
   type Kind,
@@ -54,14 +56,6 @@ const emptyForm: InvoiceForm = {
   items: [emptyItem],
   note: '',
 };
-
-/** Today on this device, as YYYY-MM-DD. */
-function today() {
-  const now = new Date();
-  const pad = (part: number) => String(part).padStart(2, '0');
-
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
 
 const never = () => () => {};
 const nothing = () => '';
@@ -129,7 +123,7 @@ export function Invoice() {
       setOutput({ ...result, name: `${form.kind}-${number}.pdf` });
     } catch (reason) {
       setError(
-        reason instanceof InvoiceError
+        reason instanceof FormProblem
           ? reason.message
           : 'Could not make the PDF. Check your connection and try again.',
       );
@@ -318,22 +312,15 @@ export function Invoice() {
           </Card>
 
           <Card className="p-4">
-            <label
-              className="mb-0.5 block pl-1 text-sm font-medium text-gray-700"
-              htmlFor="note"
-            >
-              Note
-            </label>
-            <textarea
-              className="block w-full rounded-xl border-2 border-control bg-white px-3 py-2 text-base text-gray-900 caret-accent placeholder:text-gray-500 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-hidden"
-              id="note"
+            <Textarea
+              label="Note"
               maxLength={600}
+              name="note"
               placeholder={
                 form.kind === 'receipt'
                   ? 'Such as: paid in cash'
                   : 'Such as: how to pay you'
               }
-              rows={3}
               value={form.note}
               onChange={(event) => change({ note: event.target.value })}
             />

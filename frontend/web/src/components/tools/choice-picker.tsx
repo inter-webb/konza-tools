@@ -15,7 +15,7 @@ export function ChoicePicker<Value extends string>({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium">{legend}</legend>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid auto-cols-fr grid-flow-col gap-2">
         {options.map(({ value, label }) => (
           <label
             key={value}

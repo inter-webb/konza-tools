@@ -1,12 +1,9 @@
 import type { PDFFont } from '@cantoo/pdf-lib';
 
-import {
-  type CheckedInvoice,
-  formatDate,
-  formatMoney,
-  InvoiceError,
-  kinds,
-} from './check-invoice';
+import { formatDate } from '@/lib/dates';
+import { checkCharacters, clean, wrap } from '@/lib/pdf-text';
+
+import { type CheckedInvoice, formatMoney, kinds } from './check-invoice';
 
 const PAGE = { width: 595.28, height: 841.89 }; // A4
 const LEFT = 48;
@@ -15,44 +12,6 @@ const BOTTOM = 72; // the footer is below this
 const QUANTITY_RIGHT = 360;
 const PRICE_RIGHT = 450;
 const DESCRIPTION_WIDTH = 240;
-
-/** Breaks text into lines, and breaks words that are wider than a line. */
-export function wrap(
-  text: string,
-  width: number,
-  measure: (text: string) => number,
-): string[] {
-  return text.split('\n').flatMap((paragraph) => {
-    const lines: string[] = [];
-    let line = '';
-
-    for (const word of paragraph.split(' ')) {
-      const longer = line ? `${line} ${word}` : word;
-
-      if (measure(longer) <= width) {
-        line = longer;
-        continue;
-      }
-      if (line) lines.push(line);
-      line = '';
-      for (const character of word) {
-        if (line && measure(line + character) > width) {
-          lines.push(line);
-          line = '';
-        }
-        line += character;
-      }
-    }
-
-    return [...lines, line];
-  });
-}
-
-const clean = (text: string) =>
-  text
-    .normalize('NFC')
-    .replace(/[^\S\n]+/g, ' ')
-    .trim();
 
 /** Makes the PDF. Long lists continue on new pages. */
 export async function drawInvoice(
@@ -68,29 +27,14 @@ export async function drawInvoice(
   const { label, to, until, total } = kinds[invoice.kind];
   const { business } = invoice;
 
-  // The built-in fonts keep the file small but only know Western letters
-  const known = new Set(regular.getCharacterSet());
-  const unknown = new Set(
-    [
-      ...Object.values(business),
-      invoice.customer,
-      invoice.customerDetails,
-      invoice.number,
-      invoice.note,
-      ...invoice.items.map((item) => item.description),
-    ].flatMap((text) =>
-      [...clean(text)].filter(
-        (character) =>
-          character !== '\n' && !known.has(character.codePointAt(0)!),
-      ),
-    ),
-  );
-
-  if (unknown.size > 0) {
-    throw new InvoiceError(
-      `The PDF cannot show these characters: ${[...unknown].join(' ')} Take them out and try again.`,
-    );
-  }
+  checkCharacters(regular, [
+    ...Object.values(business),
+    invoice.customer,
+    invoice.customerDetails,
+    invoice.number,
+    invoice.note,
+    ...invoice.items.map((item) => item.description),
+  ]);
 
   let page = pdf.addPage([PAGE.width, PAGE.height]);
   let y = PAGE.height - LEFT;

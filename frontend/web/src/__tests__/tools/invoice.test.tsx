@@ -3,15 +3,16 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import InvoicePage from '@/app/(tools)/invoice/page';
+import { formatDate } from '@/lib/dates';
 import { downloadBlob } from '@/lib/files';
+import { wrap } from '@/lib/pdf-text';
 import {
   checkInvoice,
-  formatDate,
   formatMoney,
   type InvoiceForm,
   lineAmount,
 } from '@/tools/invoice/check-invoice';
-import { drawInvoice, wrap } from '@/tools/invoice/draw-invoice';
+import { drawInvoice } from '@/tools/invoice/draw-invoice';
 
 vi.mock('@/lib/files', async (original) => ({
   ...(await original<typeof import('@/lib/files')>()),

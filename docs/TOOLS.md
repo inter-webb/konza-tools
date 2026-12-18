@@ -26,7 +26,7 @@ Built first, in this order. None of these needs a server.
 | 5   | Image Resize                  |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 6   | Image Convert                 |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 7   | Invoices, quotes, receipts    |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
-| 8   | CV and cover letter           |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 8   | CV and cover letter           |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 9   | QR Code                       |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 | 10  | Passport and ID photos        |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 | 11  | Background Removal            |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
@@ -49,7 +49,8 @@ Built first, in this order. None of these needs a server.
 - **Invoices, quotes, receipts:** a check on a real phone, and ZRA's answer on who may use a plain
   invoice (see [legal review](legal-review.md)). The PDF shows Western letters only; other
   characters are refused with a message. No logo, discount or VAT.
-- **CV:** form, a few templates, PDF output.
+- **CV and cover letter:** a check on a real phone. Three styles, no photo. Western letters only, as
+  in the invoice tool. Nothing typed is saved, so a closed page means typing it again.
 - **QR Code:** a small QR library and a PNG download.
 - **Passport photos:** crop to size and a print sheet. Needs confirmed photo sizes per document.
 - **Background Removal:** the old screen only clears bright pixels. Needs an in-browser model. Check
