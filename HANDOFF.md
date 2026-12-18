@@ -1,6 +1,7 @@
 # Handoff: 2026-12-18
 
-Start here in a new session, then read `AGENTS.md` and `docs/TOOLS.md`.
+Open `D:\dev\fullstack\konza` in a new session and say "read HANDOFF.md and continue". Then read
+`AGENTS.md` and `docs/TOOLS.md`.
 
 ## The goal
 
@@ -35,20 +36,18 @@ All of it is still in git history at `da929d6`.
 Type check, lint, production build, 40 web tests and the Go tests pass. The main screens were viewed
 at 360px.
 
+CI passes on `main`. Full coverage suites, gate 85%: web 94.2% of statements, backend 93.8%. The web
+figure leaves out the four placeholder tools and the UI parts only they use.
+
 ## Not checked
 
-- **The 85% gates have not been run yet.** They are set up in `vitest.config.ts` and CI. Run
-  `pnpm test:coverage` and the Go coverage command in `README.md`. The web gate leaves out the four
-  placeholder tools.
-- CI has never run.
 - Image Compress with real photos on a real phone. Its tests replace the browser's image functions.
 
 ## Next
 
-1. Run both coverage gates.
-2. Build PDF Merge, then Split, then images to PDF; they can share one PDF library. Choose one that
+1. Build PDF Merge, then Split, then images to PDF; they can share one PDF library. Choose one that
    is still maintained.
-3. Continue down the list in `docs/TOOLS.md`.
+2. Continue down the list in `docs/TOOLS.md`.
 
 ## Waiting on the owner
 
