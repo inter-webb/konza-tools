@@ -10,7 +10,7 @@
           "docs/brand/atlas/index.html"
         ],
         "createdAt": "2026-12-18T20:57:05.028Z",
-        "reason": "Claude: measured false positive, padding is set by padding-block and by app.css"
+        "reason": "measured false positive, padding is set by padding-block and by app.css"
       },
       {
         "rule": "cramped-padding",
@@ -19,7 +19,7 @@
           "docs/brand/atlas/start.html"
         ],
         "createdAt": "2026-12-18T20:57:05.159Z",
-        "reason": "Claude: measured false positive, padding is set by padding-block and by app.css"
+        "reason": "measured false positive, padding is set by padding-block and by app.css"
       },
       {
         "rule": "marketing-buzzword",
@@ -28,7 +28,16 @@
           "docs/brand/atlas/index.html"
         ],
         "createdAt": "2026-12-18T20:57:05.302Z",
-        "reason": "Claude: the phrase is quoted in the Not column, as wording to avoid"
+        "reason": "the phrase is quoted in the Not column, as wording to avoid"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/web/src/tools/pdf-compress/pdf-compress.tsx"
+        ],
+        "createdAt": "2026-12-18T22:18:55.722Z",
+        "reason": "False positive: the ref callback sets src to a local object URL"
       }
     ]
   }

@@ -18,10 +18,7 @@ The same `<id>` is the folder, the URL and the registry entry.
 2. Write the work as plain functions, with tests.
 3. Write the screen inside `<ToolPage id="...">`. Copy `image-compress`.
 4. Add the page.
-5. If it replaces a placeholder, delete its line from `coverage.exclude` in `vitest.config.ts`. When
-   the last placeholder is gone, delete any of `ui/label`, `ui/progress`, `ui/select`, `ui/slider`
-   and `ui/switch` that nothing uses.
-6. Set its status to `ready` and update its row in [TOOLS.md](../TOOLS.md).
+5. Set its status to `ready` and update its row in [TOOLS.md](../TOOLS.md).
 
 ## Screens
 

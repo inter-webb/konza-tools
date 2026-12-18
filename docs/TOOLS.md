@@ -30,7 +30,7 @@ Built first, in this order. None of these needs a server.
 | 9   | QR Code                       |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 10  | Passport and ID photos        |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 11  | Background Removal            |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
-| 12  | PDF Compress                  |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
+| 12  | PDF Compress                  |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 13  | Building materials estimator  |   ✅   |     ⬜      |    ✅    |  ✅   |  ⬜   |   ✅    | 4/6  |
 | 14  | Text Extractor                |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 
@@ -62,8 +62,10 @@ Built first, in this order. None of these needs a server.
   downloads about 8 MB, all from our own server, and the page says so. That needs a host that
   compresses `.wasm` files; without it, it is 19 MB. The preview before payment is large, so that
   people can judge the edges.
-- **PDF Compress:** the old screen returns the original file and shows an invented size. The hardest
-  of the PDF tools: shrinking the images inside a PDF in a browser needs research first.
+- **PDF Compress:** a check on a real phone, with a long scan. It makes the pictures smaller and
+  leaves text alone, so a PDF without large pictures is refused before payment. It skips pictures in
+  CMYK, black and white, with few colors, or packed with a predictor. A digital signature in the PDF
+  stops being valid. Files locked with a password are refused.
 - **Estimator:** built at `/materials-estimator`, but not linked. A quantity surveyor has to confirm
   [the figures](materials-estimator.md) first: those for mortar and plaster have no good source. No
   prices, because nobody keeps a price list up to date.
@@ -89,5 +91,3 @@ Built first, in this order. None of these needs a server.
 - [x] A support contact: support@inter-webb.com
 - [x] Final icon
 - [ ] Share image
-- [x] The placeholder tool (PDF Compress) has no page. Its old screen is in `src/tools/`; add the
-      page back when the tool is real

@@ -15,16 +15,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: [
-        'src/__tests__/**',
-        'src/test/**',
-        // Placeholder tools: they fake their result and are not linked in the
-        // app. Delete a tool's line here when you build it for real.
-        'src/tools/background-removal/**',
-        'src/tools/pdf-compress/**',
-        // Used only by those placeholder tools
-        'src/components/ui/{label,progress,select,slider,switch}.tsx',
-      ],
+      exclude: ['src/__tests__/**', 'src/test/**'],
       thresholds: { lines: 85, functions: 85, statements: 85, branches: 85 },
     },
   },

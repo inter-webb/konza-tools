@@ -326,6 +326,28 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
       </>
     ),
   },
+  'pdf-compress': {
+    field: 'bg-field-sun',
+    art: (
+      <>
+        <rect
+          className="stroke-accent"
+          fill="none"
+          height="80"
+          opacity="0.45"
+          rx="6"
+          strokeDasharray="5 5"
+          strokeWidth="2"
+          width="60"
+          x="30"
+          y="8"
+        />
+        <g className="fix" style={from('scale(1.4)')}>
+          <Sheet className="fill-accent" x={40} y={20} />
+        </g>
+      </>
+    ),
+  },
   'pdf-convert': {
     field: 'bg-field-clay',
     art: (

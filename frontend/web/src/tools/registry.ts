@@ -79,8 +79,8 @@ export const tools: Tool[] = [
     name: 'PDF Compress',
     description: 'Make a PDF smaller so it is easier to send',
     category: 'pdf',
-    status: 'building',
-    keywords: ['smaller', 'reduce', 'size'],
+    status: 'ready',
+    keywords: ['smaller', 'reduce', 'size', 'scan', 'email'],
   },
   {
     id: 'pdf-convert',

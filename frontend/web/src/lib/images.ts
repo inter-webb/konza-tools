@@ -33,7 +33,7 @@ type Area = { left: number; top: number; width: number; height: number };
  * `quality` is 0 to 100; PNG ignores it.
  */
 export async function encodeImage(
-  file: Blob,
+  file: Blob | ImageData,
   format: ImageFormat,
   quality: number,
   sizeFor: (

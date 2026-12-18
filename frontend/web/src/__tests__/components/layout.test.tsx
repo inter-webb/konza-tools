@@ -63,12 +63,12 @@ describe('ToolFinder', () => {
   });
 
   it('says when the best match is not built yet, without linking it', async () => {
-    await ask('compress a pdf');
+    await ask('cement');
     expect(screen.getByRole('status')).toHaveTextContent(
-      'PDF Compress is coming soon. This may help for now:',
+      'Building Materials Estimator is coming soon.',
     );
     expect(
-      screen.queryByRole('link', { name: 'PDF Compress' }),
+      screen.queryByRole('link', { name: 'Building Materials Estimator' }),
     ).not.toBeInTheDocument();
   });
 
