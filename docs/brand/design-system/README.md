@@ -1,0 +1,185 @@
+# Konza design system
+
+![The Konza Atlas: the logo, and three phone screens](../atlas-preview.png)
+
+How Konza looks, moves and speaks. Read it before you add or change a screen.
+
+The code is the source of truth. This book holds the rules the code cannot state. The Atlas is this
+book as a web page, next to the real colors and components. Open `docs/brand/atlas/index.html` in a
+browser to read it.
+
+After you change a color, a component or this book, run `pnpm atlas` in `frontend/web` and commit
+the files it writes to `docs/brand/atlas/`. Never edit those by hand.
+
+## Idea
+
+Konza fixes small digital jobs on a cheap phone. Every design choice serves three ideas:
+
+- **Show the repair.** A picture of a tool shows what the tool does: a photo shrinks, two sheets
+  join. The finished state is the resting state.
+- **One job per screen.** One column, one main button, one result.
+- **Say what is true.** Show real sizes and real results. Never show a fake number or a fake
+  progress bar.
+
+## Logo
+
+A wrench across a gear: the tool, and the thing that works again. The gear is sun, the wrench is
+accent green.
+
+- The drawing lives in `src/components/layout/logo.tsx`. Use `<LogoMark>`, not a copy of it.
+- On a colored ground, set `--mark-gap` to that ground and `--mark-wrench` to a color that shows on
+  it.
+- Keep clear space of a quarter of the mark on all sides. The smallest size is 16px.
+- The name is "Konza", in Gabarito ExtraBold, to the right of the mark.
+- The gear may turn. The wrench never does.
+- Do not recolor the gear, add an outline or a shadow, or put the mark on a photo.
+
+## Color
+
+One green does the work: buttons, links, icons, selected states. Sun is for small bright moments on
+green or in a drawing. The four fields are flat grounds behind tool pictures.
+
+- Sun never carries text or meaning on white, because it is too pale there. Dark text on sun is
+  fine.
+- Neutrals have a little green in them. Do not use pure gray, and do not add a second accent.
+- Fields are flat. No gradients.
+- Color never carries a message alone. Say it in words too.
+- Konza is light only for now. `providers.tsx` forces it.
+
+Each color has a job and a list of grounds it may sit on, in `docs/brand/design-system/tokens.json`.
+Text needs a contrast of 4.5:1 on each ground. Icons and control outlines need 3:1. The build stops
+if a pair fails.
+
+## Type
+
+Gabarito for headings and the name. The phone's own font for everything else, because it costs no
+data. Gabarito is cut down to basic Latin and weighs 18 KB.
+
+| Use             | Classes                   | Size |
+| --------------- | ------------------------- | ---- |
+| Home title      | `text-4xl font-extrabold` | 36px |
+| Tool name       | `text-3xl font-extrabold` | 30px |
+| Section, result | `text-2xl font-bold`      | 24px |
+| Card title      | `text-lg font-bold`       | 18px |
+| Body, buttons   | `text-base`               | 16px |
+| Details         | `text-sm text-gray-600`   | 14px |
+
+- Anything the user types in is 16px or more. Smaller text makes an iPhone zoom in.
+- Headings use sentence case. Tool names keep their capitals.
+- Let long file names wrap with `wrap-anywhere`. Names from WhatsApp differ only near the end.
+- No text under 14px.
+
+## Space and shape
+
+- Design at 360px wide first, with 16px at each side.
+- Anything that can be tapped is at least 44px high and 44px wide.
+- Cards and large boxes use `rounded-2xl` (16px). Buttons and fields use `rounded-xl` (12px).
+- Cards have a thin border and no shadow. Only something that floats may have a shadow.
+- A control has a 2px `border-control` outline, so it shows in bright sun.
+- A tool screen is one column, at most 672px wide. The home page is at most 1024px wide.
+
+## Motion
+
+Motion shows what happened. It is CSS only, so it costs almost no data.
+
+| Name             | What it does                                | Time  |
+| ---------------- | ------------------------------------------- | ----- |
+| `animate-rise`   | New things come up into place               | 420ms |
+| `animate-shrink` | The size bar goes from full to what is left | 900ms |
+| `animate-turn`   | The gear turns while a tool works           | Loops |
+| `.fix`           | A tool picture plays its repair             | 900ms |
+
+- New things ease out with `ease-out-strong`.
+- `animate-turn` is the only loop, and only while work is really going on.
+- With reduced motion switched on, all of it stops. The page must still make sense.
+
+## Tool pictures
+
+Every ready tool has one, in `src/components/tools/tool-picture.tsx`. Point at one to play it again.
+
+- Draw on a 120 by 96 grid with flat shapes: white for the paper or photo, accent and sun for
+  detail.
+- Draw the finished state. Give each moving part a `--from` that says where it came from.
+- Choose one field color. Tools next to each other on the home page need different ones.
+- No faces, no sparkles, no emoji.
+
+## Components
+
+These are the real components, not copies. Look here before you make a new one.
+
+### Button
+
+`src/components/ui/button.tsx`. One primary button per step. `outline` is for the second choice.
+`ghost` is for icons and tools in a row. The label says what will happen: "Make smaller", "Join into
+one PDF", never "Submit". While a tool works, the label becomes `<Working>`.
+
+### File picker
+
+`src/components/tools/file-picker.tsx`. The first thing on each tool screen that takes files. It
+names any file it refuses and keeps the work already done.
+
+### Input
+
+`src/components/ui/input.tsx`. Always give it a `label` and a `name`. The placeholder is an example,
+never the label.
+
+### Format picker
+
+`src/components/tools/format-picker.tsx`. Use a row of choices for a few short options. Do not hide
+them in a menu.
+
+### File order list
+
+`src/components/tools/file-order-list.tsx`. For files where the order matters. Buttons move them,
+because dragging is hard on a small phone.
+
+### Error message
+
+`src/components/tools/error-message.tsx`. Name the file, say what happened and what to try next. One
+bad file never stops the others.
+
+### Result card
+
+`src/components/tools/result-card.tsx`. Shows what the user gets before they pay: name, size in
+pixels, old and new file size. If the file did not get smaller, it says so.
+
+### Tool card
+
+`src/components/tools/tool-card.tsx`. For ready tools only. Tools that are not ready go in the plain
+"Coming soon" list and are never links.
+
+## Screens
+
+Every file tool has the same order: picture and name, file picker, choices, one main button, result,
+download.
+
+- When the work is done, the result heading takes focus and scrolls into view.
+- Result details stay outside `<PaymentGate>`. Download buttons go inside it and use
+  `<DownloadButton>`.
+- Say on the tool screen that it is free, or that the price comes before payment.
+
+## Words
+
+Many users read English as a second language, on a small screen, in a hurry.
+
+- Use short, common words and short sentences. Talk to "you".
+- Say "photo", not "asset". Say "make smaller", not "optimize".
+- Use real numbers: "59% smaller", not "much smaller".
+- Say what went wrong and what to do. Do not blame the user, and do not say "Oops".
+- No exclamation marks, no emoji, no hype.
+
+| Say                                                    | Not                          |
+| ------------------------------------------------------ | ---------------------------- |
+| Your photo is ready                                    | Success! Processing complete |
+| This tool cannot use notes.txt. Choose photos instead. | Invalid file type            |
+| Not smaller. Try JPEG or a lower quality.              | 0% savings                   |
+| Your files never leave your device                     | Enterprise-grade privacy     |
+
+## Before you ship a screen
+
+- It works at 360px wide with no sideways scroll, and in landscape.
+- It works with the keyboard alone, and the focus ring shows.
+- It copes with a long file name, a broken file and a wrong file type.
+- It makes sense with reduced motion on.
+- New colors are in `tokens.json`, and `pnpm atlas` passes.
+- Someone has used it on a real, cheap Android phone.

@@ -36,6 +36,14 @@ go test ./... -coverpkg=./... -coverprofile=coverage.out
 bash ../tools/check-go-coverage.sh 85
 ```
 
+## Design
+
+[![The Konza Atlas: the logo, and three phone screens](docs/brand/atlas-preview.png)](docs/brand/design-system/README.md)
+
+The [design system](docs/brand/design-system/README.md) says how Konza looks, moves and speaks. The
+Atlas is the same book as a web page, with the real colors and components. GitHub shows HTML as
+code, so clone the repository and open `docs/brand/atlas/index.html` in a browser.
+
 ## Layout
 
 ```
@@ -55,5 +63,6 @@ konza/
 
 - [Tool checklist](docs/TOOLS.md)
 - [How the system works](docs/architecture/00-system.md)
+- [Design system](docs/brand/design-system/README.md)
 - [Conventions and adding a tool](docs/development/00-conventions.md)
 - [Handoff](HANDOFF.md)

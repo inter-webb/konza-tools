@@ -1,6 +1,8 @@
 # Konza: agent instructions
 
-Read `docs/TOOLS.md` for status and `docs/development/00-conventions.md` before adding a tool.
+Read `docs/TOOLS.md` for status and `docs/development/00-conventions.md` before adding a tool. Read
+`docs/brand/design-system/README.md` before you add or change a screen. A new color also needs a row
+in `tokens.json` beside it; `pnpm atlas --check` in `frontend/web` tests its contrast.
 
 ## Product rules
 

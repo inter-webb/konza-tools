@@ -35,6 +35,7 @@ export function Button({
     buttonVariants({ size, variant }),
     // 44px high at every width, so it can be tapped on a tablet too
     'h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto',
+    variant === 'outline' && 'border-2 border-control bg-white',
     className,
   );
 

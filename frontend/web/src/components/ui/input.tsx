@@ -47,7 +47,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={cn(
               'pl-1 text-sm font-medium text-nowrap text-gray-700 mb-0.5',
               {
-                'text-red-500': isInvalid,
+                'text-red-800': isInvalid,
                 'opacity-50': isDisabled || props?.disabled,
               },
             )}
@@ -55,7 +55,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           >
             {label}{' '}
             {props?.required && (
-              <span className="font-bold text-red-500"> *</span>
+              <span className="font-bold text-red-800"> *</span>
             )}
           </label>
         )}
@@ -81,7 +81,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         />
         {errorText && isInvalid && (
           <span
-            className={cn('ml-1 text-xs text-red-500', classNames?.errorText)}
+            className={cn(
+              'mt-1 ml-1 text-sm text-red-800',
+              classNames?.errorText,
+            )}
           >
             {errorText}
           </span>

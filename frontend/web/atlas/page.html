@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Konza Atlas</title>
+    <meta
+      name="claude:search"
+      content="The design system and brand guide of Konza, a set of small photo and PDF tools. It shows the wrench and gear logo, colors with their contrast, type, spacing, motion, tool drawings, live components, phone screens and writing rules. Green and marigold look."
+    />
+    <link rel="stylesheet" href="app.css" />
+    <style>
+      html {
+        color-scheme: light;
+        scroll-padding-top: 72px;
+      }
+      body {
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: clip;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: auto;
+        padding-inline: 20px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--accent);
+        color: #fff;
+      }
+      .hero .wrap {
+        position: relative;
+        display: grid;
+        align-content: center;
+        min-height: min(520px, 70vh);
+        padding-block: 56px;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 7vw, 72px);
+        font-weight: 800;
+        line-height: 1;
+        max-width: 7ch;
+      }
+      .hero p {
+        margin-top: 18px;
+        max-width: 34ch;
+        font-size: 18px;
+      }
+      .mark {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        width: min(42vw, 460px);
+        transform: translateY(-50%);
+      }
+      .links {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+      }
+      .links .wrap {
+        display: flex;
+        gap: 2px;
+        overflow-x: auto;
+        padding-inline: 8px;
+      }
+      .links a {
+        flex: none;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 12px;
+      }
+      .links a:hover {
+        color: var(--accent);
+      }
+      section {
+        padding-block: 56px;
+        border-top: 1px solid var(--border);
+      }
+      section:first-of-type {
+        border: 0;
+      }
+      h2 {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+      h3 {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .words {
+        max-width: 68ch;
+      }
+      .words p,
+      .words ul,
+      .words table {
+        margin-bottom: 16px;
+      }
+      .words ul {
+        list-style: disc;
+        padding-left: 20px;
+      }
+      .words li {
+        margin-bottom: 6px;
+      }
+      .words li::marker {
+        color: var(--accent);
+      }
+      .words code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.88em;
+        background: var(--color-gray-200);
+        padding: 1px 5px;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 14px;
+        border-top: 1px solid var(--border);
+      }
+      thead th {
+        border: 0;
+        font-weight: 600;
+        color: var(--color-gray-600);
+        font-size: 14px;
+      }
+      .part {
+        display: grid;
+        gap: 8px 48px;
+        margin-top: 40px;
+      }
+      .demo {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        max-width: 400px;
+      }
+      .marks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      .marks > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        min-height: 200px;
+        background: #fff;
+        border-radius: 16px;
+      }
+      .marks > .group svg {
+        width: 112px;
+      }
+      .marks > .name {
+        font: 800 44px/1 var(--font-display);
+      }
+      .marks > .name svg {
+        width: 64px;
+      }
+      .colors {
+        margin-top: 28px;
+      }
+      .colors ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+        gap: 12px;
+      }
+      .colors li {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .colors i {
+        border-right: 1px solid var(--border);
+      }
+      .colors li > div {
+        padding: 12px 14px;
+        min-height: 96px;
+      }
+      .colors b {
+        font-size: 16px;
+      }
+      .colors span {
+        color: var(--color-gray-600);
+      }
+      .colors .ratio {
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .type {
+        display: grid;
+        gap: 20px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .type .body {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .motion {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .motion > div {
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 18px;
+        height: 170px;
+        background: #fff;
+        border-radius: 16px;
+        font-weight: 600;
+      }
+      .motion i {
+        display: block;
+        width: 64px;
+        height: 56px;
+        background: var(--accent);
+        border-radius: 12px;
+      }
+      .motion span {
+        width: 150px;
+        height: 12px;
+        border-radius: 9px;
+        background: var(--color-gray-200);
+        overflow: hidden;
+      }
+      .motion span i {
+        height: 100%;
+        border-radius: 9px;
+      }
+      .motion svg {
+        width: 56px;
+        color: var(--accent);
+      }
+      #replay {
+        justify-self: start;
+        align-self: center;
+      }
+      .pictures {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+      }
+      .pictures li > div {
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 8px;
+      }
+      .phones {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -20px;
+        padding: 8px 20px 12px;
+        scroll-padding-inline: 20px;
+      }
+      .phones figure {
+        flex: none;
+        width: 360px;
+        max-width: calc(100vw - 40px);
+        scroll-snap-align: start;
+      }
+      .phones iframe {
+        display: block;
+        width: 100%;
+        height: 720px;
+        border: 8px solid var(--color-gray-900);
+        border-radius: 32px;
+        background: var(--background);
+      }
+      .phones figcaption {
+        margin-top: 10px;
+        font-weight: 600;
+      }
+      @media (min-width: 900px) {
+        .links {
+          position: sticky;
+          top: 0;
+          z-index: 30;
+        }
+        section {
+          display: grid;
+          grid-template-columns: 300px minmax(0, 1fr);
+          column-gap: 48px;
+        }
+        section > * {
+          grid-column: 1/-1;
+        }
+        section > h2 {
+          grid-column: 1;
+        }
+        section > .words {
+          grid-column: 2;
+        }
+        .part {
+          grid-template-columns: minmax(0, 1fr) 400px;
+          align-items: start;
+        }
+      }
+      @media (max-width: 700px) {
+        .hero .wrap {
+          min-height: 0;
+          padding-block: 40px 230px;
+        }
+        .mark {
+          top: auto;
+          bottom: -60px;
+          right: -10px;
+          width: 270px;
+          transform: none;
+        }
+        table {
+          font-size: 14px;
+        }
+        th,
+        td {
+          padding: 8px 10px;
+        }
+        .marks > div {
+          min-height: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-background antialiased">
+    <header class="hero">
+      <div class="wrap">
+        <div class="mark group"><!-- hero --></div>
+        <h1>Konza Atlas</h1>
+        <p>
+          How Konza looks, moves and speaks. Built from the app's own colors and
+          components.
+        </p>
+      </div>
+    </header>
+    <nav class="links" aria-label="Sections">
+      <div class="wrap"><!-- links --></div>
+    </nav>
+    <main class="wrap">
+      <!-- body -->
+    </main>
+    <script>
+      {
+        // Parts are shown, not used: a tool card must not leave this page
+        document.querySelector('main').addEventListener('click', (event) => {
+          if (event.target.closest('.demo a')) event.preventDefault();
+        });
+        document.getElementById('replay').addEventListener('click', () => {
+          for (const part of document.querySelectorAll('.motion i')) {
+            part.style.animation = 'none';
+            void part.offsetWidth;
+            part.style.animation = '';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

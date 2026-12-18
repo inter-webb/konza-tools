@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Konza Atlas</title>
+    <meta
+      name="claude:search"
+      content="The design system and brand guide of Konza, a set of small photo and PDF tools. It shows the wrench and gear logo, colors with their contrast, type, spacing, motion, tool drawings, live components, phone screens and writing rules. Green and marigold look."
+    />
+    <link rel="stylesheet" href="app.css" />
+    <style>
+      html {
+        color-scheme: light;
+        scroll-padding-top: 72px;
+      }
+      body {
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: clip;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: auto;
+        padding-inline: 20px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--accent);
+        color: #fff;
+      }
+      .hero .wrap {
+        position: relative;
+        display: grid;
+        align-content: center;
+        min-height: min(520px, 70vh);
+        padding-block: 56px;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 7vw, 72px);
+        font-weight: 800;
+        line-height: 1;
+        max-width: 7ch;
+      }
+      .hero p {
+        margin-top: 18px;
+        max-width: 34ch;
+        font-size: 18px;
+      }
+      .mark {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        width: min(42vw, 460px);
+        transform: translateY(-50%);
+      }
+      .links {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+      }
+      .links .wrap {
+        display: flex;
+        gap: 2px;
+        overflow-x: auto;
+        padding-inline: 8px;
+      }
+      .links a {
+        flex: none;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 12px;
+      }
+      .links a:hover {
+        color: var(--accent);
+      }
+      section {
+        padding-block: 56px;
+        border-top: 1px solid var(--border);
+      }
+      section:first-of-type {
+        border: 0;
+      }
+      h2 {
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+      h3 {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .words {
+        max-width: 68ch;
+      }
+      .words p,
+      .words ul,
+      .words table {
+        margin-bottom: 16px;
+      }
+      .words ul {
+        list-style: disc;
+        padding-left: 20px;
+      }
+      .words li {
+        margin-bottom: 6px;
+      }
+      .words li::marker {
+        color: var(--accent);
+      }
+      .words code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.88em;
+        background: var(--color-gray-200);
+        padding: 1px 5px;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 14px;
+        border-top: 1px solid var(--border);
+      }
+      thead th {
+        border: 0;
+        font-weight: 600;
+        color: var(--color-gray-600);
+        font-size: 14px;
+      }
+      .part {
+        display: grid;
+        gap: 8px 48px;
+        margin-top: 40px;
+      }
+      .demo {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        max-width: 400px;
+      }
+      .marks {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      .marks > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        min-height: 200px;
+        background: #fff;
+        border-radius: 16px;
+      }
+      .marks > .group svg {
+        width: 112px;
+      }
+      .marks > .name {
+        font: 800 44px/1 var(--font-display);
+      }
+      .marks > .name svg {
+        width: 64px;
+      }
+      .colors {
+        margin-top: 28px;
+      }
+      .colors ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+        gap: 12px;
+      }
+      .colors li {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .colors i {
+        border-right: 1px solid var(--border);
+      }
+      .colors li > div {
+        padding: 12px 14px;
+        min-height: 96px;
+      }
+      .colors b {
+        font-size: 16px;
+      }
+      .colors span {
+        color: var(--color-gray-600);
+      }
+      .colors .ratio {
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .type {
+        display: grid;
+        gap: 20px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .type .body {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      .motion {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .motion > div {
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 18px;
+        height: 170px;
+        background: #fff;
+        border-radius: 16px;
+        font-weight: 600;
+      }
+      .motion i {
+        display: block;
+        width: 64px;
+        height: 56px;
+        background: var(--accent);
+        border-radius: 12px;
+      }
+      .motion span {
+        width: 150px;
+        height: 12px;
+        border-radius: 9px;
+        background: var(--color-gray-200);
+        overflow: hidden;
+      }
+      .motion span i {
+        height: 100%;
+        border-radius: 9px;
+      }
+      .motion svg {
+        width: 56px;
+        color: var(--accent);
+      }
+      #replay {
+        justify-self: start;
+        align-self: center;
+      }
+      .pictures {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 16px;
+      }
+      .pictures li > div {
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 8px;
+      }
+      .phones {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -20px;
+        padding: 8px 20px 12px;
+        scroll-padding-inline: 20px;
+      }
+      .phones figure {
+        flex: none;
+        width: 360px;
+        max-width: calc(100vw - 40px);
+        scroll-snap-align: start;
+      }
+      .phones iframe {
+        display: block;
+        width: 100%;
+        height: 720px;
+        border: 8px solid var(--color-gray-900);
+        border-radius: 32px;
+        background: var(--background);
+      }
+      .phones figcaption {
+        margin-top: 10px;
+        font-weight: 600;
+      }
+      @media (min-width: 900px) {
+        .links {
+          position: sticky;
+          top: 0;
+          z-index: 30;
+        }
+        section {
+          display: grid;
+          grid-template-columns: 300px minmax(0, 1fr);
+          column-gap: 48px;
+        }
+        section > * {
+          grid-column: 1/-1;
+        }
+        section > h2 {
+          grid-column: 1;
+        }
+        section > .words {
+          grid-column: 2;
+        }
+        .part {
+          grid-template-columns: minmax(0, 1fr) 400px;
+          align-items: start;
+        }
+      }
+      @media (max-width: 700px) {
+        .hero .wrap {
+          min-height: 0;
+          padding-block: 40px 230px;
+        }
+        .mark {
+          top: auto;
+          bottom: -60px;
+          right: -10px;
+          width: 270px;
+          transform: none;
+        }
+        table {
+          font-size: 14px;
+        }
+        th,
+        td {
+          padding: 8px 10px;
+        }
+        .marks > div {
+          min-height: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-background antialiased">
+    <header class="hero">
+      <div class="wrap">
+        <div class="mark group"><svg aria-hidden="true" viewBox="0 0 48 48" style="--mark-gap:var(--accent);--mark-wrench:#fff"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg></div>
+        <h1>Konza Atlas</h1>
+        <p>
+          How Konza looks, moves and speaks. Built from the app's own colors and
+          components.
+        </p>
+      </div>
+    </header>
+    <nav class="links" aria-label="Sections">
+      <div class="wrap"><a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#space-and-shape">Space and shape</a><a href="#motion">Motion</a><a href="#tool-pictures">Tool pictures</a><a href="#components">Components</a><a href="#screens">Screens</a><a href="#words">Words</a><a href="#before-you-ship-a-screen">Before you ship a screen</a></div>
+    </nav>
+    <main class="wrap">
+      <section id="idea"><h2>Idea</h2><div class="words"><p>Konza fixes small digital jobs on a cheap phone. Every design choice serves three ideas:</p><ul><li><b>Show the repair.</b> A picture of a tool shows what the tool does: a photo shrinks, two sheets
+  join. The finished state is the resting state.</li><li><b>One job per screen.</b> One column, one main button, one result.</li><li><b>Say what is true.</b> Show real sizes and real results. Never show a fake number or a fake
+  progress bar.</li></ul></div></section>
+<section id="logo"><h2>Logo</h2><div class="words"><p>A wrench across a gear: the tool, and the thing that works again. The gear is sun, the wrench is
+accent green.</p><ul><li>The drawing lives in <code>src/components/layout/logo.tsx</code>. Use <code>&lt;LogoMark></code>, not a copy of it.</li><li>On a colored ground, set <code>--mark-gap</code> to that ground and <code>--mark-wrench</code> to a color that shows on
+  it.</li><li>Keep clear space of a quarter of the mark on all sides. The smallest size is 16px.</li><li>The name is "Konza", in Gabarito ExtraBold, to the right of the mark.</li><li>The gear may turn. The wrench never does.</li><li>Do not recolor the gear, add an outline or a shadow, or put the mark on a photo.</li></ul></div><div class="marks"><div class="group"><svg aria-hidden="true" viewBox="0 0 48 48"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg></div><div class="group" style="--mark-gap:var(--accent);--mark-wrench:#fff;background:var(--accent)"><svg aria-hidden="true" viewBox="0 0 48 48"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg></div><div class="name"><svg aria-hidden="true" viewBox="0 0 48 48"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg>Konza</div><div class="sizes"><svg aria-hidden="true" viewBox="0 0 48 48" style="width:48px;height:48px"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="width:32px;height:32px"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="width:24px;height:24px"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg><svg aria-hidden="true" viewBox="0 0 48 48" style="width:16px;height:16px"><path class="gear fill-sun" d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73Z"></path><path d="M20.50 6.99V15.57L24.00 17.50L27.50 15.57V6.99A9.2 9.2 0 0 1 27.60 23.97V42.50A3.6 3.6 0 0 1 20.40 42.50V23.97A9.2 9.2 0 0 1 20.50 6.99Z" fill="var(--mark-wrench, var(--accent))" paint-order="stroke" stroke="var(--mark-gap, #fff)" stroke-linejoin="round" stroke-width="2.6" transform="rotate(45 24 24)"></path></svg></div></div></section>
+<section id="color"><h2>Color</h2><div class="words"><p>One green does the work: buttons, links, icons, selected states. Sun is for small bright moments on
+green or in a drawing. The four fields are flat grounds behind tool pictures.</p><ul><li>Sun never carries text or meaning on white, because it is too pale there. Dark text on sun is
+  fine.</li><li>Neutrals have a little green in them. Do not use pure gray, and do not add a second accent.</li><li>Fields are flat. No gradients.</li><li>Color never carries a message alone. Say it in words too.</li><li>Konza is light only for now. <code>providers.tsx</code> forces it.</li></ul><p>Each color has a job and a list of grounds it may sit on, in <code>docs/brand/design-system/tokens.json</code>.
+Text needs a contrast of 4.5:1 on each ground. Icons and control outlines need 3:1. The build stops
+if a pair fails.</p></div><div class="colors"><h3>Grounds</h3><ul><li><i style="background:#f2f8f4"></i><div><b>background</b> <span>#f2f8f4</span><p>The page</p></div></li><li><i style="background:#ffffff"></i><div><b>white</b> <span>#ffffff</span><p>Cards, fields, the menu and the header</p></div></li><li><i style="background:#f2f8f4"></i><div><b>gray-50</b> <span>#f2f8f4</span><p>Same as the page, for a quiet box on white</p></div></li><li><i style="background:#ebf2ed"></i><div><b>gray-100</b> <span>#ebf2ed</span><p>Pointed at: menu links and choices</p></div></li><li><i style="background:#d7e1da"></i><div><b>gray-200</b> <span>#d7e1da</span><p>Current menu link, size bar, &quot;Coming soon&quot; panel</p></div></li><li><i style="background:#e4eee7"></i><div><b>default</b> <span>#e4eee7</span><p>HeroUI&#x27;s ground for a quiet button</p></div></li></ul></div><div class="colors"><h3>Text</h3><ul><li><i style="background:#13261e"></i><div><b>foreground</b> <span>#13261e</span><p>Default text</p><p class="ratio">8.8:1 or more, lowest on sun</p></div></li><li><i style="background:#13261e"></i><div><b>gray-900</b> <span>#13261e</span><p>Headings, names, anything important</p><p class="ratio">8.8:1 or more, lowest on sun</p></div></li><li><i style="background:#33483e"></i><div><b>gray-700</b> <span>#33483e</span><p>Labels and menu links</p><p class="ratio">8.7:1 or more, lowest on gray-100</p></div></li><li><i style="background:#4a5d54"></i><div><b>gray-600</b> <span>#4a5d54</span><p>Descriptions and details</p><p class="ratio">5.2:1 or more, lowest on gray-200</p></div></li><li><i style="background:#5f7168"></i><div><b>gray-500</b> <span>#5f7168</span><p>Placeholders only</p><p class="ratio">5.2:1 or more, lowest on white</p></div></li><li><i style="background:#51625a"></i><div><b>muted</b> <span>#51625a</span><p>HeroUI&#x27;s quiet text. Prefer gray-600</p><p class="ratio">6.0:1 or more, lowest on background</p></div></li></ul></div><div class="colors"><h3>Brand</h3><ul><li><i style="background:#0b6b45"></i><div><b>accent</b> <span>#0b6b45</span><p>Main buttons, links, icons, selected states</p><p class="ratio">5.2:1 or more, lowest on field-green</p></div></li><li><i style="background:#ffffff"></i><div><b>accent-foreground</b> <span>#ffffff</span><p>Text on accent</p><p class="ratio">6.6:1 or more, lowest on accent</p></div></li><li><i style="background:#ffb21a"></i><div><b>sun</b> <span>#ffb21a</span><p>The gear, focus on green, small details</p><p class="ratio">3.6:1 or more, lowest on accent</p></div></li></ul></div><div class="colors"><h3>Fields</h3><ul><li><i style="background:#d3ecdb"></i><div><b>field-green</b> <span>#d3ecdb</span><p>Tool pictures, and a chosen option</p></div></li><li><i style="background:#ffe3a3"></i><div><b>field-sun</b> <span>#ffe3a3</span><p>Tool pictures</p></div></li><li><i style="background:#cfe5f5"></i><div><b>field-sky</b> <span>#cfe5f5</span><p>Tool pictures</p></div></li><li><i style="background:#fbd3c6"></i><div><b>field-clay</b> <span>#fbd3c6</span><p>Tool pictures</p></div></li></ul></div><div class="colors"><h3>Lines</h3><ul><li><i style="background:#778c80"></i><div><b>control</b> <span>#778c80</span><p>Outline of anything you press or type in</p><p class="ratio">3.3:1 or more, lowest on background</p></div></li><li><i style="background:#d7e1da"></i><div><b>border</b> <span>#d7e1da</span><p>Card edges. Never the only edge of a control</p></div></li><li><i style="background:#bbc8c0"></i><div><b>gray-300</b> <span>#bbc8c0</span><p>Lines of writing in a drawing</p></div></li><li><i style="background:#87978e"></i><div><b>gray-400</b> <span>#87978e</span><p>Scrollbar</p></div></li></ul></div><div class="colors"><h3>Messages</h3><ul><li><i style="background:#fef2f2"></i><div><b>red-50</b> <span>#fef2f2</span><p>Ground of an error</p></div></li><li><i style="background:#9f0712"></i><div><b>red-800</b> <span>#9f0712</span><p>Error text</p><p class="ratio">7.7:1 or more, lowest on red-50</p></div></li><li><i style="background:#973c00"></i><div><b>amber-800</b> <span>#973c00</span><p>It worked, but not as hoped</p><p class="ratio">7.1:1 or more, lowest on white</p></div></li></ul></div></section>
+<section id="type"><h2>Type</h2><div class="words"><p>Gabarito for headings and the name. The phone's own font for everything else, because it costs no
+data. Gabarito is cut down to basic Latin and weighs 18 KB.</p><table><thead><tr><th>Use</th><th>Classes</th><th>Size</th></tr></thead><tbody><tr><td>Home title</td><td><code>text-4xl font-extrabold</code></td><td>36px</td></tr><tr><td>Tool name</td><td><code>text-3xl font-extrabold</code></td><td>30px</td></tr><tr><td>Section, result</td><td><code>text-2xl font-bold</code></td><td>24px</td></tr><tr><td>Card title</td><td><code>text-lg font-bold</code></td><td>18px</td></tr><tr><td>Body, buttons</td><td><code>text-base</code></td><td>16px</td></tr><tr><td>Details</td><td><code>text-sm text-gray-600</code></td><td>14px</td></tr></tbody></table><ul><li>Anything the user types in is 16px or more. Smaller text makes an iPhone zoom in.</li><li>Headings use sentence case. Tool names keep their capitals.</li><li>Let long file names wrap with <code>wrap-anywhere</code>. Names from WhatsApp differ only near the end.</li><li>No text under 14px.</li></ul></div><div class="type font-display"><p class="text-4xl leading-none font-extrabold">What needs fixing?</p><p class="text-3xl leading-none font-extrabold">Image Compress</p><p class="text-2xl leading-tight font-bold">Your photo is ready</p><p class="text-lg leading-tight font-bold">PDF Merge</p><p class="body">Photos and PDFs, sorted on your device.</p><p class="body text-sm text-gray-600">2.65 MB to 1.09 MB</p></div></section>
+<section id="space-and-shape"><h2>Space and shape</h2><div class="words"><ul><li>Design at 360px wide first, with 16px at each side.</li><li>Anything that can be tapped is at least 44px high and 44px wide.</li><li>Cards and large boxes use <code>rounded-2xl</code> (16px). Buttons and fields use <code>rounded-xl</code> (12px).</li><li>Cards have a thin border and no shadow. Only something that floats may have a shadow.</li><li>A control has a 2px <code>border-control</code> outline, so it shows in bright sun.</li><li>A tool screen is one column, at most 672px wide. The home page is at most 1024px wide.</li></ul></div></section>
+<section id="motion"><h2>Motion</h2><div class="words"><p>Motion shows what happened. It is CSS only, so it costs almost no data.</p><table><thead><tr><th>Name</th><th>What it does</th><th>Time</th></tr></thead><tbody><tr><td><code>animate-rise</code></td><td>New things come up into place</td><td>420ms</td></tr><tr><td><code>animate-shrink</code></td><td>The size bar goes from full to what is left</td><td>900ms</td></tr><tr><td><code>animate-turn</code></td><td>The gear turns while a tool works</td><td>Loops</td></tr><tr><td><code>.fix</code></td><td>A tool picture plays its repair</td><td>900ms</td></tr></tbody></table><ul><li>New things ease out with <code>ease-out-strong</code>.</li><li><code>animate-turn</code> is the only loop, and only while work is really going on.</li><li>With reduced motion switched on, all of it stops. The page must still make sense.</li></ul></div><div class="motion"><div><i class="animate-rise"></i>animate-rise</div><div><span><i class="animate-shrink" style="width:41%"></i></span>animate-shrink</div><div><svg aria-hidden="true" class="animate-turn" viewBox="9 0 39 39"><path d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73ZM22.5 19.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z" fill="currentColor" fill-rule="evenodd"></path></svg>animate-turn</div><button class="button button--lg button--outline h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto border-2 border-control bg-white" type="button" id="replay">Play again</button></div></section>
+<section id="tool-pictures"><h2>Tool pictures</h2><div class="words"><p>Every ready tool has one, in <code>src/components/tools/tool-picture.tsx</code>. Point at one to play it again.</p><ul><li>Draw on a 120 by 96 grid with flat shapes: white for the paper or photo, accent and sun for
+  detail.</li><li>Draw the finished state. Give each moving part a <code>--from</code> that says where it came from.</li><li>Choose one field color. Tools next to each other on the home page need different ones.</li><li>No faces, no sparkles, no emoji.</li></ul></div><ul class="pictures"><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-green"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g transform="translate(34 18)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-accent" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g><g class="fix" style="--from:translate(22px, -16px) scale(0.5);--i:0"><circle class="fill-sun" cx="78" cy="68" r="15"></circle><path class="stroke-accent" d="M74 60v16M84 60l-9 8 9 8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path></g></svg></div><b>Invoices &amp; Receipts</b></li><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-sky"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g class="fix" style="--from:translate(-26px, 4px) rotate(-10deg);--i:0"><g transform="translate(30 14)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-accent" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g></g><g class="fix" style="--from:translate(26px, 6px) rotate(10deg);--i:0"><g transform="translate(49 26)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-sun" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g></g></svg></div><b>PDF Merge</b></li><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-sun"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g transform="translate(18 20)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-accent" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g><g class="fix" style="--from:translate(-40px, 8px);--i:0"><g transform="translate(64 12)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-accent" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g></g></svg></div><b>PDF Split</b></li><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-clay"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><path d="M30 14a6 6 0 0 1 6-6h34l20 20v54a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6Z" fill="#fff"></path><path class="fill-accent" d="M70 8l20 20H70Z"></path><g class="fix" style="--from:translate(-34px, -14px) rotate(-12deg);--i:0"><rect class="fill-field-clay" height="33" rx="4" width="44" x="38" y="42"></rect><g transform="translate(40 43.5)"><rect fill="#fff" height="30" rx="4" width="40"></rect><circle class="fill-sun" cx="11.200000000000001" cy="9.6" r="3.5999999999999996"></circle><path class="fill-accent" d="M4 25.8L16.8 12.6L24 19.2L28 15.600000000000001L36 25.8Z"></path></g></g></svg></div><b>Images to PDF</b></li><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-green"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><rect class="stroke-accent" fill="none" height="72" opacity="0.45" rx="6" stroke-dasharray="5 5" stroke-width="2" width="96" x="12" y="12"></rect><g class="fix" style="--from:scale(1.8);--i:0"><g transform="translate(34 28)"><rect fill="#fff" height="39" rx="4" width="52"></rect><circle class="fill-sun" cx="14.560000000000002" cy="12.48" r="4.68"></circle><path class="fill-accent" d="M5.2 33.54L21.84 16.38L31.2 24.96L36.4 20.28L46.800000000000004 33.54Z"></path></g></g></svg></div><b>Image Compress</b></li><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-clay"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g class="fix" style="--from:scale(0.6);--i:0"><g transform="translate(22 19.5)"><rect fill="#fff" height="57" rx="4" width="76"></rect><circle class="fill-sun" cx="21.28" cy="18.240000000000002" r="6.84"></circle><path class="fill-accent" d="M7.6000000000000005 49.019999999999996L31.919999999999998 23.939999999999998L45.6 36.480000000000004L53.199999999999996 29.64L68.4 49.019999999999996Z"></path></g></g><g class="stroke-accent" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path class="fix" d="M14 26V12h14" style="--from:translate(14px, 11px);--i:1"></path><path class="fix" d="M106 70v14H92" style="--from:translate(-14px, -11px);--i:1"></path></g></svg></div><b>Image Resize</b></li><li class="group"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-sky"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g class="fix" style="--from:translate(24px, 18px);--i:0"><rect class="fill-accent" height="45" rx="6" width="60" x="14" y="12"></rect></g><g class="fix" style="--from:translate(-24px, -18px);--i:0"><rect class="fill-field-sky" height="50" rx="7" width="65" x="43" y="33"></rect><g transform="translate(46 35.5)"><rect fill="#fff" height="45" rx="4" width="60"></rect><circle class="fill-sun" cx="16.8" cy="14.4" r="5.3999999999999995"></circle><path class="fill-accent" d="M6 38.7L25.2 18.9L36 28.8L42 23.400000000000002L54 38.7Z"></path></g></g></svg></div><b>Image Convert</b></li></ul></section>
+<section id="components"><h2>Components</h2><div class="words"><p>These are the real components, not copies. Look here before you make a new one.</p></div><div class="part"><div class="words"><h3>Button</h3><p><code>src/components/ui/button.tsx</code>. One primary button per step. <code>outline</code> is for the second choice.
+<code>ghost</code> is for icons and tools in a row. The label says what will happen: "Make smaller", "Join into
+one PDF", never "Submit". While a tool works, the label becomes <code>&lt;Working></code>.</p></div><div class="demo"><button class="button button--lg button--primary h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto" type="button">Make smaller</button><button class="button button--lg button--outline h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto border-2 border-control bg-white" type="button">Start again</button><button class="button button--lg button--primary h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto" disabled="" type="button">Make smaller</button><button class="button button--lg button--primary h-auto min-h-11 min-w-max rounded-xl font-semibold md:h-auto" disabled="" type="button"><svg aria-hidden="true" class="animate-turn" viewBox="9 0 39 39"><path d="M42.43 16.73L46.87 17.33L46.87 21.67L42.43 22.27A14.2 14.2 0 0 1 40.31 27.39L43.03 30.95L39.95 34.03L36.39 31.31A14.2 14.2 0 0 1 31.27 33.43L30.67 37.87L26.33 37.87L25.73 33.43A14.2 14.2 0 0 1 20.61 31.31L17.05 34.03L13.97 30.95L16.69 27.39A14.2 14.2 0 0 1 14.57 22.27L10.13 21.67L10.13 17.33L14.57 16.73A14.2 14.2 0 0 1 16.69 11.61L13.97 8.05L17.05 4.97L20.61 7.69A14.2 14.2 0 0 1 25.73 5.57L26.33 1.13L30.67 1.13L31.27 5.57A14.2 14.2 0 0 1 36.39 7.69L39.95 4.97L43.03 8.05L40.31 11.61A14.2 14.2 0 0 1 42.43 16.73ZM22.5 19.5a6 6 0 1 0 12 0a6 6 0 1 0-12 0Z" fill="currentColor" fill-rule="evenodd"></path></svg><span>Working... 2 of 5</span></button><button class="button button--lg button--ghost h-auto min-h-11 rounded-xl font-semibold md:h-auto min-w-11 px-0" type="button" aria-label="Remove"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div class="part"><div class="words"><h3>File picker</h3><p><code>src/components/tools/file-picker.tsx</code>. The first thing on each tool screen that takes files. It
+names any file it refuses and keeps the work already done.</p></div><div class="demo"><div class="space-y-3"><div role="button" tabindex="0" class="group cursor-pointer rounded-2xl border-2 border-dashed border-control bg-white px-6 py-8 text-center transition-[background-color,border-color,transform] duration-200 outline-none hover:border-accent hover:bg-field-green/40 focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]"><input accept="image/*" multiple="" type="file" aria-label="Choose photos" style="border:0;display:block;height:0;margin:0;max-width:0;opacity:0;overflow:hidden;padding:0;width:0" tabindex="-1"/><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-image mx-auto mb-3 size-10 text-accent transition-transform duration-300 ease-out-strong group-hover:-translate-y-1" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg><p class="font-semibold wrap-anywhere text-gray-900">Tap to choose photos</p></div></div><div class="space-y-3"><div role="button" tabindex="0" class="group cursor-pointer rounded-2xl border-2 border-dashed border-control bg-white px-6 py-8 text-center transition-[background-color,border-color,transform] duration-200 outline-none hover:border-accent hover:bg-field-green/40 focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]"><input accept="application/pdf,.pdf" multiple="" type="file" aria-label="Choose a PDF" style="border:0;display:block;height:0;margin:0;max-width:0;opacity:0;overflow:hidden;padding:0;width:0" tabindex="-1"/><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text mx-auto mb-3 size-10 text-accent transition-transform duration-300 ease-out-strong group-hover:-translate-y-1" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><p class="font-semibold wrap-anywhere text-gray-900">Lease agreement.pdf (pages: 12). Tap to change</p></div></div></div></div><div class="part"><div class="words"><h3>Input</h3><p><code>src/components/ui/input.tsx</code>. Always give it a <code>label</code> and a <code>name</code>. The placeholder is an example,
+never the label.</p></div><div class="demo"><div class="flex w-full flex-col"><label class="pl-1 text-sm font-medium text-nowrap text-gray-700 mb-0.5" for="width">Width in pixels </label><input class="flex h-12 w-full rounded-xl border-2 border-control bg-white px-3 py-2 text-base text-gray-900 caret-accent transition-colors placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-accent/30 focus:border-accent disabled:cursor-not-allowed disabled:opacity-50" id="width" placeholder="800" name="width"/></div><div class="flex w-full flex-col"><label class="pl-1 text-sm font-medium text-nowrap mb-0.5 text-red-800" for="pages">Pages to keep <span class="font-bold text-red-800"> *</span></label><input class="flex h-12 w-full rounded-xl border-2 bg-white px-3 py-2 text-base text-gray-900 caret-accent transition-colors placeholder:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-50 border-red-500 focus:border-red-500/70 focus-visible:ring-red-500/30" id="pages" required="" name="pages" value="1-99"/><span class="mt-1 ml-1 text-sm text-red-800">This PDF has 12 pages.</span></div></div></div><div class="part"><div class="words"><h3>Format picker</h3><p><code>src/components/tools/format-picker.tsx</code>. Use a row of choices for a few short options. Do not hide
+them in a menu.</p></div><div class="demo"><fieldset><legend class="mb-2 text-sm font-medium">Save as</legend><div class="grid grid-cols-3 gap-2"><label class="flex h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-control font-medium transition-colors hover:bg-gray-100 has-checked:border-accent has-checked:bg-field-green has-checked:font-semibold has-focus-visible:ring-3 has-focus-visible:ring-accent/40"><input class="sr-only" type="radio" name="format" checked="" value="jpeg"/>JPEG</label><label class="flex h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-control font-medium transition-colors hover:bg-gray-100 has-checked:border-accent has-checked:bg-field-green has-checked:font-semibold has-focus-visible:ring-3 has-focus-visible:ring-accent/40"><input class="sr-only" type="radio" name="format" value="webp"/>WebP</label><label class="flex h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-control font-medium transition-colors hover:bg-gray-100 has-checked:border-accent has-checked:bg-field-green has-checked:font-semibold has-focus-visible:ring-3 has-focus-visible:ring-accent/40"><input class="sr-only" type="radio" name="format" value="png"/>PNG</label></div></fieldset></div></div><div class="part"><div class="words"><h3>File order list</h3><p><code>src/components/tools/file-order-list.tsx</code>. For files where the order matters. Buttons move them,
+because dragging is hard on a small phone.</p></div><div class="demo"><ol aria-label="Chosen files" class="space-y-2"><li class="animate-rise"><div class="border bg-card text-card-foreground flex items-center rounded-2xl p-2 pl-4"><div class="min-w-0 flex-1 text-sm"><p class="font-medium wrap-anywhere">1. Lease agreement.pdf</p><p class="text-gray-600">402.34 KB</p></div><button class="button button--lg button--ghost min-h-11 rounded-xl font-semibold md:h-auto h-11 w-11 min-w-0 p-0" disabled="" type="button" aria-label="Move Lease agreement.pdf up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up h-5 w-5" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button><button class="button button--lg button--ghost min-h-11 rounded-xl font-semibold md:h-auto h-11 w-11 min-w-0 p-0" type="button" aria-label="Move Lease agreement.pdf down"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down h-5 w-5" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button><button class="button button--lg button--ghost min-h-11 rounded-xl font-semibold md:h-auto h-11 w-11 min-w-0 p-0" type="button" aria-label="Remove Lease agreement.pdf"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></li><li class="animate-rise"><div class="border bg-card text-card-foreground flex items-center rounded-2xl p-2 pl-4"><div class="min-w-0 flex-1 text-sm"><p class="font-medium wrap-anywhere">2. Quotation_for_roofing_materials_December_2026.pdf</p><p class="text-gray-600">94.24 KB</p></div><button class="button button--lg button--ghost min-h-11 rounded-xl font-semibold md:h-auto h-11 w-11 min-w-0 p-0" type="button" aria-label="Move Quotation_for_roofing_materials_December_2026.pdf up"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up h-5 w-5" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button><button class="button button--lg button--ghost min-h-11 rounded-xl font-semibold md:h-auto h-11 w-11 min-w-0 p-0" disabled="" type="button" aria-label="Move Quotation_for_roofing_materials_December_2026.pdf down"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down h-5 w-5" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button><button class="button button--lg button--ghost min-h-11 rounded-xl font-semibold md:h-auto h-11 w-11 min-w-0 p-0" type="button" aria-label="Remove Quotation_for_roofing_materials_December_2026.pdf"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></li></ol></div></div><div class="part"><div class="words"><h3>Error message</h3><p><code>src/components/tools/error-message.tsx</code>. Name the file, say what happened and what to try next. One
+bad file never stops the others.</p></div><div class="demo"><p class="animate-rise scroll-m-20 rounded-xl bg-red-50 p-4 text-sm font-medium wrap-anywhere text-red-800" role="alert">Could not read Lease agreement.pdf. It may be damaged or locked with a password.</p></div></div><div class="part"><div class="words"><h3>Result card</h3><p><code>src/components/tools/result-card.tsx</code>. Shows what the user gets before they pay: name, size in
+pixels, old and new file size. If the file did not get smaller, it says so.</p></div><div class="demo"><div class="rounded-2xl border bg-card text-card-foreground animate-rise p-4"><div class="flex items-center gap-3"><img alt="" class="pointer-events-none size-16 rounded-xl object-cover select-none" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221440%22%20height%3D%221920%22%20viewBox%3D%220%200%2048%2064%22%3E%3Cpath%20fill%3D%22%23cfe5f5%22%20d%3D%22M0%200h48v64H0z%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2222%22%20r%3D%226%22%20fill%3D%22%23ffb21a%22%2F%3E%3Cpath%20fill%3D%22%230b6b45%22%20d%3D%22M0%2050l16-18%2011%2012%207-8%2014%2014v14H0z%22%2F%3E%3C%2Fsvg%3E"/><div class="min-w-0 flex-1 text-sm"><p class="line-clamp-2 font-semibold wrap-anywhere text-gray-900">WhatsApp Image 2026-12-18 at 14.05.33_compressed.jpg</p><p class="text-gray-600">1440 × 1920 pixels</p></div></div><div class="mt-3 h-3 overflow-hidden rounded-full bg-gray-200"><div class="h-full origin-left animate-shrink rounded-full bg-accent" style="width:41.017448606756005%"></div></div><div class="mt-2 flex flex-wrap justify-between gap-x-4 text-sm tabular-nums"><p class="text-gray-600">2.65 MB to 1.09 MB</p><p class="font-semibold text-accent">59% smaller</p></div></div></div></div><div class="part"><div class="words"><h3>Tool card</h3><p><code>src/components/tools/tool-card.tsx</code>. For ready tools only. Tools that are not ready go in the plain
+"Coming soon" list and are never links.</p></div><div class="demo"><a class="group flex h-full animate-rise overflow-hidden rounded-2xl border bg-white transition-[border-color,transform] duration-200 hover:border-accent active:scale-[0.98]" style="animation-delay:0ms" href="/invoice"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-green w-28 shrink-0 p-2 sm:w-40 sm:p-4"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g transform="translate(34 18)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-accent" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g><g class="fix" style="--from:translate(22px, -16px) scale(0.5);--i:0"><circle class="fill-sun" cx="78" cy="68" r="15"></circle><path class="stroke-accent" d="M74 60v16M84 60l-9 8 9 8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path></g></svg></div><div class="flex min-w-0 flex-1 items-center gap-3 p-4 sm:p-5"><div class="flex-1"><h3 class="text-lg leading-tight font-bold text-gray-900 sm:text-xl">Invoices &amp; Receipts</h3><div class="mt-1 text-sm leading-snug text-gray-600">Make an invoice, quotation or receipt as a PDF</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-5 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></a><a class="group flex h-full animate-rise overflow-hidden rounded-2xl border bg-white transition-[border-color,transform] duration-200 hover:border-accent active:scale-[0.98]" style="animation-delay:0ms" href="/pdf-merge"><div aria-hidden="true" class="grid place-items-center overflow-hidden bg-field-sky w-28 shrink-0 p-2 sm:w-40 sm:p-4"><svg class="h-auto w-full max-w-40" viewBox="0 0 120 96"><g class="fix" style="--from:translate(-26px, 4px) rotate(-10deg);--i:0"><g transform="translate(30 14)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-accent" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g></g><g class="fix" style="--from:translate(26px, 6px) rotate(10deg);--i:0"><g transform="translate(49 26)"><path d="M0 4a4 4 0 0 1 4-4h24l12 12v40a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z" fill="#fff"></path><path class="fill-sun" d="M28 0l12 12H28Z"></path><path class="stroke-gray-300" d="M8 22h24M8 31h24M8 40h15" stroke-linecap="round" stroke-width="4"></path></g></g></svg></div><div class="flex min-w-0 flex-1 items-center gap-3 p-4 sm:p-5"><div class="flex-1"><h3 class="text-lg leading-tight font-bold text-gray-900 sm:text-xl">PDF Merge</h3><div class="mt-1 text-sm leading-snug text-gray-600">Combine several PDF files into one</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right size-5 shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></a></div></div></section>
+<section id="screens"><h2>Screens</h2><div class="words"><p>Every file tool has the same order: picture and name, file picker, choices, one main button, result,
+download.</p><ul><li>When the work is done, the result heading takes focus and scrolls into view.</li><li>Result details stay outside <code>&lt;PaymentGate></code>. Download buttons go inside it and use
+  <code>&lt;DownloadButton></code>.</li><li>Say on the tool screen that it is free, or that the price comes before payment.</li></ul></div><div class="phones"><figure><iframe loading="lazy" src="home.html" title="Home"></iframe><figcaption>Home</figcaption></figure><figure><iframe loading="lazy" src="start.html" title="A tool at the start"></iframe><figcaption>A tool at the start</figcaption></figure><figure><iframe loading="lazy" src="result.html" title="A tool when it is done"></iframe><figcaption>A tool when it is done</figcaption></figure></div></section>
+<section id="words"><h2>Words</h2><div class="words"><p>Many users read English as a second language, on a small screen, in a hurry.</p><ul><li>Use short, common words and short sentences. Talk to "you".</li><li>Say "photo", not "asset". Say "make smaller", not "optimize".</li><li>Use real numbers: "59% smaller", not "much smaller".</li><li>Say what went wrong and what to do. Do not blame the user, and do not say "Oops".</li><li>No exclamation marks, no emoji, no hype.</li></ul><table><thead><tr><th>Say</th><th>Not</th></tr></thead><tbody><tr><td>Your photo is ready</td><td>Success! Processing complete</td></tr><tr><td>This tool cannot use notes.txt. Choose photos instead.</td><td>Invalid file type</td></tr><tr><td>Not smaller. Try JPEG or a lower quality.</td><td>0% savings</td></tr><tr><td>Your files never leave your device</td><td>Enterprise-grade privacy</td></tr></tbody></table></div></section>
+<section id="before-you-ship-a-screen"><h2>Before you ship a screen</h2><div class="words"><ul><li>It works at 360px wide with no sideways scroll, and in landscape.</li><li>It works with the keyboard alone, and the focus ring shows.</li><li>It copes with a long file name, a broken file and a wrong file type.</li><li>It makes sense with reduced motion on.</li><li>New colors are in <code>tokens.json</code>, and <code>pnpm atlas</code> passes.</li><li>Someone has used it on a real, cheap Android phone.</li></ul></div></section>
+    </main>
+    <script>
+      {
+        // Parts are shown, not used: a tool card must not leave this page
+        document.querySelector('main').addEventListener('click', (event) => {
+          if (event.target.closest('.demo a')) event.preventDefault();
+        });
+        document.getElementById('replay').addEventListener('click', () => {
+          for (const part of document.querySelectorAll('.motion i')) {
+            part.style.animation = 'none';
+            void part.offsetWidth;
+            part.style.animation = '';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

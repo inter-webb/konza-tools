@@ -25,6 +25,8 @@ The same `<id>` is the folder, the URL and the registry entry.
 
 ## Screens
 
+How they look and read: [design system](../brand/design-system/README.md).
+
 - One column at 360px. Make buttons at least 44px tall.
 - Show a clear message when a file fails, and carry on with the others.
 - Put download buttons inside `<PaymentGate>` and use `<DownloadButton>`. Show the result's details
