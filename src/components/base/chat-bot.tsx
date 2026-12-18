@@ -38,7 +38,7 @@ export function ChatBot() {
     {
       role: "assistant",
       content:
-        "Hi! I'm your WebbX AI assistant. I can help you with PDF operations, image processing, and guide you through using any of our utility tools. What would you like to do today?",
+        "Hi! I'm your Konza assistant. I can help you with PDF operations, image processing, and guide you through using any of our utility tools. What would you like to do today?",
       quickActions: [
         {
           label: "Compress PDF",
@@ -199,7 +199,7 @@ export function ChatBot() {
       return {
         role: "assistant",
         content:
-          "I can guide you through all WebbX tools! Here's what we offer: PDF operations (compress, merge, convert), image processing (background removal, compression), and more utilities coming soon.",
+          "I can guide you through all Konza tools! Here's what we offer: PDF operations (compress, merge, convert), image processing (background removal, compression), and more utilities coming soon.",
         quickActions: [
           { label: "View All Tools", action: "dashboard", href: "/", icon: <Sparkles className="w-4 h-4" /> },
           { label: "PDF Tools", action: "pdf-tools", href: "#", icon: <FileText className="w-4 h-4" /> },
@@ -295,7 +295,7 @@ export function ChatBot() {
       {!isOpen && (
         <Button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-200 z-50 animate-pulse-slow"
+          className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-200 z-50 animate-pulse-slow"
         >
           <MessageCircle className="w-6 h-6 text-white" />
         </Button>
@@ -304,11 +304,11 @@ export function ChatBot() {
       {/* Chat Window */}
       {isOpen && (
         <Card className="fixed bottom-6 right-6 w-96 h-[600px] shadow-2xl z-50 flex flex-col animate-in slide-in-from-bottom-4 duration-300">
-          <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-lg">
+          <CardHeader className="bg-linear-to-r from-blue-600 to-purple-600 text-white rounded-t-lg">
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Sparkles className="w-5 h-5" />
-                WebbX AI Assistant
+                Konza Assistant
                 <Badge variant="secondary" className="bg-white/20 text-white text-xs">
                   Online
                 </Badge>
@@ -333,7 +333,7 @@ export function ChatBot() {
                     <div
                       className={`p-3 rounded-lg text-sm ${
                         message.role === "user"
-                          ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white"
+                          ? "bg-linear-to-r from-blue-600 to-purple-600 text-white"
                           : "bg-gray-100 text-gray-900"
                       }`}
                     >
@@ -345,21 +345,19 @@ export function ChatBot() {
                       <div className="flex flex-wrap gap-2">
                         {message.quickActions.map((action, actionIndex) =>
                           action.href && action.href !== "#" ? (
-                            <Link key={actionIndex} href={action.href}>
-                              <Button
+                            <Button key={actionIndex} href={action.href}
                                 size="sm"
-                                variant="bordered"
+                                variant="outline"
                                 className="text-xs h-8 gap-1 hover:bg-blue-50 hover:border-blue-300 bg-transparent"
                               >
                                 {action.icon}
                                 {action.label}
                               </Button>
-                            </Link>
                           ) : (
                             <Button
                               key={actionIndex}
                               size="sm"
-                              variant="bordered"
+                              variant="outline"
                               onClick={() => handleQuickAction(action.action, action.href)}
                               className="text-xs h-8 gap-1 hover:bg-blue-50 hover:border-blue-300"
                             >
@@ -412,8 +410,8 @@ export function ChatBot() {
                 <Button
                   onClick={handleSend}
                   size="sm"
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-                  disabled={isTyping || !input.trim()}
+                  className="bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                  isDisabled={isTyping || !input.trim()}
                 >
                   <Send className="w-4 h-4" />
                 </Button>

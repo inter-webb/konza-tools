@@ -81,12 +81,10 @@ export function PDFCompress() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-8 py-4">
         <div className="flex items-center gap-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="gap-2">
+          <Button href="/" variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="w-4 h-4" />
               Back to Dashboard
             </Button>
-          </Link>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
               <Compress className="w-5 h-5 text-orange-600" />
@@ -235,7 +233,7 @@ export function PDFCompress() {
 
                 <Button
                   onClick={handleCompress}
-                  disabled={files.length === 0 || isProcessing}
+                  isDisabled={files.length === 0 || isProcessing}
                   className="w-full bg-orange-600 hover:bg-orange-700"
                 >
                   {isProcessing ? "Compressing..." : "Compress PDFs"}

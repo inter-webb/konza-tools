@@ -4,7 +4,7 @@ import { verifySession } from './lib/session';
 
 const PUBLIC_ROUTES = ['/', '/login', '/register', '/support', '/docs'];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone(); // REQUIRED FOR BASE ABSOLUTE URL
   const response = NextResponse.next();

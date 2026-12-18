@@ -5,7 +5,7 @@ const Progress = forwardRef<HTMLDivElement, { value: number; color?: string; cla
   ({ value, color = 'blue-500', className }, ref) => (
     <div ref={ref} className={cn("h-2 w-full rounded-full bg-gray-200", className)}>
       <div
-        className={`h-2 rounded-full bg-gradient-to-r bg-${color}`}
+        className={`h-2 rounded-full bg-linear-to-r bg-${color}`}
         style={{ width: value + '%' }}
       />
     </div>

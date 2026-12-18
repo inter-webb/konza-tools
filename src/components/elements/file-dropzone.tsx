@@ -23,12 +23,12 @@ const variants = {
     'relative rounded-md flex justify-center items-center flex-col cursor-pointer min-h-[150px] min-w-[200px] border border-dashed border-gray-400 dark:border-gray-300 transition-colors duration-200 ease-in-out',
   ),
   image:
-    'border-0 p-0 min-h-0 min-w-0 relative shadow-md bg-foreground-200 dark:bg-foreground-900 rounded-md',
+    'border-0 p-0 min-h-0 min-w-0 relative shadow-md bg-default rounded-md',
   active: 'border-2',
   disabled:
-    'bg-gray-200 border-gray-300 cursor-default pointer-events-none bg-opacity-30 dark:bg-gray-700',
-  accept: 'border border-blue-500 bg-blue-500 bg-opacity-10',
-  reject: 'border border-red-700 bg-red-700 bg-opacity-10',
+    'bg-gray-200/30 border-gray-300 cursor-default pointer-events-none dark:bg-gray-700',
+  accept: 'border border-blue-500 bg-blue-500/10',
+  reject: 'border border-red-700 bg-red-700/10',
 };
 
 const ERROR_MESSAGES = {
@@ -260,7 +260,7 @@ export const SingleFileDropzone = React.forwardRef<any, DropZoneProps>(
               })}
             >
               <FileUp
-                className={cn('absolute -z-0 h-24 w-24  text-gray-200', {
+                className={cn('absolute z-0 h-24 w-24  text-gray-200', {
                   'm-0 h-8 w-8': isLandscape,
                 })}
               />
@@ -292,7 +292,7 @@ export const SingleFileDropzone = React.forwardRef<any, DropZoneProps>(
                   </Button>
                 )}
                 {isLandscape && (
-                  <X className="absolute -right-0 aspect-square w-5 rounded-md bg-red-100 p-0.5 text-red-500 hover:text-red-500" />
+                  <X className="absolute right-0 aspect-square w-5 rounded-md bg-red-100 p-0.5 text-red-500 hover:text-red-500" />
                 )}
               </div>
             </div>

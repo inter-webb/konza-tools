@@ -6,7 +6,7 @@ export const POCKET_BASE_URL =
 
 export const BGS_SUPER_MERCHANT_ID = '2da3b36c-ef7f-4222-a5b1-59702109e576';
 
-export const AUTH_SESSION = '__com.inter-webb__session';
+export const AUTH_SESSION = '__com.konza__session';
 
 export const placeHolderImage = '/images/placeholder-image.webp';
 export const DefaultCover = '/images/profile-cover.jpg';

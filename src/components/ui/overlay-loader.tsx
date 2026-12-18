@@ -66,7 +66,7 @@ function OverlayLoader({
         <motion.div
           animate="visible"
           className={cn(
-            'absolute inset-0 z-[9999999] flex h-screen w-full items-center justify-center bg-gradient-to-br from-transparent via-card/80 to-secondary/20 backdrop-blur-sm',
+            'absolute inset-0 z-9999999 flex h-screen w-full items-center justify-center bg-linear-to-br from-transparent via-card/80 to-secondary/20 backdrop-blur-xs',
             className,
             classNames?.wrapper,
           )}
@@ -85,7 +85,7 @@ function OverlayLoader({
           >
             {/* Main Loading Spinner */}
             <div className="relative">
-              <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-r from-primary/20 to-secondary/20 blur-xl" />
+              <div className="absolute inset-0 animate-pulse rounded-full bg-linear-to-r from-primary/20 to-secondary/20 blur-xl" />
               <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-full border bg-card p-8 shadow-2xl shadow-primary/10">
                 {/* <Loader2 className="h-10 w-10 animate-spin text-primary" /> */}
                 <Spinner
@@ -110,7 +110,7 @@ function OverlayLoader({
             {/* Progress Indicator */}
             <div className="space-y-3">
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary/50">
-                <div className="h-1.5 animate-pulse rounded-full bg-gradient-to-r from-primary to-primary/80" />
+                <div className="h-1.5 animate-pulse rounded-full bg-linear-to-r from-primary to-primary/80" />
               </div>
             </div>
 
@@ -130,9 +130,9 @@ function OverlayLoader({
 
           {/* Background Pattern */}
           <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-            <div className="absolute -right-4 -top-4 h-72 w-72 animate-pulse rounded-full bg-gradient-to-br from-primary/5 to-secondary/5 blur-3xl" />
+            <div className="absolute -right-4 -top-4 h-72 w-72 animate-pulse rounded-full bg-linear-to-br from-primary/5 to-secondary/5 blur-3xl" />
             <div
-              className="absolute -bottom-4 -left-4 h-72 w-72 animate-pulse rounded-full bg-gradient-to-tr from-secondary/5 to-primary/5 blur-3xl"
+              className="absolute -bottom-4 -left-4 h-72 w-72 animate-pulse rounded-full bg-linear-to-tr from-secondary/5 to-primary/5 blur-3xl"
               style={{ animationDelay: '1s' }}
             />
           </div>

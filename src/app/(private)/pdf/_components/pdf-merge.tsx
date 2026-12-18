@@ -74,12 +74,10 @@ export function PDFMerge() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-8 py-4">
         <div className="flex items-center gap-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="gap-2">
+          <Button href="/" variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="w-4 h-4" />
               Back to Dashboard
             </Button>
-          </Link>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
               <Merge className="w-5 h-5 text-blue-600" />
@@ -216,7 +214,7 @@ export function PDFMerge() {
               <CardContent className="space-y-4">
                 <Button
                   onClick={handleMerge}
-                  disabled={files.length < 2 || isProcessing}
+                  isDisabled={files.length < 2 || isProcessing}
                   className="w-full bg-blue-600 hover:bg-blue-700"
                 >
                   {isProcessing ? "Merging..." : `Merge ${files.length} Files`}

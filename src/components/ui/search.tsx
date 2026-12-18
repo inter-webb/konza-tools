@@ -41,7 +41,7 @@ export default function Search({
   return (
     <form
       className={cn(
-        'group relative flex h-fit w-full flex-grow-0 gap-2',
+        'group relative flex h-fit w-full grow-0 gap-2',
         className,
         wrapper,
       )}

@@ -1,23 +1,10 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-
-import { FlatCompat } from '@eslint/eslintrc';
-import js from '@eslint/js';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
 import unusedImports from 'eslint-plugin-unused-imports';
-import react from 'eslint-plugin-react';
-import reactHooks from 'eslint-plugin-react-hooks';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-});
 
 const eslintConfig = [
-  // Extend Next.js configs only
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...nextVitals,
+  ...nextTypescript,
 
   {
     files: ['**/*.{js,jsx,ts,tsx,mjs}'],
@@ -39,8 +26,6 @@ const eslintConfig = [
     },
 
     plugins: {
-      react,
-      'react-hooks': reactHooks,
       'unused-imports': unusedImports,
     },
 
@@ -57,6 +42,10 @@ const eslintConfig = [
       // React Hooks rules
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'off',
+      // React Compiler rules, new in v7; existing code still breaks them
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-hooks/immutability': 'warn',
 
       // Unused imports (safe)
       'unused-imports/no-unused-imports': 'warn',

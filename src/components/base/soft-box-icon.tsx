@@ -13,7 +13,7 @@ function SoftBoxIcon({
   return (
     <div
       className={cn(
-        'z-10 grid aspect-square h-12 w-12 place-items-center rounded-lg bg-gradient-to-tr from-primary to-blue-300 p-3 text-white transition-all duration-300 ease-in-out',
+        'z-10 grid aspect-square h-12 w-12 place-items-center rounded-lg bg-linear-to-tr from-primary to-blue-300 p-3 text-white transition-all duration-300 ease-in-out',
         className,
         classNames,
       )}

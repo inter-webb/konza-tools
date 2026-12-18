@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/hero-input";
 import { Button } from "@/components/ui/button";
-import { addToast } from "@heroui/react";
+import { toast } from '@heroui/react';
 
 export default function ResetForgotPasswordPage() {
   const router = useRouter();
@@ -20,11 +20,7 @@ export default function ResetForgotPasswordPage() {
   if (!token) {
     // If no token is provided, redirect to forgot password page
     router.push("/forgot-password");
-    addToast({
-      color: 'danger',
-      title: 'Error',
-      description: 'No reset token provided.',
-    });
+    toast.danger('Error', { description: 'No reset token provided.' });
     return <div className="flex items-center justify-center min-h-screen">
       <div className="text-center">
         <p>Redirecting...</p>
@@ -53,27 +49,15 @@ export default function ResetForgotPasswordPage() {
       const response = { success: true };
       
       if (response.success) {
-        addToast({
-          color: 'success',
-          title: 'Success',
-          description: 'Password reset successfully!',
-        });
+        toast.success('Success', { description: 'Password reset successfully!' });
         setMessage("🎉 Password reset successfully! Redirecting...");
         router.push(`/login?password_reset=${true}`);
       } else {
-        addToast({
-          color: 'danger',
-          title: 'Error',
-          description: 'Failed to reset password',
-        });
+        toast.danger('Error', { description: 'Failed to reset password' });
         setMessage("Error: Failed to reset password");
       }
     } catch (error) {
-      addToast({
-        color: 'danger',
-        title: 'Error',
-        description: 'An unexpected error occurred',
-      });
+      toast.danger('Error', { description: 'An unexpected error occurred' });
       setMessage("Error: An unexpected error occurred");
     } finally {
       setIsSubmitting(false);
@@ -115,7 +99,7 @@ export default function ResetForgotPasswordPage() {
           disabled={isSubmitting}
         />
 
-        <Button type="submit" disabled={isSubmitting} isLoading={isSubmitting} className="w-full">
+        <Button type="submit" isDisabled={isSubmitting} isPending={isSubmitting} className="w-full">
           {isSubmitting ? "Resetting..." : "Change Password"}
         </Button>
 

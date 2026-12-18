@@ -30,7 +30,7 @@ export default function LoginPage() {
 
       {isPasswordResetComplete && (
         <>
-          <CustomAlert color="success" className="mb-4 mt-2" title="Success">
+          <CustomAlert status="success" className="mb-4 mt-2" title="Success">
             Password reset completed successfully!
           </CustomAlert>
         </>

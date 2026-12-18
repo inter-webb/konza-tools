@@ -11,15 +11,15 @@ export function Dashboard() {
   return (
     <div className="flex-1 flex flex-col min-w-0 h-full">
       {/* Workspace Header */}
-      <div className="bg-white/95 backdrop-blur-xl px-4 lg:px-8 py-6 border-b border-gray-100/50 flex-shrink-0">
+      <div className="bg-white/95 backdrop-blur-xl px-4 lg:px-8 py-6 border-b border-gray-100/50 shrink-0">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-3 h-3 bg-gradient-to-r from-teal-400 to-blue-400 rounded-full shadow-lg shadow-teal-500/25" />
+              <div className="w-3 h-3 bg-linear-to-r from-teal-400 to-blue-400 rounded-full shadow-lg shadow-teal-500/25" />
               <h1 className="text-xl lg:text-2xl font-bold text-gray-900">
-                WebbX Tools
+                Konza Tools
               </h1>
-              <Badge className="bg-gradient-to-r from-gray-800 to-gray-900 text-white text-xs px-3 py-1 shadow-lg shadow-gray-500/25 rounded-full">
+              <Badge className="bg-linear-to-r from-gray-800 to-gray-900 text-white text-xs px-3 py-1 shadow-lg shadow-gray-500/25 rounded-full">
                 Utility
               </Badge>
             </div>
@@ -36,7 +36,7 @@ export function Dashboard() {
             variant="ghost"
             className="gap-2 text-gray-900 border-b-2 border-purple-500 rounded-none pb-2 hover:bg-transparent"
           >
-            <div className="w-2 h-2 bg-purple-500 rounded-full shadow-sm shadow-purple-500/50" />
+            <div className="w-2 h-2 bg-purple-500 rounded-full shadow-xs shadow-purple-500/50" />
             Your Tools
           </Button>
           <Button
@@ -64,7 +64,7 @@ export function Dashboard() {
       </div>
 
       {/* Tools Section */}
-      <div className="flex-1 bg-gradient-to-br from-gray-50 to-gray-100 p-4 lg:p-8 overflow-y-auto">
+      <div className="flex-1 bg-linear-to-br from-gray-50 to-gray-100 p-4 lg:p-8 overflow-y-auto">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           <h2 className="text-lg lg:text-xl font-bold text-gray-900">
             Your Tools
@@ -74,30 +74,26 @@ export function Dashboard() {
             {/* Filter Buttons - Horizontal scroll on mobile */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
               <Button
-                variant="bordered"
+                variant="outline"
                 size="sm"
-                className="text-purple-600 bg-purple-50 border-purple-200 hover:bg-purple-100 shadow-sm shadow-purple-500/10 rounded-xl whitespace-nowrap"
+                className="text-purple-600 bg-purple-50 border-purple-200 hover:bg-purple-100 shadow-xs shadow-purple-500/10 rounded-xl whitespace-nowrap"
               >
                 All Tools
               </Button>
-              <Link href="/pdf-tools">
-                <Button
+              <Button href="/pdf-tools"
                   variant="ghost"
                   size="sm"
                   className="text-gray-500 hover:text-orange-600 hover:bg-orange-50 rounded-xl whitespace-nowrap"
                 >
                   PDF Tools
                 </Button>
-              </Link>
-              <Link href="/image-tools">
-                <Button
+              <Button href="/image-tools"
                   variant="ghost"
                   size="sm"
                   className="text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-xl whitespace-nowrap"
                 >
                   Image Tools
                 </Button>
-              </Link>
               <Button
                 variant="ghost"
                 size="sm"
@@ -108,14 +104,14 @@ export function Dashboard() {
             </div>
 
             <div className="flex gap-2">
-              <Button className="bg-gradient-to-r from-gray-800 to-gray-900 text-white hover:from-gray-900 hover:to-black gap-2 shadow-lg shadow-gray-500/25 rounded-xl flex-1 sm:flex-none">
+              <Button className="bg-linear-to-r from-gray-800 to-gray-900 text-white hover:from-gray-900 hover:to-black gap-2 shadow-lg shadow-gray-500/25 rounded-xl flex-1 sm:flex-none">
                 <Plus className="w-4 h-4" />
                 <span className="hidden sm:inline">Add New</span>
               </Button>
 
               <Button
-                variant="bordered"
-                className="gap-2 bg-white/80 backdrop-blur-sm border-gray-200 hover:bg-white shadow-sm rounded-xl"
+                variant="outline"
+                className="gap-2 bg-white/80 backdrop-blur-xs border-gray-200 hover:bg-white shadow-xs rounded-xl"
               >
                 <Filter className="w-4 h-4" />
                 <span className="hidden lg:inline">Quick Filters</span>
@@ -129,18 +125,18 @@ export function Dashboard() {
           {/* PDF Tools Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-1 h-6 bg-gradient-to-b from-orange-400 to-red-500 rounded-full shadow-sm shadow-orange-500/25" />
+              <div className="w-1 h-6 bg-linear-to-b from-orange-400 to-red-500 rounded-full shadow-xs shadow-orange-500/25" />
               <h3 className="font-semibold text-gray-900">PDF Tools</h3>
               <Badge
                 variant="secondary"
-                className="bg-orange-100 text-orange-700 shadow-sm shadow-orange-500/10 rounded-full"
+                className="bg-orange-100 text-orange-700 shadow-xs shadow-orange-500/10 rounded-full"
               >
                 7
               </Badge>
             </div>
 
             <Link href="/pdf/compress">
-              <Card className="hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+              <Card className="hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <Badge
@@ -165,8 +161,8 @@ export function Dashboard() {
                       Ready to use
                     </Badge>
                     <div className="flex items-center gap-2">
-                      <Avatar className="w-6 h-6 shadow-sm shadow-orange-500/25">
-                        <AvatarFallback className="bg-gradient-to-br from-orange-500 to-red-500 text-white text-xs">
+                      <Avatar className="w-6 h-6 shadow-xs shadow-orange-500/25">
+                        <AvatarFallback className="bg-linear-to-br from-orange-500 to-red-500 text-white text-xs">
                           W
                         </AvatarFallback>
                       </Avatar>
@@ -180,7 +176,7 @@ export function Dashboard() {
             </Link>
 
             <Link href="/pdf/merge">
-              <Card className="hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+              <Card className="hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <Badge
@@ -204,8 +200,8 @@ export function Dashboard() {
                       Ready to use
                     </Badge>
                     <div className="flex items-center gap-2">
-                      <Avatar className="w-6 h-6 shadow-sm shadow-blue-500/25">
-                        <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-500 text-white text-xs">
+                      <Avatar className="w-6 h-6 shadow-xs shadow-blue-500/25">
+                        <AvatarFallback className="bg-linear-to-br from-blue-500 to-indigo-500 text-white text-xs">
                           AB
                         </AvatarFallback>
                       </Avatar>
@@ -219,7 +215,7 @@ export function Dashboard() {
             </Link>
 
             <Link href="/pdf/convert">
-              <Card className="hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+              <Card className="hover:shadow-xl hover:shadow-orange-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <Badge
@@ -243,8 +239,8 @@ export function Dashboard() {
                       Ready to use
                     </Badge>
                     <div className="flex items-center gap-2">
-                      <Avatar className="w-6 h-6 shadow-sm shadow-purple-500/25">
-                        <AvatarFallback className="bg-gradient-to-br from-purple-500 to-pink-500 text-white text-xs">
+                      <Avatar className="w-6 h-6 shadow-xs shadow-purple-500/25">
+                        <AvatarFallback className="bg-linear-to-br from-purple-500 to-pink-500 text-white text-xs">
                           PC
                         </AvatarFallback>
                       </Avatar>
@@ -261,18 +257,18 @@ export function Dashboard() {
           {/* Image Tools Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-1 h-6 bg-gradient-to-b from-green-400 to-teal-500 rounded-full shadow-sm shadow-green-500/25" />
+              <div className="w-1 h-6 bg-linear-to-b from-green-400 to-teal-500 rounded-full shadow-xs shadow-green-500/25" />
               <h3 className="font-semibold text-gray-900">Image Tools</h3>
               <Badge
                 variant="secondary"
-                className="bg-green-100 text-green-700 shadow-sm shadow-green-500/10 rounded-full"
+                className="bg-green-100 text-green-700 shadow-xs shadow-green-500/10 rounded-full"
               >
                 2
               </Badge>
             </div>
 
             <Link href="/image/bg-remove">
-              <Card className="hover:shadow-xl hover:shadow-green-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+              <Card className="hover:shadow-xl hover:shadow-green-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <Badge
@@ -298,8 +294,8 @@ export function Dashboard() {
                       Ready to use
                     </Badge>
                     <div className="flex items-center gap-2">
-                      <Avatar className="w-6 h-6 shadow-sm shadow-green-500/25">
-                        <AvatarFallback className="bg-gradient-to-br from-green-500 to-emerald-500 text-white text-xs">
+                      <Avatar className="w-6 h-6 shadow-xs shadow-green-500/25">
+                        <AvatarFallback className="bg-linear-to-br from-green-500 to-emerald-500 text-white text-xs">
                           JS
                         </AvatarFallback>
                       </Avatar>
@@ -313,7 +309,7 @@ export function Dashboard() {
             </Link>
 
             <Link href="/image/compress">
-              <Card className="hover:shadow-xl hover:shadow-green-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+              <Card className="hover:shadow-xl hover:shadow-green-500/20 transition-all duration-300 cursor-pointer border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <Badge
@@ -339,8 +335,8 @@ export function Dashboard() {
                       Ready to use
                     </Badge>
                     <div className="flex items-center gap-2">
-                      <Avatar className="w-6 h-6 shadow-sm shadow-blue-500/25">
-                        <AvatarFallback className="bg-gradient-to-br from-blue-500 to-cyan-500 text-white text-xs">
+                      <Avatar className="w-6 h-6 shadow-xs shadow-blue-500/25">
+                        <AvatarFallback className="bg-linear-to-br from-blue-500 to-cyan-500 text-white text-xs">
                           IC
                         </AvatarFallback>
                       </Avatar>
@@ -357,17 +353,17 @@ export function Dashboard() {
           {/* More Tools Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-1 h-6 bg-gradient-to-b from-blue-400 to-purple-500 rounded-full shadow-sm shadow-blue-500/25" />
+              <div className="w-1 h-6 bg-linear-to-b from-blue-400 to-purple-500 rounded-full shadow-xs shadow-blue-500/25" />
               <h3 className="font-semibold text-gray-900">More Tools</h3>
               <Badge
                 variant="secondary"
-                className="bg-blue-100 text-blue-700 shadow-sm shadow-blue-500/10 rounded-full"
+                className="bg-blue-100 text-blue-700 shadow-xs shadow-blue-500/10 rounded-full"
               >
                 5
               </Badge>
             </div>
 
-            <Card className="hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+            <Card className="hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <Badge
@@ -391,8 +387,8 @@ export function Dashboard() {
                     Ready to use
                   </Badge>
                   <div className="flex items-center gap-2">
-                    <Avatar className="w-6 h-6 shadow-sm shadow-teal-500/25">
-                      <AvatarFallback className="bg-gradient-to-br from-teal-500 to-cyan-500 text-white text-xs">
+                    <Avatar className="w-6 h-6 shadow-xs shadow-teal-500/25">
+                      <AvatarFallback className="bg-linear-to-br from-teal-500 to-cyan-500 text-white text-xs">
                         TK
                       </AvatarFallback>
                     </Avatar>
@@ -402,7 +398,7 @@ export function Dashboard() {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm hover:bg-white hover:-translate-y-1 rounded-2xl">
+            <Card className="hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 border-0 bg-white/80 backdrop-blur-xs hover:bg-white hover:-translate-y-1 rounded-2xl">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <Badge
@@ -426,8 +422,8 @@ export function Dashboard() {
                     Ready to use
                   </Badge>
                   <div className="flex items-center gap-2">
-                    <Avatar className="w-6 h-6 shadow-sm shadow-indigo-500/25">
-                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-500 text-white text-xs">
+                    <Avatar className="w-6 h-6 shadow-xs shadow-indigo-500/25">
+                      <AvatarFallback className="bg-linear-to-br from-indigo-500 to-purple-500 text-white text-xs">
                         QR
                       </AvatarFallback>
                     </Avatar>

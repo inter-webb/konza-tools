@@ -1,5 +1,5 @@
 'use client';
-import { Card, CardBody, CardFooter, CardHeader } from '@heroui/react';
+import { Card } from '@heroui/react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -59,13 +59,13 @@ export default function RegisterPage() {
 function AccountCreatedSuccess() {
   return (
     <Card className="m-auto p-6 px-4 max-w-md shadow-none flex-col items-center justify-center ">
-      <CardHeader className="items-center justify-center">
+      <Card.Header className="items-center justify-center">
         <Logo />
-      </CardHeader>
-      <CardBody>
+      </Card.Header>
+      <Card.Content>
         <h2
           className={
-            'w-full bg-gradient-to-tr from-primary via-primary/80 to-primary-light bg-clip-text text-center text-[clamp(18px,18px+0.5vw,32px)] font-bold text-transparent py-2'
+            'w-full bg-linear-to-tr from-primary via-primary/80 to-primary-light bg-clip-text text-center text-[clamp(18px,18px+0.5vw,32px)] font-bold text-transparent py-2'
           }
         >
           Account Created Successfully!
@@ -77,13 +77,13 @@ function AccountCreatedSuccess() {
           </Link>{' '}
           now.
         </p>
-      </CardBody>
+      </Card.Content>
 
-      <CardFooter>
-        <Button as={Link} className={'w-full flex-1 my-2'} href={'/login'}>
+      <Card.Footer>
+        <Button className={'w-full flex-1 my-2'} href={'/login'}>
           Login
         </Button>
-      </CardFooter>
+      </Card.Footer>
     </Card>
   );
 }

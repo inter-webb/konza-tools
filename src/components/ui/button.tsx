@@ -1,57 +1,49 @@
 'use client';
-import { ButtonProps, Button as NextUIButton } from '@heroui/react';
+import {
+  Button as HeroButton,
+  ButtonProps as HeroButtonProps,
+  Spinner,
+  buttonVariants,
+} from '@heroui/react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
+
+type ButtonProps = Omit<HeroButtonProps, 'children' | 'className'> & {
+  children?: ReactNode;
+  className?: string;
+  loadingText?: string;
+  /** Renders a Next.js link styled as a button. */
+  href?: string;
+};
 
 export function Button({
   children,
   loadingText,
   size = 'lg',
-  radius = 'md',
+  variant = 'primary',
   className,
+  href,
   ...props
-}: ButtonProps & {
-  loadingText?: string;
-  onClick?: (e?: any) => void;
-}) {
-  props.variant ??= 'solid';
-  props.color ??= 'primary';
+}: ButtonProps) {
+  const classes = cn('min-w-max rounded-md font-semibold', className);
+
+  if (href) {
+    return (
+      <Link
+        className={cn(buttonVariants({ size, variant }), classes)}
+        href={href}
+      >
+        {children}
+      </Link>
+    );
+  }
 
   return (
-    <NextUIButton
-      className={cn('min-w-max font-semibold', className)}
-      radius={radius}
-      size={size}
-      style={{
-        // Force Tailwind styles to override HeroUI defaults
-        ...props.style,
-      }}
-      spinner={
-        <svg
-          className="h-5 w-5 animate-spin text-current"
-          fill="none"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle
-            className="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            strokeWidth="4"
-          />
-          <path
-            className="opacity-75"
-            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            fill="currentColor"
-          />
-        </svg>
-      }
-      type={props.type || 'button'}
-      {...props}
-    >
-      {props.isLoading ? loadingText || '' : children}
-    </NextUIButton>
+    <HeroButton className={classes} size={size} variant={variant} {...props}>
+      {props.isPending && <Spinner color="current" size="sm" />}
+      {props.isPending ? (loadingText ?? children) : children}
+    </HeroButton>
   );
 }

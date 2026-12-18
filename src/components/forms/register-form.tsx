@@ -1,5 +1,5 @@
 'use client';
-import { addToast, InputProps } from '@heroui/react';
+import { toast } from '@heroui/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
@@ -141,30 +141,18 @@ export default function SignUpForm() {
       const response = await registerUser(registrationData);
 
       if (response?.success) {
-        addToast({
-          color: 'success',
-          title: 'Success',
-          description: 'Account created successfully!',
-        });
+        toast.success('Success', { description: 'Account created successfully!' });
         router.push('/register?account_created=true');
       } else {
         setError({
           status: true,
           message: response?.message || 'Registration failed',
         });
-        addToast({
-          color: 'danger',
-          title: 'Error',
-          description: response?.message || 'Registration failed',
-        });
+        toast.danger('Error', { description: response?.message || 'Registration failed' });
       }
     } catch (err) {
       setError({ status: true, message: 'An unexpected error occurred' });
-      addToast({
-        color: 'danger',
-        title: 'Error',
-        description: 'An unexpected error occurred',
-      });
+      toast.danger('Error', { description: 'An unexpected error occurred' });
     } finally {
       setIsLoading(false);
     }
@@ -198,7 +186,7 @@ export default function SignUpForm() {
 
       {error?.status && (
         <div className="mx-auto mt-1 flex w-full flex-col items-center justify-center">
-          <CustomAlert color="danger" title="Error">
+          <CustomAlert status="danger" title="Error">
             {error.message}
           </CustomAlert>
         </div>
@@ -307,7 +295,7 @@ function Step1({
       <Button
         type="button"
         onClick={handleNext}
-        disabled={
+        isDisabled={
           isSubmitting ||
           !formData.firstName ||
           !formData.lastName ||
@@ -342,7 +330,7 @@ function Step2({
 
   return (
     <>
-      <div className="bg-muted/50 p-4 rounded-lg mb-6">
+      <div className="bg-default/50 p-4 rounded-lg mb-6">
         <h3 className="font-medium text-foreground mb-2">
           Account Information
         </h3>
@@ -459,7 +447,7 @@ function Step2({
       <div className="flex gap-4">
         <Button
           type="button"
-          variant="bordered"
+          variant="outline"
           onClick={handleBack}
           className="w-full bg-gray-100 text-black"
         >
@@ -468,7 +456,7 @@ function Step2({
 
         <Button
           type="submit"
-          disabled={
+          isDisabled={
             isSubmitting ||
             !formData.password ||
             formData.password !== confirmPassword ||
@@ -476,7 +464,7 @@ function Step2({
             Object.keys(localErrors).some((key) => localErrors[key]) ||
             Object.keys(fieldErrors).some((key) => fieldErrors[key])
           }
-          isLoading={isSubmitting}
+          isPending={isSubmitting}
           className="w-full"
         >
           Create Account

@@ -1,6 +1,7 @@
 'use client';
 
-import { Card, CardBody, Link } from '@heroui/react';
+import { Card } from '@heroui/react';
+import Link from 'next/link';
 import { ArrowLeft, Home, RefreshCw, MessageCircle, Zap } from 'lucide-react';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
@@ -74,7 +75,7 @@ export default function ErrorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-purple-900 dark:to-indigo-900 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-br from-purple-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-purple-900 dark:to-indigo-900 relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div
@@ -99,7 +100,7 @@ export default function ErrorPage() {
             src={DefaultCover}
             width={1024}
           />
-          <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-black/30 via-black/5 to-transparent" />
+          <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-black/30 via-black/5 to-transparent" />
         </div>
         <div className="md:flex-0 absolute top-12 md:top-0 z-10 mx-auto flex w-full shrink-0 flex-col px-4">
           {/* Main Error Content */}
@@ -109,7 +110,7 @@ export default function ErrorPage() {
                 {currentError.emoji}
               </div>
 
-              <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-tr from-white via-primary-50 to-primary-300 bg-clip-text text-transparent mb-4 animate-pulse">
+              <h1 className="text-6xl md:text-8xl font-bold bg-linear-to-tr from-white via-primary-50 to-primary-300 bg-clip-text text-transparent mb-4 animate-pulse">
                 {errorCode}
               </h1>
 
@@ -126,31 +127,28 @@ export default function ErrorPage() {
                 <Button
                   className="h-12 px-6 md:border-white md:text-white"
                   size="lg"
-                  startContent={<ArrowLeft className="w-4 h-4 mr-2" />}
-                  variant="bordered"
+                  variant="outline"
                   onClick={() => window.history.back()}
                 >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
                   Go Back
                 </Button>
 
                 <Button
                   className="h-12 px-6 bg-transparent md:border-white md:text-white"
-                  disabled={isRefreshing}
+                  isDisabled={isRefreshing}
                   size="lg"
-                  startContent={
-                    <RefreshCw
-                      className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`}
-                    />
-                  }
-                  variant="bordered"
+                  variant="outline"
                   onClick={handleRefresh}
                 >
+                  <RefreshCw
+                    className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`}
+                  />
                   Refresh
                 </Button>
 
                 <Button
-                  as={Link}
-                  className="h-12 px-6 bg-gradient-to-tr from-secondary to-primary-500 hover:from-purple-700 hover:to-blue-700"
+                  className="h-12 px-6 bg-linear-to-tr from-secondary to-primary-500 hover:from-purple-700 hover:to-blue-700"
                   href={'/'}
                   size="lg"
                 >
@@ -161,8 +159,8 @@ export default function ErrorPage() {
             </div>
 
             {/* Quick Links */}
-            <Card className="w-full max-w-4xl  bg-card/60 dark:bg-card/80 backdrop-blur-sm border-0 shadow-lg shadow-primary-50/10">
-              <CardBody className="p-8">
+            <Card className="w-full max-w-4xl  bg-card/60 dark:bg-card/80 backdrop-blur-xs border-0 shadow-lg shadow-primary-50/10">
+              <Card.Content className="p-8">
                 <h3 className="text-xl font-semibold text-center mb-6 text-gray-800 dark:text-gray-200">
                   Quick Navigation
                 </h3>
@@ -170,17 +168,16 @@ export default function ErrorPage() {
                   {quickLinks.map((link) => (
                     <Button
                       key={link.name}
-                      as={Link}
                       className="h-20 flex-1 flex-col gap-2 bg-transparent hover:bg-primary/5 dark:hover:bg-secondary/10 transition-all duration-300 hover:scale-105"
                       href={link.href}
-                      variant="faded"
+                      variant="secondary"
                     >
                       <link.icon className="w-6 h-6" />
                       <span className="text-sm font-medium">{link.name}</span>
                     </Button>
                   ))}
                 </div>
-              </CardBody>
+              </Card.Content>
             </Card>
 
             {/* Help Text */}
@@ -188,7 +185,7 @@ export default function ErrorPage() {
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 Still need help?{' '}
                 <Link
-                  className="text-secondary dark:text-secondary hover:underline text-sm font-medium"
+                  className="text-primary hover:underline text-sm font-medium"
                   href="mailto:fintech@bgsgroup.co.zm"
                   onClick={() => (window.location.href = '/support')}
                 >

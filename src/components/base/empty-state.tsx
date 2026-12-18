@@ -57,7 +57,7 @@ function EmptyState({
       </p>
       {children ||
         (!onButtonClick ? (
-          <Button as={Link} className={'h-12 px-8'} href={href || '/'}>
+          <Button className={'h-12 px-8'} href={href || '/'}>
             {buttonText || 'Go Home'}
           </Button>
         ) : (

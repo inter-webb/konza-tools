@@ -147,12 +147,10 @@ export function ImageCompress() {
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-8 py-4">
         <div className="flex items-center gap-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="gap-2">
+          <Button href="/" variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="w-4 h-4" />
               Back to Dashboard
             </Button>
-          </Link>
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
               <Compress className="w-5 h-5 text-blue-600" />
@@ -206,7 +204,7 @@ export function ImageCompress() {
                             alt={file.name}
                             className="w-full h-20 object-cover rounded-lg border"
                           />
-                          <div className="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
                             <div className="text-white text-xs text-center px-2">
                               <p className="truncate">{file.name}</p>
                               <p>{formatFileSize(file.size)}</p>
@@ -335,7 +333,7 @@ export function ImageCompress() {
 
                 <Button
                   onClick={handleCompress}
-                  disabled={files.length === 0 || isProcessing}
+                  isDisabled={files.length === 0 || isProcessing}
                   className="w-full bg-blue-600 hover:bg-blue-700"
                 >
                   {isProcessing ? "Compressing..." : "Compress Images"}

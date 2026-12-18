@@ -106,10 +106,10 @@ const inter = localFont({
 
 // 🎨 CUSTOMIZE: Update these values for your application
 const description =
-  'A modern Next.js application built with TypeScript, Tailwind CSS, and cutting-edge web technologies';
+  'Pay-per-use tools for Zambia. Sort it. Pay only when you use it.';
 
 export const appConfig = {
-  name: 'Your App Name', // 📝 Replace with your application name
+  name: 'Konza', // 📝 Replace with your application name
   description,
   url: 'https://yourapp.com', // 🌐 Replace with your domain
   ogImage: 'https://yourapp.com/og-image.png', // 🖼️ Replace with your Open Graph image (1200x630)
@@ -134,8 +134,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(appConfig.url),
   title: {
-    template: '%s | Your App Name', // 📝 Customize the title template
-    default: 'Your App Name - Modern Web Application', // 🏷️ Update the default title
+    template: '%s | Konza', // 📝 Customize the title template
+    default: 'Konza - Sort it. Pay only when you use it.', // 🏷️ Update the default title
   },
   description, // 📄 Description defined above - update for your app
   keywords: [
@@ -163,7 +163,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US', // 🌍 Update locale if targeting different regions
     url: appConfig.url,
-    title: 'Your App Name - Modern Web Application', // 📝 Update Open Graph title
+    title: 'Konza - Sort it. Pay only when you use it.', // 📝 Update Open Graph title
     description, // Uses description from above
     siteName: appConfig.name,
     images: [
@@ -171,7 +171,7 @@ export const metadata: Metadata = {
         url: appConfig.ogImage, // 🖼️ Must be 1200x630 pixels for optimal display
         width: 1200,
         height: 630,
-        alt: 'Your App Name - Application Screenshot', // 🏷️ Update alt text
+        alt: 'Konza - Application Screenshot', // 🏷️ Update alt text
         type: 'image/png', // 📷 Update image type if different
       },
     ],
@@ -180,7 +180,7 @@ export const metadata: Metadata = {
   // 🐦 TWITTER: Twitter Card configuration
   twitter: {
     card: 'summary_large_image', // 📏 Uses large image format
-    title: 'Your App Name - Modern Web Application', // 📝 Update Twitter title
+    title: 'Konza - Sort it. Pay only when you use it.', // 📝 Update Twitter title
     description, // Uses description from above
     site: appConfig.creator, // 🔗 Your Twitter handle
     creator: appConfig.creator, // 👤 Content creator Twitter handle
@@ -189,7 +189,7 @@ export const metadata: Metadata = {
         url: appConfig.twitterImage, // 🖼️ Twitter image (same size as OG)
         width: 1200,
         height: 630,
-        alt: 'Your App Name Application', // 🏷️ Update alt text
+        alt: 'Konza Application', // 🏷️ Update alt text
       },
     ],
   },
@@ -339,7 +339,7 @@ export default async function RootLayout({ children }: PropsWithChildren) {
       suppressHydrationWarning
     >
     <head>
-      <meta name="apple-mobile-web-app-title" content="WebbX" />
+      <meta name="apple-mobile-web-app-title" content="Konza" />
     </head>
       <body
         className={cn(

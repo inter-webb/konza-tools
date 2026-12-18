@@ -28,57 +28,13 @@ const nextConfig: NextConfig = {
       // },
     ],
   },
-  turbopack: {
-    rules: {
-      '*.svg': {
-        loaders: ['@svgr/webpack'],
-        as: '*.js',
-      },
-    },
-  },
-
   experimental: {
-    // Disable SWC transforms that might force HTTPS
-    forceSwcTransforms: false, //Disabled
     serverActions: {
       bodySizeLimit: (process.env.MAX_FILE_SIZE_LIMIT as SizeLimit) || '10mb',
       allowedOrigins: ['localhost', '*.localhost'],
     },
 
     optimizePackageImports: ['lucide-react'], // Optimize chunk splitting
-  },
-
-  // Disable webpack cache if causing issues
-  webpack: (config, { dev, isServer }) => {
-    if (dev) {
-      config.cache = false;
-    }
-
-    if (!isServer) {
-      config.optimization.splitChunks = {
-        chunks: 'all',
-        maxSize: 500000, // Increase max size to reduce chunk count
-        cacheGroups: {
-          default: false,
-          vendors: false,
-          vendor: {
-            name: 'vendor',
-            chunks: 'all',
-            test: /node_modules/,
-            priority: 20,
-          },
-          common: {
-            name: 'common',
-            minChunks: 2,
-            chunks: 'all',
-            priority: 10,
-            reuseExistingChunk: true,
-            enforce: true,
-          },
-        },
-      };
-    }
-    return config;
   },
 
   // Ensure static files use HTTP

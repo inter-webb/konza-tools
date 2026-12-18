@@ -10,7 +10,7 @@ import { Button } from '../ui/button';
 import CustomAlert from '../base/alert';
 import { ErrorState } from '@/types';
 import { useRouter } from 'next/navigation';
-import { addToast } from '@heroui/react';
+import { toast } from '@heroui/react';
 import { loginUser } from '@/app/_actions/auth-actions';
 
 function LoginForm() {
@@ -90,33 +90,21 @@ function LoginForm() {
       const response = await loginUser(formData);
 
       if (response?.success) {
-        addToast({
-          color: 'success',
-          title: 'Success',
-          description: 'Login successful!',
-        });
+        toast.success('Success', { description: 'Login successful!' });
         router.push('/home');
       } else {
         setError({
           status: true,
           message: response?.message || 'Login failed',
         });
-        addToast({
-          color: 'danger',
-          title: 'Error',
-          description: response?.message || 'Login failed',
-        });
+        toast.danger('Error', { description: response?.message || 'Login failed' });
       }
     } catch (err) {
       setError({
         status: true,
         message: 'An unexpected error occurred',
       });
-      addToast({
-        color: 'danger',
-        title: 'Error',
-        description: 'An unexpected error occurred',
-      });
+      toast.danger('Error', { description: 'An unexpected error occurred' });
     } finally {
       setIsLoading(false);
     }
@@ -185,10 +173,10 @@ function LoginForm() {
 
         <Button
           className={'mt-4 w-full'}
-          isLoading={isLoading}
+          isPending={isLoading}
           loadingText={'Signing In...'}
           type="submit"
-          disabled={
+          isDisabled={
             isLoading ||
             !formData.email.trim() ||
             !formData.password.trim() ||
@@ -200,7 +188,7 @@ function LoginForm() {
       </form>
       {error?.status && (
         <div className="mx-auto mt-1 flex w-full flex-col items-center justify-center">
-          <CustomAlert color="danger" title="Error">
+          <CustomAlert status="danger" title="Error">
             {error.message}
           </CustomAlert>
         </div>

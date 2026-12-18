@@ -1,5 +1,5 @@
 'use client';
-import { HeroUIProvider, ToastProvider } from '@heroui/react';
+import { Toast } from '@heroui/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { motion } from 'framer-motion';
@@ -17,7 +17,7 @@ function Providers({
 }: PropsWithChildren & {
   session?: Session | null;
 }) {
-  const { online } = useNetwork();``
+  const { online } = useNetwork();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -34,10 +34,9 @@ function Providers({
         attribute="class"
         defaultTheme="light"
       >
-        <HeroUIProvider locale="en-GB">
           {!online && (
             <motion.div
-              className="relative -top-1 left-0 right-0 z-[999] mb-4 bg-red-500 p-2 py-2 text-xs font-bold capitalize text-white"
+              className="relative -top-1 left-0 right-0 z-999 mb-4 bg-red-500 p-2 py-2 text-xs font-bold capitalize text-white"
               transition={{
                 type: 'spring',
                 stiffness: 100,
@@ -54,8 +53,7 @@ function Providers({
           )}
           {children}
 
-          <ToastProvider placement={'top-right'} toastOffset={8} />
-        </HeroUIProvider>
+          <Toast.Provider placement="top end" />
       </NextThemesProvider>
 
       <ReactQueryDevtools initialIsOpen={false} />

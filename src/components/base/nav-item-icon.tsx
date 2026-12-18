@@ -23,10 +23,10 @@ export default function NavItemIcon({
       className={cn(
         'z-10 flex h-10 w-10 items-center justify-center rounded-lg dark:bg-primary-400/5 bg-background shadow-none shadow-slate-700/10 transition-all duration-200 ease-in-out group-hover:bg-primary group-hover:text-white',
         {
-          ' bg-gradient-to-tr from-primary to-blue-300 font-bold':
+          ' bg-linear-to-tr from-primary to-blue-300 font-bold':
             isSelected || (isSelected && activeLayer),
-          ' bg-gradient-to-tr from-primary to-blue-300 text-white': activeLayer,
-          'shadow-none bg-gradient-to-tr from-primary to-blue-300': isExpanded,
+          ' bg-linear-to-tr from-primary to-blue-300 text-white': activeLayer,
+          'shadow-none bg-linear-to-tr from-primary to-blue-300': isExpanded,
         },
       )}
       onClick={onIconPress}

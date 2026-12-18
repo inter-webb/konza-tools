@@ -13,7 +13,7 @@ export default function ProtectedLayout({ children }: PropsWithChildren) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="h-screen relative bg-gradient-to-br from-gray-50 to-gray-100 flex overflow-hidden">
+    <div className="h-screen relative bg-linear-to-br from-gray-50 to-gray-100 flex overflow-hidden">
       <SharedNavigation
         sidebarCollapsed={sidebarCollapsed}
         setSidebarCollapsed={setSidebarCollapsed}
@@ -45,7 +45,7 @@ function TopNavBar({
   return (
     <>
       {/* Mobile Header */}
-      <div className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-gray-200/50 px-4 py-3 flex items-center justify-between shadow-sm flex-shrink-0">
+      <div className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-gray-200/50 px-4 py-3 flex items-center justify-between shadow-xs shrink-0">
         <Button
           variant="ghost"
           size="sm"
@@ -56,36 +56,36 @@ function TopNavBar({
         </Button>
 
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 bg-gradient-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-purple-500/25">
+          <div className="w-6 h-6 bg-linear-to-br from-purple-600 to-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-purple-500/25">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
-          <span className="font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-            WebbX
+          <span className="font-bold bg-linear-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            Konza
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <Button className="bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 gap-2 shadow-lg shadow-purple-500/25 rounded-xl h-10 px-4">
+          <Button className="bg-linear-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 gap-2 shadow-lg shadow-purple-500/25 rounded-xl h-10 px-4">
             <Sparkles className="w-4 h-4" />
             <span className="hidden sm:inline">Ask AI</span>
           </Button>
           <div className="flex -space-x-2">
             <Avatar className="w-8 h-8 border-2 border-white shadow-lg shadow-red-500/25">
-              <AvatarFallback className="bg-gradient-to-br from-red-500 to-pink-500 text-white text-xs">
+              <AvatarFallback className="bg-linear-to-br from-red-500 to-pink-500 text-white text-xs">
                 RS
               </AvatarFallback>
             </Avatar>
             <Avatar className="w-8 h-8 border-2 border-white shadow-lg shadow-blue-500/25">
-              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-indigo-500 text-white text-xs">
+              <AvatarFallback className="bg-linear-to-br from-blue-500 to-indigo-500 text-white text-xs">
                 AB
               </AvatarFallback>
             </Avatar>
             <Avatar className="w-8 h-8 border-2 border-white shadow-lg shadow-green-500/25">
-              <AvatarFallback className="bg-gradient-to-br from-green-500 to-emerald-500 text-white text-xs">
+              <AvatarFallback className="bg-linear-to-br from-green-500 to-emerald-500 text-white text-xs">
                 JS
               </AvatarFallback>
             </Avatar>
-            <div className="w-8 h-8 bg-gradient-to-br from-gray-100 to-gray-200 border-2 border-white rounded-full flex items-center justify-center shadow-lg">
+            <div className="w-8 h-8 bg-linear-to-br from-gray-100 to-gray-200 border-2 border-white rounded-full flex items-center justify-center shadow-lg">
               <span className="text-xs text-gray-600 font-medium">+5</span>
             </div>
           </div>
@@ -93,17 +93,17 @@ function TopNavBar({
       </div>
 
       {/* Desktop Top Bar */}
-      <div className="hidden lg:block bg-white/95 backdrop-blur-xl border-b border-gray-200/50 px-8 py-4 shadow-sm flex-shrink-0">
+      <div className="hidden lg:block bg-white/95 backdrop-blur-xl border-b border-gray-200/50 px-8 py-4 shadow-xs shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <span>Workspace</span>
               <span>›</span>
-              <span className="text-gray-900 font-medium">WebbX Tools</span>
+              <span className="text-gray-900 font-medium">Konza Tools</span>
             </div>
           </div>
 
-          <Button className="bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 gap-2 shadow-lg shadow-purple-500/25 rounded-xl">
+          <Button className="bg-linear-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 gap-2 shadow-lg shadow-purple-500/25 rounded-xl">
             <Sparkles className="w-4 h-4" />
             Ask AI
           </Button>
