@@ -13,48 +13,38 @@ that need no server before anything else. Keep test coverage at 85% or more in b
 
 - The app moved here from `D:\dev\web\webbx-ai`, with its git history and the same GitHub remote.
   Work only in this folder; the old one is a backup.
-- Layout follows edusync: `backend/`, `frontend/web/`, `docs/`, `tools/`, pnpm and Turborepo. One
-  addition: `src/tools/<id>/` keeps each tool in its own folder.
-- **Image Compress works.** It is the reference tool to copy. The other 13 are placeholders or not
-  started.
-- The Go API runs but only answers `GET /health`.
+- **Six tools work:** Image Compress, Image Resize, Image Convert, PDF Merge, PDF Split and Images
+  to PDF. Background Removal and PDF Compress are still placeholders; the other six are not started.
+- **Payment is built** with Lipila, mobile money only. How it works, and what was decided:
+  `docs/architecture/00-system.md`. It is off until the settings are given.
+- **Draft terms and privacy pages** are at `/terms` and `/privacy`. What to review:
+  `docs/legal-review.md`.
+- Contact: support@inter-webb.com, in the menu, on both legal pages and beside a stuck payment.
 
 ## Removed on purpose
 
-All of it is still in git history at `da929d6`.
-
-- Login, register, password pages, sessions and the API client: there are no accounts now.
-- PostgreSQL was planned and dropped: there is nothing to store.
-- Privacy and terms pages: they were written for another company.
-- Support form: it showed "sent" but never sent anything.
-- The "AI" chat: it only matched keywords and promised things the tools did not do. It is now a
-  small tool finder.
-- The bundled font, to save users' data; the old Docker files, which described another deployment.
-
-## Checked
-
-Type check, lint, production build, 40 web tests and the Go tests pass. The main screens were viewed
-at 360px.
-
-CI passes on `main`. Full coverage suites, gate 85%: web 94.2% of statements, backend 93.8%. The web
-figure leaves out the four placeholder tools and the UI parts only they use.
+All of it is still in git history at `da929d6`: login and accounts, the PostgreSQL plan, another
+company's legal pages, a support form that never sent anything, the keyword "AI" chat, the bundled
+font and old Docker files.
 
 ## Not checked
 
-- Image Compress with real photos on a real phone. Its tests replace the browser's image functions.
+- **A real payment.** On 2026-12-18 the API reached live Lipila: the key, a status check and a
+  refused number worked. No prompt has been sent yet. Try one small payment on each network.
+- The tools with real files on a real, cheap phone.
 
 ## Next
 
-1. Build PDF Merge, then Split, then images to PDF; they can share one PDF library. Choose one that
-   is still maintained.
+1. Invoices, quotes and receipts. Check the ZRA invoice rules first.
 2. Continue down the list in `docs/TOOLS.md`.
 
 ## Waiting on the owner
 
-- Payment: which provider, and what happens if the phone drops the page during payment
-  (`docs/architecture/00-system.md`).
+- A Lipila key for Konza and the price of one use. Both go in the API's environment, never in this
+  public repository.
+- Where the site and the API will be hosted. The API needs `PROXY_HEADER` if it is behind a proxy.
+- The legal review.
 - The product document still describes a prepaid wallet with accounts. Pay and use replaces that.
-- A support contact, and real privacy and terms text.
 
 ## Local notes
 

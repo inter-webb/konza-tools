@@ -27,7 +27,10 @@ The same `<id>` is the folder, the URL and the registry entry.
 
 - One column at 360px. Make buttons at least 44px tall.
 - Show a clear message when a file fails, and carry on with the others.
+- Put download buttons inside `<PaymentGate>` and use `<DownloadButton>`. Show the result's details
+  outside it, so the user knows what they pay for. Show it only when there is a result.
 - Load a heavy library with `import()` when the user starts the tool, not when the page opens.
+- A tool that changes photos one by one uses `<ImageTool>`, as Image Resize does.
 - Use what is in `src/components/` before adding a component. Colors are in `src/app/globals.css`.
 
 ## Code
@@ -38,7 +41,7 @@ The same `<id>` is the folder, the URL and the registry entry.
 ## Tests
 
 Vitest with Testing Library for the web app, the standard `testing` package for Go. Both must stay
-at 85% coverage; CI checks it. The web gate leaves out the four placeholder tools and the five UI
+at 85% coverage; CI checks it. The web gate leaves out the two placeholder tools and the five UI
 parts only they use.
 
 jsdom cannot decode or encode real images, so `image-compress` tests replace those browser calls.

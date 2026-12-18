@@ -9,7 +9,8 @@ Read `docs/TOOLS.md` for status and `docs/development/00-conventions.md` before 
 2. **Keep nothing.** No accounts, no database, no analytics on file contents. Work in memory. If the
    user leaves the page, the data is gone.
 3. **`localStorage` is the limit,** and only for small things that save the user retyping, such as
-   their business name on an invoice. Never files, never payment details.
+   their business name on an invoice, or the random reference of a payment they have not used yet.
+   Never files, phone numbers or other payment details.
 4. **No backend unless the browser cannot do the job.** User files never go to the server for a
    browser tool.
 5. **Never fake a result.** A tool stays `building` in `registry.ts`, and unlinked, until it really

@@ -27,23 +27,42 @@ run out of memory quickly.
 
 ## Backend
 
-Go with Fiber, in layers: `routes/` registers paths, `handlers/` deals with HTTP. Business logic
-will go in `services/` when there is some. Today it only answers `GET /health`.
+Go with Fiber, in layers: `routes/` registers paths, `handlers/` deals with HTTP, `services/` does
+the work. It answers `GET /health` and, when a Lipila key is set, the payment routes. Settings are
+listed in `backend/.env.example`.
 
-## Payment (not built)
+## Payment
 
-The plan: the user runs the tool, pays with mobile money, then downloads. The Go API starts the
-charge and asks the provider whether it was paid. The provider keeps the payment record, so Konza
-does not need to.
+[Lipila](https://docs.lipila.io), mobile money only, as in edusync. The user runs the tool, sees the
+result's details, pays, then downloads.
 
-To decide before building:
+```
+Browser                          Go API                        Lipila
+make a random reference,
+save it in localStorage
+POST /payments ────────────────▶ check number and price ─────▶ PIN prompt on the payer's phone
+GET /payments/:reference ──────▶ ask for the status ─────────▶ check-status
+  every 5 s, for 3 minutes
+paid: show the download buttons
+first download: forget the reference
+```
 
-1. **Which provider,** and whether it lets us check a payment by reference without storing anything
-   ourselves.
-2. **What happens when the phone closes the tab.** The user may leave the browser to approve the
-   payment, and cheap phones then often drop the page, along with the file. Someone could pay and
-   lose the result. One option is to take payment first and keep only the payment reference in
-   `localStorage`, so the paid use is still there when the user comes back and picks the file again.
-3. **How strict the lock is.** The result is made on the user's own device, so a technical person
-   can skip payment. Stopping that means uploading files, which breaks the "keep nothing" promise.
-   Accepting it is the simple choice.
+- **Nothing is stored on the server.** Lipila keeps the payment record, under our reference.
+- **A closed page does not lose a payment.** The reference is saved before the prompt is sent. When
+  the user comes back and makes the result again, that payment is checked first.
+- **Nobody is charged twice for one reference.** Lipila refuses a repeated reference. After an
+  unclear answer the page checks the status; it never sends a second prompt by itself. Lipila does
+  not expire an unanswered prompt, so after 3 minutes the user can check again or start again.
+- **One price for every tool,** set by `PRICE_ZMW` on the server. The browser sends back the price
+  it showed, and the server refuses a different one.
+- **No webhook.** A status check is the only proof of payment.
+- **Limits against flooding a phone with prompts:** 5 tries per number and 30 per IP address in 10
+  minutes. The counts are in memory, so they work per server: run one, or move them to a shared
+  store.
+- **Logs never hold a phone number.**
+
+The lock is in the browser, so a technical person can skip it or use one paid reference again.
+Stopping that means uploading files or keeping records, so we accept it.
+
+Payments are on when the web app is built with `NEXT_PUBLIC_API_URL`. Without it every download is
+free.

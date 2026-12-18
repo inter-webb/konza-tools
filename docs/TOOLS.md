@@ -17,34 +17,35 @@ A tool is shown as ready once the first four are ticked.
 
 Built first, in this order. None of these needs a server.
 
-| #   | Tool                         | Screen | Real result | Download | Tests | Phone | Payment | Done |
-| --- | ---------------------------- | :----: | :---------: | :------: | :---: | :---: | :-----: | ---- |
-| 1   | Image Compress               |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ⬜    | 4/6  |
-| 2   | PDF Merge                    |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
-| 3   | PDF Split                    |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 4   | PDF Convert (images and PDF) |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
-| 5   | Image Resize                 |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 6   | Image Convert                |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 7   | Invoices, quotes, receipts   |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 8   | CV and cover letter          |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 9   | QR Code                      |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 10  | Passport and ID photos       |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 11  | Background Removal           |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
-| 12  | PDF Compress                 |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
-| 13  | Building materials estimator |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
-| 14  | Text Extractor               |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| #   | Tool                          | Screen | Real result | Download | Tests | Phone | Payment | Done |
+| --- | ----------------------------- | :----: | :---------: | :------: | :---: | :---: | :-----: | ---- |
+| 1   | Image Compress                |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
+| 2   | PDF Merge                     |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
+| 3   | PDF Split                     |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
+| 4   | Images to PDF (`pdf-convert`) |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
+| 5   | Image Resize                  |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
+| 6   | Image Convert                 |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
+| 7   | Invoices, quotes, receipts    |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 8   | CV and cover letter           |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 9   | QR Code                       |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 10  | Passport and ID photos        |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 11  | Background Removal            |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
+| 12  | PDF Compress                  |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
+| 13  | Building materials estimator  |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 14  | Text Extractor                |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 
 ### What each one still needs
 
-- **Image Compress:** a check on a real phone. It also shrinks photos to fit 1920×1080; decide
+- **Image Compress:** a check on a real phone. It also shrinks photos to fit 1920×1920; decide
   whether users should control that.
-- **PDF Merge:** the old screen joins raw bytes, which gives a broken PDF. Needs a PDF library.
-  Choosing and ordering files already works.
-- **PDF Split:** the same library as Merge. Choose pages, then download.
-- **PDF Convert:** the old screen only renames the file. Images to PDF is easy with the Merge
-  library. PDF to images needs a PDF renderer. PDF to Word is not realistic in a browser, so it is
-  out of this stage.
-- **Image Resize, Image Convert:** can reuse most of Image Compress.
+- **PDF Merge, PDF Split:** a check on a real phone. They use `@cantoo/pdf-lib`, a maintained copy
+  of `pdf-lib`. Files locked with a password are refused. Fillable form fields may stop being
+  fillable.
+- **Images to PDF:** a check on a real phone. PDF to images needs a PDF renderer and is not started.
+  PDF to Word is not realistic in a browser, so it is out of this stage.
+- **Image Resize:** a check on a real phone. With both sides filled in, it crops from the middle.
+- **Image Convert:** a check on a real phone. iPhones cannot write WebP, so that choice fails there
+  with a message.
 - **Invoices:** form, PDF layout, and remembering the business's own details in `localStorage`.
   Check the ZRA invoice rules first.
 - **CV:** form, a few templates, PDF output.
@@ -59,18 +60,20 @@ Built first, in this order. None of these needs a server.
 
 ## Stage 2: needs the backend
 
-| Job                        | Why a browser cannot do it                            | Done |
-| -------------------------- | ----------------------------------------------------- | ---- |
-| Payment                    | The provider's secret key must stay on a server       | 0%   |
-| Word to PDF                | Needs a program such as LibreOffice                   | 0%   |
-| Transcription, translation | Needs a paid service or a model too large for a phone | 0%   |
+| Job                        | Why a browser cannot do it                            | Done                         |
+| -------------------------- | ----------------------------------------------------- | ---------------------------- |
+| Payment                    | The provider's secret key must stay on a server       | Built, not tried with Lipila |
+| Word to PDF                | Needs a program such as LibreOffice                   | 0%                           |
+| Transcription, translation | Needs a paid service or a model too large for a phone | 0%                           |
 
 ## Before launch
 
-- [ ] Payment flow chosen and built (see
-      [architecture](architecture/00-system.md#payment-not-built))
-- [ ] Privacy policy and terms for Konza. The old pages belonged to another company and were removed
-- [ ] A support contact. The old support form never sent anything and was removed
-- [ ] Final icon and share image
-- [ ] The four placeholder tools built or their pages removed. They are not linked, but their URLs
-      open
+- [x] Payment flow chosen and built (see [architecture](architecture/00-system.md#payment))
+- [ ] One real payment through Lipila on each network: Airtel, MTN and Zamtel
+- [ ] Privacy policy and terms reviewed. Drafts are at `/privacy` and `/terms`; see
+      [what to review](legal-review.md)
+- [x] A support contact: support@inter-webb.com
+- [x] Final icon
+- [ ] Share image
+- [x] The two placeholder tools (PDF Compress, Background Removal) have no page. Their old screens
+      are in `src/tools/`; add the page back when the tool is real

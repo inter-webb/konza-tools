@@ -16,8 +16,12 @@ Needs Node 24.15+ and pnpm 12. The backend also needs Go 1.27+.
 pnpm install
 pnpm dev                    # web app on http://localhost:3000
 
-cd backend && go run .      # API on http://localhost:8080; no tool needs it yet
+cd backend && go run .      # API on http://localhost:8080; only payments need it
 ```
+
+Payments are off by default, and downloads are then free. To turn them on, set the values in
+`backend/.env.example` in the API's environment, and `NEXT_PUBLIC_API_URL` in
+`frontend/web/.env.local`. The API does not read `.env` files itself.
 
 ## Check it
 
@@ -42,7 +46,7 @@ konza/
 │   ├── components/       shared UI: ui/, layout/, tools/
 │   ├── lib/              shared helpers
 │   └── __tests__/        all tests
-├── backend/              stateless Go API: config/, handlers/, routes/
+├── backend/              stateless Go API: config/, handlers/, routes/, services/
 ├── docs/                 tool checklist, architecture, conventions
 └── tools/                repo scripts (not the user-facing tools)
 ```
