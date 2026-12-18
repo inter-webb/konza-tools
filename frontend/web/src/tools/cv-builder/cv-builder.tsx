@@ -85,7 +85,7 @@ function EntryList({
   return (
     <Card className="space-y-4 p-4">
       <div>
-        <h2 className="text-lg font-bold">{heading}</h2>
+        <h2 className="text-lg font-medium">{heading}</h2>
         <p className="text-sm text-gray-600">
           Start with the newest. Leave this empty if you have none.
         </p>
@@ -226,7 +226,7 @@ export function CvBuilder() {
           </Card>
 
           <Card className="space-y-4 p-4">
-            <h2 className="text-lg font-bold">About you</h2>
+            <h2 className="text-lg font-medium">About you</h2>
             <Input
               required
               autoComplete="name"
@@ -267,7 +267,7 @@ export function CvBuilder() {
 
           {isLetter ? (
             <Card className="space-y-4 p-4">
-              <h2 className="text-lg font-bold">The letter</h2>
+              <h2 className="text-lg font-medium">The letter</h2>
               <Input
                 required
                 autoComplete="off"
@@ -331,7 +331,7 @@ export function CvBuilder() {
                 onChange={(education) => change({ education })}
               />
               <Card className="space-y-4 p-4">
-                <h2 className="text-lg font-bold">More</h2>
+                <h2 className="text-lg font-medium">More</h2>
                 <Textarea
                   label="Skills, one per line"
                   maxLength={1000}

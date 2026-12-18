@@ -116,9 +116,7 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
         Paperwork, fixed on the spot.
       </p>
       <p className="text-3xl leading-tight lg:text-4xl">All tools</p>
-      <p className="text-[1.75rem] leading-[1.08] sm:text-4xl">
-        Image Compress
-      </p>
+      <p className="text-xl leading-tight sm:text-4xl">Image Compress</p>
       <p className="text-2xl leading-tight sm:text-3xl">Your photo is ready</p>
       <p className="text-xl">Documents</p>
       <p className="text-lg leading-tight">PDF Merge</p>

@@ -317,6 +317,12 @@
   .z-20 {
     z-index: 20;
   }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .row-span-2 {
+    grid-row: span 2 / span 2;
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -374,14 +380,11 @@
   .mb-0\.5 {
     margin-bottom: calc(var(--spacing) * 0.5);
   }
-  .mb-1 {
-    margin-bottom: var(--spacing);
-  }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
   }
-  .mb-5 {
-    margin-bottom: calc(var(--spacing) * 5);
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
   }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
@@ -518,11 +521,11 @@
   .w-11 {
     width: calc(var(--spacing) * 11);
   }
-  .w-16 {
-    width: calc(var(--spacing) * 16);
-  }
   .w-20 {
     width: calc(var(--spacing) * 20);
+  }
+  .w-32 {
+    width: calc(var(--spacing) * 32);
   }
   .w-80 {
     width: calc(var(--spacing) * 80);
@@ -568,6 +571,9 @@
   }
   .flex-1 {
     flex: 1;
+  }
+  .flex-auto {
+    flex: auto;
   }
   .shrink {
     flex-shrink: 1;
@@ -655,12 +661,6 @@
   .list-disc {
     list-style-type: disc;
   }
-  .auto-cols-fr {
-    grid-auto-columns: minmax(0, 1fr);
-  }
-  .grid-flow-col {
-    grid-auto-flow: column;
-  }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -669,6 +669,9 @@
   }
   .grid-cols-\[1fr_auto\] {
     grid-template-columns: 1fr auto;
+  }
+  .grid-cols-\[auto_1fr\] {
+    grid-template-columns: auto 1fr;
   }
   .flex-col {
     flex-direction: column;
@@ -1059,9 +1062,6 @@
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
   }
-  .text-\[1\.75rem\] {
-    font-size: 1.75rem;
-  }
   .text-\[1\.375rem\] {
     font-size: 1.375rem;
   }
@@ -1379,6 +1379,22 @@
     color: var(--color-white);
   }
   @media (width >= 40rem) {
+    .sm\:not-sr-only {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+    .sm\:col-span-1 {
+      grid-column: span 1 / span 1;
+    }
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
     .sm\:mt-2 {
       margin-top: calc(var(--spacing) * 2);
     }
@@ -1388,17 +1404,26 @@
     .sm\:mb-6 {
       margin-bottom: calc(var(--spacing) * 6);
     }
-    .sm\:w-32 {
-      width: calc(var(--spacing) * 32);
+    .sm\:grid {
+      display: grid;
     }
-    .sm\:gap-4 {
-      gap: calc(var(--spacing) * 4);
+    .sm\:w-auto {
+      width: auto;
     }
-    .sm\:rounded-2xl {
-      border-radius: var(--radius-2xl);
+    .sm\:gap-x-4 {
+      column-gap: calc(var(--spacing) * 4);
     }
-    .sm\:p-2 {
-      padding: calc(var(--spacing) * 2);
+    .sm\:self-end {
+      align-self: flex-end;
+    }
+    .sm\:self-start {
+      align-self: flex-start;
+    }
+    .sm\:justify-self-start {
+      justify-self: flex-start;
+    }
+    .sm\:px-3 {
+      padding-inline: calc(var(--spacing) * 3);
     }
     .sm\:text-3xl {
       font-size: var(--text-3xl);
@@ -1538,9 +1563,9 @@
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
   }
-  .\[\&_h2\]\:font-semibold h2 {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
+  .\[\&_h2\]\:font-medium h2 {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
   }
   .\[\&_h2\]\:text-gray-900 h2 {
     color: var(--color-gray-900);
@@ -2351,6 +2376,7 @@
   --accent: #0b6b45;
   --accent-foreground: #fff;
   --default: oklch(0.94 0.014 155);
+  --default-foreground: var(--foreground);
   --muted: oklch(0.48 0.025 165);
   --border: oklch(0.9 0.014 155);
   color-scheme: light;
@@ -2397,9 +2423,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    --tw-tracking: -0.03em;
-    letter-spacing: -0.03em;
     text-wrap: balance;
+    letter-spacing: calc(0.04rem - 0.046em);
   }
   a:focus-visible {
     outline: 2px solid var(--focus);

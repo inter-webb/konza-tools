@@ -15,11 +15,11 @@ export function ChoicePicker<Value extends string>({
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-medium">{legend}</legend>
-      <div className="grid auto-cols-fr grid-flow-col gap-2">
+      <div className="flex flex-wrap gap-2">
         {options.map(({ value, label }) => (
           <label
             key={value}
-            className="flex h-12 cursor-pointer items-center justify-center rounded-full border-2 border-control bg-white font-semibold transition-colors hover:bg-gray-100 has-checked:border-gray-900 has-checked:bg-gray-900 has-checked:text-white has-focus-visible:ring-3 has-focus-visible:ring-accent has-focus-visible:ring-offset-2"
+            className="flex h-12 flex-auto cursor-pointer items-center justify-center rounded-full border-2 border-control bg-white px-2 font-semibold transition-colors hover:bg-gray-100 has-checked:border-gray-900 has-checked:bg-gray-900 has-checked:text-white has-focus-visible:ring-3 has-focus-visible:ring-accent has-focus-visible:ring-offset-2"
           >
             <input
               checked={chosen === value}

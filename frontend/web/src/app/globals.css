@@ -24,6 +24,7 @@
   --accent: #0b6b45;
   --accent-foreground: #fff;
   --default: oklch(0.94 0.014 155);
+  --default-foreground: var(--foreground);
   --muted: oklch(0.48 0.025 165);
   --border: oklch(0.9 0.014 155);
   color-scheme: light;
@@ -108,7 +109,9 @@
   h1,
   h2,
   h3 {
-    @apply font-display tracking-[-0.03em] text-balance;
+    @apply font-display text-balance;
+    /* Tighter as it grows: -0.01em at 18px, -0.03em at 40px */
+    letter-spacing: calc(0.04rem - 0.046em);
   }
   a:focus-visible {
     outline: 2px solid var(--focus);

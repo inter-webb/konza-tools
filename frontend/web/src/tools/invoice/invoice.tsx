@@ -152,7 +152,7 @@ export function Invoice() {
           </Card>
 
           <Card className="space-y-4 p-4">
-            <h2 className="text-lg font-bold">Your business</h2>
+            <h2 className="text-lg font-medium">Your business</h2>
             <Input
               required
               autoComplete="organization"
@@ -192,7 +192,7 @@ export function Invoice() {
           </Card>
 
           <Card className="space-y-4 p-4">
-            <h2 className="text-lg font-bold">Customer</h2>
+            <h2 className="text-lg font-medium">Customer</h2>
             <Input
               required
               autoComplete="off"
@@ -209,7 +209,7 @@ export function Invoice() {
           </Card>
 
           <Card className="space-y-4 p-4">
-            <h2 className="text-lg font-bold">Details</h2>
+            <h2 className="text-lg font-medium">Details</h2>
             <Input
               required
               autoComplete="off"
@@ -223,7 +223,7 @@ export function Invoice() {
           </Card>
 
           <Card className="space-y-4 p-4">
-            <h2 className="text-lg font-bold">Items</h2>
+            <h2 className="text-lg font-medium">Items</h2>
             <ol className="divide-y">
               {form.items.map((item, index) => {
                 const amount = amounts[index];

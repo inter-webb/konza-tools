@@ -59,18 +59,19 @@ if a pair fails.
 
 Manrope for headings and the name. The phone's own font for everything else, because it costs no
 data. Manrope comes in one weight, Medium, cut down to basic Latin: 7 KB. Size makes a heading, not
-weight.
+weight. Large headings are set tighter than small ones; `globals.css` works it out from the size, so
+do not add `tracking-*` to a heading.
 
-| Use            | Classes                      | Phone | Wide |
-| -------------- | ---------------------------- | ----- | ---- |
-| Home title     | `text-[2.5rem] lg:text-6xl`  | 40px  | 60px |
-| Home section   | `text-3xl lg:text-4xl`       | 30px  | 36px |
-| Tool name      | `text-[1.75rem] sm:text-4xl` | 28px  | 36px |
-| Result heading | `text-2xl sm:text-3xl`       | 24px  | 30px |
-| Kind of tool   | `text-xl`                    | 20px  | 20px |
-| Name in a row  | `text-lg`                    | 18px  | 18px |
-| Body, buttons  | `text-base`                  | 16px  | 16px |
-| Details        | `text-sm text-gray-600`      | 14px  | 14px |
+| Use            | Classes                     | Phone | Wide |
+| -------------- | --------------------------- | ----- | ---- |
+| Home title     | `text-[2.5rem] lg:text-6xl` | 40px  | 60px |
+| Home section   | `text-3xl lg:text-4xl`      | 30px  | 36px |
+| Result heading | `text-2xl sm:text-3xl`      | 24px  | 30px |
+| Tool name      | `text-xl sm:text-4xl`       | 20px  | 36px |
+| Kind of tool   | `text-xl`                   | 20px  | 20px |
+| Name in a row  | `text-lg`                   | 18px  | 18px |
+| Body, buttons  | `text-base`                 | 16px  | 16px |
+| Details        | `text-sm text-gray-600`     | 14px  | 14px |
 
 - Anything the user types in is 16px or more. Smaller text makes an iPhone zoom in.
 - Headings use sentence case. Tool names keep their capitals.
@@ -189,8 +190,8 @@ coming. There is one dark panel on a page, and it is the last thing.
 Every file tool has the same order: picture and name, file picker, choices, one main button, result,
 download.
 
-- Keep the top of a tool small on a phone: a 64px picture beside the name and one or two short
-  lines. The file picker is what people came for.
+- Keep the top of a tool small on a phone: the back arrow and the name on one line, then one or two
+  short lines. The picture shows from 640px. The work is what people came for.
 - When the work is done, the result heading takes focus and scrolls into view.
 - Result details stay outside `<PaymentGate>`. Download buttons go inside it and use
   `<DownloadButton>`.
