@@ -65,4 +65,3 @@ konza/
 - [How the system works](docs/architecture/00-system.md)
 - [Design system](docs/brand/design-system/README.md)
 - [Conventions and adding a tool](docs/development/00-conventions.md)
-- [Handoff](HANDOFF.md)
