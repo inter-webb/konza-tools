@@ -53,6 +53,34 @@ function Sheet({
 }
 
 const pictures: Record<string, { field: string; art: ReactNode }> = {
+  'qr-code': {
+    field: 'bg-field-sun',
+    art: (
+      <>
+        <rect fill="#fff" height="64" rx="6" width="64" x="28" y="16" />
+        <path
+          className="stroke-accent"
+          d="M38 26h12v12H38ZM70 26h12v12H70ZM38 58h12v12H38Z"
+          fill="none"
+          strokeWidth="5"
+        />
+        <g className="fix" style={from('translate(26px, 14px)')}>
+          <path
+            className="fill-accent"
+            d="M58 24h6v8h-6ZM57 44h8v8h-8ZM72 46h12v6H72ZM36 46h10v6H36ZM58 60h6v12h-6Z"
+          />
+          <rect
+            className="fill-accent"
+            height="13"
+            rx="2"
+            width="13"
+            x="71"
+            y="59"
+          />
+        </g>
+      </>
+    ),
+  },
   'cv-builder': {
     field: 'bg-field-sky',
     art: (

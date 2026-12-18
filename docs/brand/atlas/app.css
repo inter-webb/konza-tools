@@ -588,6 +588,9 @@
   .max-w-40 {
     max-width: calc(var(--spacing) * 40);
   }
+  .max-w-64 {
+    max-width: calc(var(--spacing) * 64);
+  }
   .max-w-\[10ch\] {
     max-width: 10ch;
   }
@@ -1155,6 +1158,9 @@
   }
   .whitespace-normal {
     white-space: normal;
+  }
+  .whitespace-pre-line {
+    white-space: pre-line;
   }
   .text-accent {
     color: var(--accent);

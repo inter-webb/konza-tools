@@ -27,7 +27,7 @@ Built first, in this order. None of these needs a server.
 | 6   | Image Convert                 |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 7   | Invoices, quotes, receipts    |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 8   | CV and cover letter           |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
-| 9   | QR Code                       |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
+| 9   | QR Code                       |   ✅   |     ✅      |    ✅    |  ✅   |  ⬜   |   ✅    | 5/6  |
 | 10  | Passport and ID photos        |   ⬜   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 0/6  |
 | 11  | Background Removal            |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
 | 12  | PDF Compress                  |   ✅   |     ⬜      |    ⬜    |  ⬜   |  ⬜   |   ⬜    | 1/6  |
@@ -51,7 +51,8 @@ Built first, in this order. None of these needs a server.
   characters are refused with a message. No logo, discount or VAT.
 - **CV and cover letter:** a check on a real phone. Three styles, no photo. Western letters only, as
   in the invoice tool. Nothing typed is saved, so a closed page means typing it again.
-- **QR Code:** a small QR library and a PNG download.
+- **QR Code:** a check on a real phone, including a scan of a printed code. Links and text only. The
+  picture shows after payment, because a code works from the screen too.
 - **Passport photos:** crop to size and a print sheet. Needs confirmed photo sizes per document.
 - **Background Removal:** the old screen only clears bright pixels. Needs an in-browser model. Check
   the download size, because users pay for that data.

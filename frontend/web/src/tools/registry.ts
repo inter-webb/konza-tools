@@ -135,8 +135,8 @@ export const tools: Tool[] = [
     name: 'QR Code',
     description: 'Make a QR code for a link or text',
     category: 'business',
-    status: 'planned',
-    keywords: ['link', 'barcode'],
+    status: 'ready',
+    keywords: ['link', 'barcode', 'scan'],
   },
 ];
 
