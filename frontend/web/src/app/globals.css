@@ -6,18 +6,21 @@
 @import "@heroui/styles/utilities";
 @import "@heroui/styles/variants";
 
-/* Gabarito, SIL Open Font License 1.1. Cut down to basic Latin: 18 KB. */
+/*
+ * Manrope Medium, SIL Open Font License 1.1. Cut down to basic Latin: 7 KB. It
+ * answers for the bold weights too, so a browser never fakes a bolder one.
+ */
 @font-face {
-  font-family: "Gabarito";
-  font-weight: 600 800;
+  font-family: "Manrope";
+  font-weight: 500 800;
   font-display: swap;
-  src: url("./fonts/gabarito.woff2") format("woff2");
+  src: url("./fonts/manrope.woff2") format("woff2");
 }
 
 /* HeroUI theme variables: https://heroui.com/docs/react/getting-started/theming */
 :root {
-  --background: oklch(0.974 0.008 155);
-  --foreground: oklch(0.25 0.03 165);
+  --background: oklch(0.99 0.004 155);
+  --foreground: oklch(0.225 0.028 165);
   --accent: #0b6b45;
   --accent-foreground: #fff;
   --default: oklch(0.94 0.014 155);
@@ -27,10 +30,15 @@
 }
 
 @theme {
-  --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fields, cards, then buttons and large panels */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-4xl: 1.75rem;
 
   /* Neutrals with a little of the brand green in them */
-  --color-gray-50: oklch(0.974 0.008 155);
+  --color-gray-50: oklch(0.99 0.004 155);
   --color-gray-100: oklch(0.955 0.01 155);
   --color-gray-200: oklch(0.9 0.014 155);
   --color-gray-300: oklch(0.82 0.018 158);
@@ -38,7 +46,7 @@
   --color-gray-500: oklch(0.53 0.025 163);
   --color-gray-600: oklch(0.46 0.027 165);
   --color-gray-700: oklch(0.38 0.03 165);
-  --color-gray-900: oklch(0.25 0.03 165);
+  --color-gray-900: oklch(0.225 0.028 165);
 
   --color-sun: #ffb21a;
   /* Outline of things you can press or type in: 3:1 on white */
@@ -100,7 +108,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display text-balance;
+    @apply font-display tracking-[-0.03em] text-balance;
   }
   a:focus-visible {
     outline: 2px solid var(--focus);

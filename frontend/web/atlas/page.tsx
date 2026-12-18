@@ -1,10 +1,11 @@
 /* The pictures and live parts of the Atlas. build.mjs puts each one under the heading of its name. */
-import { FileText, Image as ImageIcon, X } from 'lucide-react';
+import { ArrowRight, FileText, Image as ImageIcon, X } from 'lucide-react';
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import HomePage from '@/app/(tools)/page';
 import { AppShell } from '@/components/layout/app-shell';
+import { JobStage } from '@/components/layout/job-stage';
 import { LogoMark, WorkingGear } from '@/components/layout/logo';
 import { DownloadButton } from '@/components/tools/download-button';
 import { ErrorMessage } from '@/components/tools/error-message';
@@ -32,8 +33,8 @@ type Color = {
 
 const ready = tools.filter((tool) => tool.status === 'ready');
 const ignore = () => {};
-const onGreen = {
-  '--mark-gap': 'var(--accent)',
+const onInk = {
+  '--mark-gap': 'var(--color-gray-900)',
   '--mark-wrench': '#fff',
 } as CSSProperties;
 
@@ -93,7 +94,7 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
       </div>
       <div
         className="group"
-        style={{ ...onGreen, background: 'var(--accent)' }}
+        style={{ ...onInk, background: 'var(--color-gray-900)' }}
       >
         <LogoMark />
       </div>
@@ -111,11 +112,16 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
   Color: <Colors colors={colors} />,
   Type: (
     <div className="type font-display">
-      <p className="text-4xl leading-none font-extrabold">What needs fixing?</p>
-      <p className="text-2xl leading-none font-extrabold">Image Compress</p>
-      <p className="text-2xl leading-tight font-bold">Ready to use</p>
-      <p className="text-xl leading-tight font-bold">Your photo is ready</p>
-      <p className="text-lg leading-tight font-bold">PDF Merge</p>
+      <p className="text-[2.5rem] leading-[1.08] lg:text-6xl">
+        Paperwork, fixed on the spot.
+      </p>
+      <p className="text-3xl leading-tight lg:text-4xl">All tools</p>
+      <p className="text-[1.75rem] leading-[1.08] sm:text-4xl">
+        Image Compress
+      </p>
+      <p className="text-2xl leading-tight sm:text-3xl">Your photo is ready</p>
+      <p className="text-xl">Documents</p>
+      <p className="text-lg leading-tight">PDF Merge</p>
       <p className="body">Photos and PDFs, sorted on your device.</p>
       <p className="body text-sm text-gray-600">2.65 MB to 1.09 MB</p>
     </div>
@@ -154,6 +160,7 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
   Button: (
     <Demo>
       <Button>Make smaller</Button>
+      <Button end={ArrowRight}>Make an invoice</Button>
       <Button variant="outline">Start again</Button>
       <Button isDisabled>Make smaller</Button>
       <Button isDisabled>
@@ -227,6 +234,11 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
       ))}
     </Demo>
   ),
+  'Job stage': (
+    <div className="stage">
+      <JobStage />
+    </div>
+  ),
   Screens: (
     <div className="phones">
       {[
@@ -281,7 +293,7 @@ const toHtml = (parts: Record<string, ReactNode>) =>
   );
 
 export const render = (colors: Color[]) => ({
-  hero: renderToStaticMarkup(<LogoMark style={onGreen} />),
+  hero: renderToStaticMarkup(<LogoMark style={onInk} />),
   specimens: toHtml(specimens(colors)),
   screens: toHtml(screens),
 });

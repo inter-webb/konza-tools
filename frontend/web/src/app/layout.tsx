@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   applicationName: 'Konza',
 };
 
-export const viewport: Viewport = { themeColor: '#0b6b45' };
+export const viewport: Viewport = { themeColor: '#fafdfb' };
 
 export default function RootLayout({ children }: PropsWithChildren) {
   return (

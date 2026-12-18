@@ -19,7 +19,7 @@ export function ChoicePicker<Value extends string>({
         {options.map(({ value, label }) => (
           <label
             key={value}
-            className="flex h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-control font-medium transition-colors hover:bg-gray-100 has-checked:border-accent has-checked:bg-field-green has-checked:font-semibold has-focus-visible:ring-3 has-focus-visible:ring-accent/40"
+            className="flex h-12 cursor-pointer items-center justify-center rounded-full border-2 border-control bg-white font-semibold transition-colors hover:bg-gray-100 has-checked:border-gray-900 has-checked:bg-gray-900 has-checked:text-white has-focus-visible:ring-3 has-focus-visible:ring-accent has-focus-visible:ring-offset-2"
           >
             <input
               checked={chosen === value}

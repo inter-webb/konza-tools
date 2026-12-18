@@ -6,7 +6,7 @@
     <title>Konza Atlas</title>
     <meta
       name="claude:search"
-      content="The design system and brand guide of Konza, a set of small photo and PDF tools. It shows the wrench and gear logo, colors with their contrast, type, spacing, motion, tool drawings, live components, phone screens and writing rules. Green and marigold look."
+      content="The design system and brand guide of Konza, a set of small photo and PDF tools. It shows the wrench and gear logo, colors with their contrast, type, spacing, motion, tool drawings, live components, phone screens and writing rules. Flat green, yellow, blue and clay panels with dark pill buttons."
     />
     <link rel="stylesheet" href="app.css" />
     <style>
@@ -25,22 +25,23 @@
         padding-inline: 20px;
       }
       .hero {
-        position: relative;
-        overflow: hidden;
-        background: var(--accent);
-        color: #fff;
+        padding: 12px;
       }
       .hero .wrap {
         position: relative;
         display: grid;
         align-content: center;
         min-height: min(520px, 70vh);
-        padding-block: 56px;
+        padding: 56px;
+        overflow: hidden;
+        background: var(--color-gray-900);
+        color: #fff;
+        border-radius: 28px;
       }
       .hero h1 {
         font-size: clamp(44px, 7vw, 72px);
-        font-weight: 800;
-        line-height: 1;
+        font-weight: 500;
+        line-height: 1.04;
         max-width: 7ch;
       }
       .hero p {
@@ -50,14 +51,13 @@
       }
       .mark {
         position: absolute;
-        right: 20px;
+        right: 40px;
         top: 50%;
         width: min(42vw, 460px);
         transform: translateY(-50%);
       }
       .links {
-        background: #fff;
-        border-bottom: 1px solid var(--border);
+        background: var(--background);
       }
       .links .wrap {
         display: flex;
@@ -67,30 +67,26 @@
       }
       .links a {
         flex: none;
-        padding: 12px;
+        padding: 12px 16px;
         font-weight: 600;
         font-size: 15px;
-        border-radius: 12px;
+        border-radius: 99px;
       }
       .links a:hover {
-        color: var(--accent);
+        background: var(--color-gray-100);
       }
-      section {
-        padding-block: 56px;
-        border-top: 1px solid var(--border);
-      }
-      section:first-of-type {
-        border: 0;
+      main > section {
+        padding-block: 64px;
       }
       h2 {
-        font-size: 34px;
-        font-weight: 800;
+        font-size: 40px;
+        font-weight: 500;
         line-height: 1.05;
         margin-bottom: 16px;
       }
       h3 {
-        font-size: 21px;
-        font-weight: 700;
+        font-size: 22px;
+        font-weight: 500;
         line-height: 1.2;
         margin-bottom: 8px;
       }
@@ -124,7 +120,7 @@
         width: 100%;
         border-collapse: collapse;
         background: #fff;
-        border-radius: 16px;
+        border-radius: 20px;
         overflow: hidden;
       }
       th,
@@ -145,6 +141,11 @@
         gap: 8px 48px;
         margin-top: 40px;
       }
+      .marks > div,
+      .type,
+      .motion > div {
+        border: 1px solid var(--border);
+      }
       .demo {
         display: flex;
         flex-direction: column;
@@ -164,13 +165,14 @@
         gap: 14px;
         min-height: 200px;
         background: #fff;
-        border-radius: 16px;
+        border-radius: 20px;
       }
       .marks > .group svg {
         width: 112px;
       }
       .marks > .name {
-        font: 800 44px/1 var(--font-display);
+        font: 500 44px/1 var(--font-display);
+        letter-spacing: -0.03em;
       }
       .marks > .name svg {
         width: 64px;
@@ -188,7 +190,7 @@
         grid-template-columns: 72px minmax(0, 1fr);
         background: #fff;
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 20px;
         overflow: hidden;
         font-size: 14px;
         line-height: 1.4;
@@ -215,10 +217,15 @@
         display: grid;
         gap: 20px;
         background: #fff;
-        border-radius: 16px;
+        border-radius: 20px;
         padding: 28px;
+        letter-spacing: -0.03em;
+      }
+      .stage {
+        max-width: 1120px;
       }
       .type .body {
+        letter-spacing: 0;
         font-family: ui-sans-serif, system-ui, sans-serif;
       }
       .motion {
@@ -233,7 +240,7 @@
         gap: 18px;
         height: 170px;
         background: #fff;
-        border-radius: 16px;
+        border-radius: 20px;
         font-weight: 600;
       }
       .motion i {
@@ -268,7 +275,7 @@
         gap: 16px;
       }
       .pictures li > div {
-        border-radius: 16px;
+        border-radius: 20px;
         padding: 14px;
         margin-bottom: 8px;
       }
@@ -283,8 +290,8 @@
       }
       .phones figure {
         flex: none;
-        width: 360px;
-        max-width: calc(100vw - 40px);
+        width: 376px;
+        max-width: calc(100vw - 24px);
         scroll-snap-align: start;
       }
       .phones iframe {
@@ -305,29 +312,38 @@
           top: 0;
           z-index: 30;
         }
-        section {
+        main > section {
           display: grid;
           grid-template-columns: 300px minmax(0, 1fr);
           column-gap: 48px;
         }
-        section > * {
+        main > section > * {
           grid-column: 1/-1;
         }
-        section > h2 {
+        main > section > h2 {
           grid-column: 1;
         }
-        section > .words {
+        main > section > .words {
           grid-column: 2;
         }
         .part {
           grid-template-columns: minmax(0, 1fr) 400px;
           align-items: start;
         }
+        .part:has(.stage) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      /* Room for all three phones side by side */
+      @media (min-width: 1260px) {
+        .phones {
+          margin-inline: -40px;
+        }
       }
       @media (max-width: 700px) {
         .hero .wrap {
           min-height: 0;
-          padding-block: 40px 230px;
+          padding: 36px 24px 230px;
         }
         .mark {
           top: auto;

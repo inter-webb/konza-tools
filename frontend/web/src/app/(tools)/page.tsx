@@ -1,59 +1,68 @@
+import { JobStage } from '@/components/layout/job-stage';
 import { ToolFinder } from '@/components/layout/tool-finder';
 import { ToolCard } from '@/components/tools/tool-card';
 import { categories, tools } from '@/tools/registry';
 
-const inOrder = categories.map((category) => ({
-  ...category,
-  ready: tools.filter(
-    (tool) => tool.category === category.id && tool.status === 'ready',
-  ),
-  soon: tools.filter(
-    (tool) => tool.category === category.id && tool.status !== 'ready',
-  ),
-}));
+const soon = tools.filter((tool) => tool.status !== 'ready');
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-5xl lg:p-8">
-      <ToolFinder />
+    <div className="mx-auto max-w-6xl px-4 pb-4 lg:pb-8">
+      <JobStage />
 
-      <section className="px-4 pt-8 lg:px-0 lg:pt-10">
-        <h2 className="mb-4 text-2xl font-bold text-gray-900">Ready to use</h2>
-        <ul className="grid gap-3 md:grid-cols-2 lg:gap-4">
-          {inOrder
-            .flatMap((category) => category.ready)
-            .map((tool, index) => (
-              <li key={tool.id}>
-                <ToolCard order={index} tool={tool} />
-              </li>
-            ))}
-        </ul>
+      <section className="pt-14 lg:pt-20">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <h2 className="text-3xl leading-tight font-medium lg:text-4xl">
+            All tools
+          </h2>
+          <ToolFinder />
+        </div>
+        {categories.map(({ id, name }) => (
+          <div key={id} className="scroll-mt-20 pt-8" id={id}>
+            <h3 className="mb-2 text-xl font-medium">{name}</h3>
+            <ul className="grid gap-x-8 gap-y-1 md:grid-cols-2 lg:grid-cols-3">
+              {tools
+                .filter(
+                  (tool) => tool.category === id && tool.status === 'ready',
+                )
+                .map((tool, index) => (
+                  <li key={tool.id}>
+                    <ToolCard order={index} tool={tool} />
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
-      <section className="px-4 pt-10 pb-12 lg:px-0 lg:pt-12">
-        <h2 className="mb-4 text-2xl font-bold text-gray-900">Coming soon</h2>
-        <div className="grid gap-6 rounded-2xl bg-gray-200/60 p-5 sm:grid-cols-2 lg:gap-8 lg:p-8">
-          {inOrder
-            .filter((category) => category.soon.length > 0)
-            .map((category) => (
-              <div key={category.id}>
-                <h3 className="mb-2 text-lg font-bold text-gray-900">
-                  {category.name}
-                </h3>
-                <ul className="space-y-3 text-sm leading-snug text-gray-600">
-                  {category.soon.map((tool) => (
-                    <li key={tool.id}>
-                      <span className="font-semibold text-gray-900">
-                        {tool.name}
-                      </span>
-                      <br />
-                      {tool.description}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      <section className="mt-14 grid gap-8 rounded-4xl bg-gray-900 px-6 py-9 text-white lg:mt-20 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14 lg:p-14">
+        <h2 className="text-3xl leading-tight font-medium lg:col-span-full lg:text-4xl">
+          Your files stay on your device.
+        </h2>
+        <div>
+          <h3 className="text-lg font-medium">Nothing is uploaded</h3>
+          <p className="mt-1 text-gray-300">
+            The work is done in your browser. Close the page and it is gone.
+          </p>
         </div>
+        <div>
+          <h3 className="text-lg font-medium">No account</h3>
+          <p className="mt-1 text-gray-300">Open a tool, use it, leave.</p>
+        </div>
+        {soon.length > 0 && (
+          <div>
+            <h3 className="text-lg font-medium">Coming soon</h3>
+            <ul className="mt-1 space-y-2 text-gray-300">
+              {soon.map((tool) => (
+                <li key={tool.id}>
+                  <span className="font-semibold text-white">{tool.name}</span>
+                  <br />
+                  {tool.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </div>
   );

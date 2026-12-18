@@ -24,7 +24,7 @@ export default function GlobalError({
     <html lang="en">
       <body>
         <main className="flex min-h-dvh flex-col items-center justify-center gap-4 p-4 text-center">
-          <h1 className="text-3xl font-extrabold">Something broke</h1>
+          <h1 className="text-4xl font-medium">Something broke</h1>
           <p className="max-w-[40ch] text-gray-600">
             The fault is ours. Your files are still on your device.
           </p>

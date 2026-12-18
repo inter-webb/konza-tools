@@ -234,10 +234,10 @@ if (!process.argv.includes('--check')) {
 
   try {
     const compiled = await server.ssrLoadModule('/src/app/globals.css?inline');
-    const font = await readFile(path.join(web, 'src/app/fonts/gabarito.woff2'));
+    const font = await readFile(path.join(web, 'src/app/fonts/manrope.woff2'));
     const css = compiled.default
       .replace(
-        /url\([^)]*gabarito\.woff2[^)]*\)/,
+        /url\([^)]*manrope\.woff2[^)]*\)/,
         `url(data:font/woff2;base64,${font.toString('base64')})`,
       )
       // Konza is light only, whatever theme the page is viewed in

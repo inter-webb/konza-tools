@@ -14,7 +14,7 @@ export function ResultHeading({ children }: PropsWithChildren) {
   return (
     <h2
       ref={heading}
-      className="animate-rise scroll-mt-20 text-xl leading-tight font-bold text-gray-900 outline-none sm:text-2xl lg:scroll-mt-8"
+      className="animate-rise scroll-mt-20 text-2xl leading-tight font-medium text-gray-900 outline-none sm:text-3xl"
       tabIndex={-1}
     >
       {children}

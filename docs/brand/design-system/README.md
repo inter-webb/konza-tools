@@ -19,7 +19,10 @@ Konza fixes small digital jobs on a cheap phone. Every design choice serves thre
   join. The finished state is the resting state.
 - **One job per screen.** One column, one main button, one result.
 - **Say what is true.** Show real sizes and real results. Never show a fake number or a fake
-  progress bar.
+  progress bar. The examples on the home page use made-up names, and the page calls them examples.
+
+The look comes from one move: the finished job, large, on a flat field of color. Everything around
+it stays calm: ink buttons, medium type, a lot of plain ground.
 
 ## Logo
 
@@ -30,18 +33,20 @@ accent green.
 - On a colored ground, set `--mark-gap` to that ground and `--mark-wrench` to a color that shows on
   it.
 - Keep clear space of a quarter of the mark on all sides. The smallest size is 16px.
-- The name is "Konza", in Gabarito ExtraBold, to the right of the mark.
+- The name is "Konza", in Manrope Medium, to the right of the mark.
 - The gear may turn. The wrench never does.
 - Do not recolor the gear, add an outline or a shadow, or put the mark on a photo.
 
 ## Color
 
-One green does the work: buttons, links, icons, selected states. Sun is for small bright moments on
-green or in a drawing. The four fields are flat grounds behind tool pictures.
+Ink (`gray-900`) is for what you press and what you have chosen. Green is the brand: the wrench,
+icons, links, focus and drawings. Sun is for small bright moments. The four fields are flat grounds
+behind a finished job, a tool picture or the place to put files.
 
 - Sun never carries text or meaning on white, because it is too pale there. Dark text on sun is
   fine.
-- Neutrals have a little green in them. Do not use pure gray, and do not add a second accent.
+- Neutrals have a little green in them. Do not use pure gray or black, and do not add a second
+  accent.
 - Fields are flat. No gradients.
 - Color never carries a message alone. Say it in words too.
 - Konza is light only for now. `providers.tsx` forces it.
@@ -52,18 +57,20 @@ if a pair fails.
 
 ## Type
 
-Gabarito for headings and the name. The phone's own font for everything else, because it costs no
-data. Gabarito is cut down to basic Latin and weighs 18 KB.
+Manrope for headings and the name. The phone's own font for everything else, because it costs no
+data. Manrope comes in one weight, Medium, cut down to basic Latin: 7 KB. Size makes a heading, not
+weight.
 
-| Use            | Classes                               | Phone | From 640px |
-| -------------- | ------------------------------------- | ----- | ---------- |
-| Home title     | `text-4xl font-extrabold`             | 36px  | 36px       |
-| Tool name      | `text-2xl font-extrabold sm:text-3xl` | 24px  | 30px       |
-| Home section   | `text-2xl font-bold`                  | 24px  | 24px       |
-| Result heading | `text-xl font-bold sm:text-2xl`       | 20px  | 24px       |
-| Card title     | `text-lg font-bold sm:text-xl`        | 18px  | 20px       |
-| Body, buttons  | `text-base`                           | 16px  | 16px       |
-| Details        | `text-sm text-gray-600`               | 14px  | 14px       |
+| Use            | Classes                      | Phone | Wide |
+| -------------- | ---------------------------- | ----- | ---- |
+| Home title     | `text-[2.5rem] lg:text-6xl`  | 40px  | 60px |
+| Home section   | `text-3xl lg:text-4xl`       | 30px  | 36px |
+| Tool name      | `text-[1.75rem] sm:text-4xl` | 28px  | 36px |
+| Result heading | `text-2xl sm:text-3xl`       | 24px  | 30px |
+| Kind of tool   | `text-xl`                    | 20px  | 20px |
+| Name in a row  | `text-lg`                    | 18px  | 18px |
+| Body, buttons  | `text-base`                  | 16px  | 16px |
+| Details        | `text-sm text-gray-600`      | 14px  | 14px |
 
 - Anything the user types in is 16px or more. Smaller text makes an iPhone zoom in.
 - Headings use sentence case. Tool names keep their capitals.
@@ -74,10 +81,12 @@ data. Gabarito is cut down to basic Latin and weighs 18 KB.
 
 - Design at 360px wide first, with 16px at each side.
 - Anything that can be tapped is at least 44px high and 44px wide.
-- Cards and large boxes use `rounded-2xl` (16px). Buttons and fields use `rounded-xl` (12px).
+- Large panels and buttons use `rounded-4xl` (28px). Cards and rows use `rounded-2xl` (20px). Fields
+  and tool pictures use `rounded-xl` (16px). Choices are `rounded-full`. These are our sizes, set in
+  `globals.css`, not Tailwind's.
 - Cards have a thin border and no shadow. Only something that floats may have a shadow.
 - A control has a 2px `border-control` outline, so it shows in bright sun.
-- A tool screen is one column, at most 672px wide. The home page is at most 1024px wide.
+- A tool screen is one column, at most 672px wide. The home page is at most 1152px wide.
 
 ## Motion
 
@@ -101,7 +110,7 @@ Every ready tool has one, in `src/components/tools/tool-picture.tsx`. Point at o
 - Draw on a 120 by 96 grid with flat shapes: white for the paper or photo, accent and sun for
   detail.
 - Draw the finished state. Give each moving part a `--from` that says where it came from.
-- Choose one field color. Tools next to each other on the home page need different ones.
+- Choose one field color.
 - No faces, no sparkles, no emoji.
 
 ## Components
@@ -116,19 +125,20 @@ job:
   `@heroui/react` back for it, load it only in the tool that needs it, and import only that part's
   styles in `globals.css`.
 
-Do not add a third component library. The Radix files in `components/ui` serve only two old screens
-and go when those are rebuilt.
+Do not add a third component library.
 
 ### Button
 
 `src/components/ui/button.tsx`. One primary button per step. `outline` is for the second choice.
-`ghost` is for icons and tools in a row. The label says what will happen: "Make smaller", "Join into
-one PDF", never "Submit". While a tool works, the label becomes `<Working>`.
+`ghost` is for icons and tools in a row. Give `end` an icon for a step that opens, takes or gives
+something: open a tool, choose a file, download. The label says what will happen: "Make smaller",
+"Join into one PDF", never "Submit". While a tool works, the label becomes `<Working>`.
 
 ### File picker
 
-`src/components/tools/file-picker.tsx`. The first thing on each tool screen that takes files. It
-names any file it refuses and keeps the work already done.
+`src/components/tools/file-picker.tsx`. The first thing on each tool screen that takes files: a
+green panel with one ink button. It turns sun while a file is held over it. It names any file it
+refuses and keeps the work already done.
 
 ### Input
 
@@ -137,8 +147,8 @@ never the label.
 
 ### Format picker
 
-`src/components/tools/format-picker.tsx`. Use a row of choices for a few short options. Do not hide
-them in a menu.
+`src/components/tools/format-picker.tsx`. Use a row of choices for a few short options. The chosen
+one is ink. Do not hide them in a menu.
 
 ### File order list
 
@@ -157,10 +167,24 @@ pixels, old and new file size. If the file did not get smaller, it says so.
 
 ### Tool card
 
-`src/components/tools/tool-card.tsx`. For ready tools only. Tools that are not ready go in the plain
-"Coming soon" list and are never links.
+`src/components/tools/tool-card.tsx`. A row, not a box: picture, name, what it does. For ready tools
+only. Tools that are not ready go in the "Coming soon" list of the dark panel and are never links.
+
+### Job stage
+
+`src/components/layout/job-stage.tsx`. The top of the home page. It shows one finished job at full
+size, with a button that opens that tool.
+
+- Four jobs at most, and only from ready tools.
+- Show the result itself: a real invoice, not a drawing of one. Text in it is 14px or more.
+- One dark label says what Konza did. The numbers in an example add up.
+- Each job has its own field color.
+- It never changes by itself.
 
 ## Screens
+
+The home page is the job stage, all tools by kind, then one dark panel with our promise and what is
+coming. There is one dark panel on a page, and it is the last thing.
 
 Every file tool has the same order: picture and name, file picker, choices, one main button, result,
 download.

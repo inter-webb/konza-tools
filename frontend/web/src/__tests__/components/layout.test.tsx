@@ -2,7 +2,9 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { AppShell } from '@/components/layout/app-shell';
+import { JobStage } from '@/components/layout/job-stage';
 import { ToolFinder } from '@/components/layout/tool-finder';
+import { tools } from '@/tools/registry';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/pdf-merge' }));
 
@@ -33,8 +35,9 @@ describe('AppShell', () => {
     expect(menu()).toBeNull();
   });
 
-  it('marks the open tool in the menu', () => {
+  it('marks the open tool in the menu', async () => {
     render(<AppShell>content</AppShell>);
+    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     expect(screen.getByRole('link', { name: 'PDF Merge' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -43,6 +46,23 @@ describe('AppShell', () => {
       'aria-current',
     );
   });
+});
+
+it('JobStage shows the chosen example and links its tool', async () => {
+  render(<JobStage />);
+  for (const [tab, href] of [
+    ['Invoice', '/invoice'],
+    ['Photo', '/image-compress'],
+    ['PDF', '/pdf-merge'],
+    ['CV', '/cv-builder'],
+  ]) {
+    const button = screen.getByRole('button', { name: tab });
+
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link')).toHaveAttribute('href', href);
+    expect(tools.find(({ id }) => `/${id}` === href)?.status).toBe('ready');
+  }
 });
 
 describe('ToolFinder', () => {

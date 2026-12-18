@@ -1,6 +1,6 @@
 'use client';
 
-import type { LucideIcon } from 'lucide-react';
+import { type LucideIcon, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 
@@ -54,8 +54,8 @@ export function FilePicker({
           role: 'button',
           'aria-disabled': disabled,
           className: cn(
-            'group cursor-pointer rounded-2xl border-2 border-dashed border-control bg-white px-6 py-8 text-center transition-[background-color,border-color,transform] duration-200 outline-none hover:border-accent hover:bg-field-green/40 focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]',
-            isDragActive && 'border-accent bg-field-green',
+            'group cursor-pointer grid justify-items-center gap-4 rounded-4xl bg-field-green px-4 py-8 transition-[background-color,transform] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-accent focus-visible:ring-offset-2 active:scale-[0.99]',
+            isDragActive && 'bg-field-sun',
             disabled && 'pointer-events-none opacity-60',
           ),
         })}
@@ -64,11 +64,16 @@ export function FilePicker({
         <Icon
           aria-hidden
           className={cn(
-            'mx-auto mb-3 size-10 text-accent transition-transform duration-300 ease-out-strong group-hover:-translate-y-1',
+            'size-10 text-accent transition-transform duration-300 ease-out-strong group-hover:-translate-y-1',
             isDragActive && '-translate-y-1 scale-110',
           )}
         />
-        <p className="font-semibold wrap-anywhere text-gray-900">{text}</p>
+        <p className="flex min-h-14 max-w-full items-center gap-4 rounded-4xl bg-gray-900 py-1.5 pr-1.5 pl-6 font-semibold text-white">
+          <span className="min-w-0 wrap-anywhere">{text}</span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-gray-900">
+            <Plus aria-hidden className="size-5" />
+          </span>
+        </p>
       </div>
       {refused && <ErrorMessage>{refused}</ErrorMessage>}
     </div>

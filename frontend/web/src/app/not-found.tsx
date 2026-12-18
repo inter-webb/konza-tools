@@ -10,7 +10,7 @@ export default function NotFound() {
         className="size-28"
         style={{ '--mark-gap': 'var(--background)' } as CSSProperties}
       />
-      <h1 className="text-3xl font-extrabold">Page not found</h1>
+      <h1 className="text-4xl font-medium">Page not found</h1>
       <p className="text-gray-600">That page does not exist or has moved.</p>
       <Button href="/">See all tools</Button>
     </main>

@@ -14,9 +14,9 @@ export function ToolPage({ id, children }: PropsWithChildren<{ id: string }>) {
   if (!tool) throw new Error(`Tool "${id}" is not in src/tools/registry.ts`);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-2 pb-16 lg:p-8">
+    <div className="mx-auto max-w-2xl px-4 pt-2 pb-16 lg:pt-6">
       <Link
-        className="group mb-1 inline-flex sm:mb-2 min-h-11 items-center gap-2 rounded-lg pr-3 font-semibold text-gray-700 hover:text-gray-900"
+        className="group mb-1 -ml-3 inline-flex min-h-11 items-center gap-2 rounded-full px-3 hover:bg-gray-100 sm:mb-2 font-semibold text-gray-700 hover:text-gray-900"
         href="/"
       >
         <ArrowLeft
@@ -31,7 +31,7 @@ export function ToolPage({ id, children }: PropsWithChildren<{ id: string }>) {
           id={id}
         />
         <div>
-          <h1 className="text-2xl leading-none font-extrabold text-gray-900 sm:text-3xl">
+          <h1 className="text-[1.75rem] leading-[1.08] font-medium text-gray-900 sm:text-4xl">
             {tool.name}
           </h1>
           <p className="mt-1 text-sm leading-snug text-gray-600 sm:mt-2 sm:text-base">
