@@ -187,7 +187,7 @@ export function Invoice() {
                 type="checkbox"
                 onChange={(event) => setRemember(event.target.checked)}
               />
-              Remember my business on this device
+              Remember my business on this device, but not the phone number
             </label>
           </Card>
 

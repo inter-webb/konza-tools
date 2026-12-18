@@ -56,10 +56,10 @@ export default function PrivacyPage() {
         </li>
         <li>
           When you make an invoice, quotation or receipt, your browser can
-          remember the business name, phone, address and TPIN you typed. Untick
-          the box on that page if you do not want this, and they are removed
-          when you make the next document. Customers, items and amounts are not
-          saved.
+          remember the business name, address and TPIN you typed. Untick the box
+          on that page if you do not want this, and they are removed when you
+          make the next document. Phone numbers, customers, items and amounts
+          are not saved.
         </li>
       </ul>
       <p>

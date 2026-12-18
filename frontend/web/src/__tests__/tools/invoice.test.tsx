@@ -202,7 +202,7 @@ describe('the screen', () => {
 
   function fillIn() {
     type(/Customer name/, 'Banda');
-    type(/number/, 'A/7');
+    type(/^(Invoice|Quotation|Receipt) number/, 'A/7');
     type(/^Item 1/, 'Cement');
     type(/Price each/, '185.50');
   }
@@ -214,6 +214,7 @@ describe('the screen', () => {
     await userEvent.click(screen.getByRole('radio', { name: 'Receipt' }));
     expect(screen.queryByLabelText('Due date')).toBeNull();
     type(/Business name/, 'Mwansa Hardware');
+    type('Phone', '0971234567');
     fillIn();
     await click('Add an item');
     await click('Remove item 2');
@@ -227,7 +228,9 @@ describe('the screen', () => {
       'receipt-A-7.pdf',
     );
     expect(Object.keys(localStorage)).toEqual(['konza-business']);
-    expect(localStorage.getItem('konza-business')).not.toContain('Banda');
+    expect(localStorage.getItem('konza-business')).toBe(
+      '{"name":"Mwansa Hardware","address":"","tpin":""}',
+    );
 
     // A change makes the PDF out of date
     type('Note', 'Paid in cash');
@@ -243,6 +246,18 @@ describe('the screen', () => {
     await click('Make the invoice');
     await screen.findByRole('button', { name: 'Download invoice-A-7.pdf' });
     expect(localStorage).toHaveLength(0);
+  });
+
+  it('ignores a phone number that an older version saved', () => {
+    localStorage.setItem(
+      'konza-business',
+      '{"name":"Mwansa Hardware","phone":"0971234567"}',
+    );
+    render(<InvoicePage />);
+    expect(screen.getByLabelText(/Business name/)).toHaveValue(
+      'Mwansa Hardware',
+    );
+    expect(screen.getByLabelText('Phone')).toHaveValue('');
   });
 
   it('says what to fix', async () => {
