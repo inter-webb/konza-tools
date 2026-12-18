@@ -27,8 +27,8 @@ export function FileOrderList({
         <li key={`${index}-${file.name}`} className="animate-rise">
           <Card className="flex items-center rounded-2xl p-2 pl-4">
             <div className="min-w-0 flex-1 text-sm">
-              <p className="truncate font-medium">
-                {index + 1}. {file.name}
+              <p className="font-medium wrap-anywhere">
+                {index + 1}.&nbsp;{file.name}
               </p>
               <p className="text-gray-600">{formatFileSize(file.size)}</p>
             </div>

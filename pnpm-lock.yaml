@@ -178,9 +178,6 @@ importers:
       '@cantoo/pdf-lib':
         specifier: ^2.11.1
         version: 2.11.1(html-entities@2.6.0)
-      '@heroui/react':
-        specifier: ^3.2.9
-        version: 3.2.9(@internationalized/date@3.12.4)(react-aria-components@1.23.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)
       '@heroui/styles':
         specifier: ^3.2.9
         version: 3.2.9(tailwindcss@4.3.5)
@@ -444,16 +441,6 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
-
-  '@heroui/react@3.2.9':
-    resolution: {integrity: sha512-VNsZQaLj8k8hF14hjiwU6+n5VD97wYOV09Z4VohVRR8RAPGSVu6wy1Ux/vjvB08si4J44BC0olkox4FPbCw1hA==}
-    peerDependencies:
-      '@internationalized/date': ^3.12.4
-      react: '>=19.0.0'
-      react-aria: ^3.54.0
-      react-aria-components: ^1.23.0
-      react-dom: '>=19.0.0'
-      tailwindcss: '>=4.0.0'
 
   '@heroui/styles@3.2.9':
     resolution: {integrity: sha512-I7ZCsPuKj/8YansEWbssP2h6ta9YKUSXOiP5CIXjwcYTvcmMMXdI6cprwzyxquV6VdzgQR92+4NI5GMEo4v3Rg==}
@@ -2299,12 +2286,6 @@ packages:
     resolution: {integrity: sha512-EdDDZu4A2OyIK7Lr/2zG+w5jmbuk1DVBnEwREQvBzspBJkCEbRa8GxU1lghYcaGJCnRWibjDXlq779X1/y5xwg==}
     engines: {node: '>=8'}
 
-  input-otp@1.5.0:
-    resolution: {integrity: sha512-3AcfdW1sNG0FmSA5hHMBXG7jNW5CdcdKs8ln8JOmn6S2SRkoXoJx+2UwC+ZvjflfnOdHJx0SfQ9/YjlxVYLtGQ==}
-    peerDependencies:
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0.0 || ^19.0.0-rc
-
   internal-slot@1.1.0:
     resolution: {integrity: sha512-4gd7VpWNQNB4UKKCFFVcp1AVv+FMOgs9NKzjHKusc8jTMhd5eL1NqQqOpE0KzMds804/yHlglp3uxgluOqAPLw==}
     engines: {node: '>= 0.4'}
@@ -3575,18 +3556,6 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
-
-  '@heroui/react@3.2.9(@internationalized/date@3.12.4)(react-aria-components@1.23.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.5)':
-    dependencies:
-      '@heroui/styles': 3.2.9(tailwindcss@4.3.5)
-      '@internationalized/date': 3.12.4
-      input-otp: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-aria: 3.54.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-aria-components: 1.23.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-dom: 19.3.1(react@19.3.1)
-      tailwind-variants: 4.1.0
-      tailwindcss: 4.3.5
 
   '@heroui/styles@3.2.9(tailwindcss@4.3.5)':
     dependencies:
@@ -5329,11 +5298,6 @@ snapshots:
   imurmurhash@0.1.4: {}
 
   indent-string@4.0.0: {}
-
-  input-otp@1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   internal-slot@1.1.0:
     dependencies:

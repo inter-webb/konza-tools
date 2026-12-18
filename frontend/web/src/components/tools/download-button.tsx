@@ -17,7 +17,10 @@ export function DownloadButton({ blob, name }: { blob: Blob; name: string }) {
       }}
     >
       <Download className="h-5 w-5 shrink-0" />
-      <span className="truncate">Download {name}</span>
+      {/* Wraps, because names from WhatsApp differ only at the end */}
+      <span className="min-w-0 py-2 whitespace-normal wrap-anywhere">
+        Download {name}
+      </span>
     </Button>
   );
 }

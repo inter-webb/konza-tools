@@ -1,5 +1,10 @@
 @import "tailwindcss";
-@import "@heroui/styles";
+/* Only the HeroUI parts in use. The full sheet is 4 times this size */
+@import "@heroui/styles/base" layer(base);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
 
 /* Gabarito, SIL Open Font License 1.1. Cut down to basic Latin: 18 KB. */
 @font-face {

@@ -33,7 +33,9 @@ const click = (name: string) =>
 const chosen = () =>
   within(screen.getByRole('list', { name: 'Chosen files' }))
     .getAllByRole('listitem')
-    .map((item) => item.querySelector('p')?.textContent);
+    .map((item) =>
+      item.querySelector('p')?.textContent?.replace('\u00a0', ' '),
+    );
 
 describe('PDF Merge', () => {
   async function choose(...names: string[]) {
