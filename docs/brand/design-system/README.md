@@ -55,14 +55,15 @@ if a pair fails.
 Gabarito for headings and the name. The phone's own font for everything else, because it costs no
 data. Gabarito is cut down to basic Latin and weighs 18 KB.
 
-| Use             | Classes                   | Size |
-| --------------- | ------------------------- | ---- |
-| Home title      | `text-4xl font-extrabold` | 36px |
-| Tool name       | `text-3xl font-extrabold` | 30px |
-| Section, result | `text-2xl font-bold`      | 24px |
-| Card title      | `text-lg font-bold`       | 18px |
-| Body, buttons   | `text-base`               | 16px |
-| Details         | `text-sm text-gray-600`   | 14px |
+| Use            | Classes                               | Phone | From 640px |
+| -------------- | ------------------------------------- | ----- | ---------- |
+| Home title     | `text-4xl font-extrabold`             | 36px  | 36px       |
+| Tool name      | `text-2xl font-extrabold sm:text-3xl` | 24px  | 30px       |
+| Home section   | `text-2xl font-bold`                  | 24px  | 24px       |
+| Result heading | `text-xl font-bold sm:text-2xl`       | 20px  | 24px       |
+| Card title     | `text-lg font-bold sm:text-xl`        | 18px  | 20px       |
+| Body, buttons  | `text-base`                           | 16px  | 16px       |
+| Details        | `text-sm text-gray-600`               | 14px  | 14px       |
 
 - Anything the user types in is 16px or more. Smaller text makes an iPhone zoom in.
 - Headings use sentence case. Tool names keep their capitals.
@@ -153,6 +154,8 @@ pixels, old and new file size. If the file did not get smaller, it says so.
 Every file tool has the same order: picture and name, file picker, choices, one main button, result,
 download.
 
+- Keep the top of a tool small on a phone: a 64px picture beside the name and one or two short
+  lines. The file picker is what people came for.
 - When the work is done, the result heading takes focus and scrolls into view.
 - Result details stay outside `<PaymentGate>`. Download buttons go inside it and use
   `<DownloadButton>`.

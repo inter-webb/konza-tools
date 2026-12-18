@@ -16,7 +16,7 @@ export function ToolPage({ id, children }: PropsWithChildren<{ id: string }>) {
   return (
     <div className="mx-auto max-w-2xl px-4 pt-2 pb-16 lg:p-8">
       <Link
-        className="group mb-2 inline-flex min-h-11 items-center gap-2 rounded-lg pr-3 font-semibold text-gray-700 hover:text-gray-900"
+        className="group mb-1 inline-flex sm:mb-2 min-h-11 items-center gap-2 rounded-lg pr-3 font-semibold text-gray-700 hover:text-gray-900"
         href="/"
       >
         <ArrowLeft
@@ -25,16 +25,16 @@ export function ToolPage({ id, children }: PropsWithChildren<{ id: string }>) {
         />
         All tools
       </Link>
-      <div className="mb-6 flex animate-rise items-center gap-4">
+      <div className="mb-5 flex animate-rise items-center gap-3 sm:mb-6 sm:gap-4">
         <ToolPicture
-          className="w-24 shrink-0 rounded-2xl p-2 sm:w-32"
+          className="w-16 shrink-0 rounded-xl p-1 sm:w-32 sm:rounded-2xl sm:p-2"
           id={id}
         />
         <div>
-          <h1 className="text-3xl leading-none font-extrabold text-gray-900">
+          <h1 className="text-2xl leading-none font-extrabold text-gray-900 sm:text-3xl">
             {tool.name}
           </h1>
-          <p className="mt-2 leading-snug text-gray-600">
+          <p className="mt-1 text-sm leading-snug text-gray-600 sm:mt-2 sm:text-base">
             {tool.description}.{' '}
             {paymentsOn()
               ? 'You see the price before you pay.'

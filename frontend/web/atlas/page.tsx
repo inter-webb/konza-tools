@@ -112,8 +112,9 @@ const specimens = (colors: Color[]): Record<string, ReactNode> => ({
   Type: (
     <div className="type font-display">
       <p className="text-4xl leading-none font-extrabold">What needs fixing?</p>
-      <p className="text-3xl leading-none font-extrabold">Image Compress</p>
-      <p className="text-2xl leading-tight font-bold">Your photo is ready</p>
+      <p className="text-2xl leading-none font-extrabold">Image Compress</p>
+      <p className="text-2xl leading-tight font-bold">Ready to use</p>
+      <p className="text-xl leading-tight font-bold">Your photo is ready</p>
       <p className="text-lg leading-tight font-bold">PDF Merge</p>
       <p className="body">Photos and PDFs, sorted on your device.</p>
       <p className="body text-sm text-gray-600">2.65 MB to 1.09 MB</p>
