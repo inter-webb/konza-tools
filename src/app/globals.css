@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    /* background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /></svg>"); */
+    background-image: url("data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg'fill='none'viewBox='0 0 24 24'stroke-width='1.5'stroke='currentColor'class='size-6'><path stroke-linecap='round'stroke-linejoin='round'd='m19.5 8.25-7.5 7.5-7.5-7.5'/></svg>");
+    background-repeat: no-repeat;
+    background-position-x: 100%;
+    /* background-position-y: 5px; */
+    padding-right: 2rem;
+  }
+}
+
+@layer utilities {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"] {
+    -webkit-appearance: none; /* IE and Edge */
+    -moz-appearance: textfield; /* Firefox */
+    margin: 0;
+  }
+}
+
+/* BACKGROUND */
+::-webkit-scrollbar {
+  width: 8px;
+  /* background: #ecedf0; */
+  background: #f5f5f5;
+  border-radius: 5px;
+  height: 6px;
+}
+
+/* SCROLL-THUMB */
+::-webkit-scrollbar-thumb {
+  width: 8px;
+  height: 2px;
+  background-color: #bcc2d2;
+  border-radius: 3px;
+}
+
+/* CODE JSON SNIPPETS */
+
+.black-gradient {
+  background: linear-gradient(90deg, #000000 0%, #333333 100%);
+}
+
+.dark-gradient {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #333333 100%);
+}
+
+/* Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* HeroUI Override Utilities */
+@layer utilities {
+  /* Force Tailwind classes to override HeroUI */
+  .force-bg {
+    background-color: var(--tw-bg-opacity) !important;
+  }
+  
+  .force-text {
+    color: var(--tw-text-opacity) !important;
+  }
+  
+  .force-border {
+    border-color: var(--tw-border-opacity) !important;
+  }
+  
+  /* Dark mode specific overrides */
+  .dark .force-dark-bg {
+    background-color: var(--tw-bg-opacity) !important;
+  }
+}
+
+/* Override HeroUI global button styles */
+@layer base {
+  button[data-slot="button"] {
+    color: inherit !important;
+    background-color: transparent !important;
+  }
+  
+  /* Force Tailwind gradient backgrounds to work */
+  .bg-gradient-to-r,
+  .bg-gradient-to-l,
+  .bg-gradient-to-t,
+  .bg-gradient-to-b,
+  .bg-gradient-to-br,
+  .bg-gradient-to-bl,
+  .bg-gradient-to-tr,
+  .bg-gradient-to-tl {
+    background-image: var(--tw-gradient-to), var(--tw-gradient-stops) !important;
+  }
+  
+  /* Override HeroUI button component specifically */
+  [data-component="button"] {
+    background: var(--tw-gradient-to), var(--tw-gradient-stops) !important;
+  }
+  
+  /* Fix animation speed issues - separate transition and animation properties */
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms; /* Default faster speed */
+  }
+  
+  /* Override slow animations */
+  .duration-300 {
+    transition-duration: 200ms !important; /* Faster than original 300ms */
+    animation-duration: 200ms !important;
+  }
+  
+  .duration-200 {
+    transition-duration: 150ms !important; /* Faster than original 200ms */
+    animation-duration: 150ms !important;
+  }
+  
+  /* Fix specific slow animations */
+  .animate-bounce {
+    animation-duration: 800ms !important; /* Faster bounce */
+  }
+  
+  .animate-pulse {
+    animation-duration: 1.5s !important; /* Faster pulse for general use */
+  }
+  
+  /* Slower pulse specifically for skeleton loaders */
+  .animate-pulse-slow {
+    animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-spin {
+    animation-duration: 800ms !important; /* Faster spin */
+  }
+}
