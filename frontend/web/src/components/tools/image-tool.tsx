@@ -22,6 +22,8 @@ export function ImageTool({
   action,
   isReady = true,
   showSaving = false,
+  showPreview = false,
+  advice = 'Try a JPEG or PNG copy.',
   process,
   children,
 }: PropsWithChildren<{
@@ -32,6 +34,10 @@ export function ImageTool({
   isReady?: boolean;
   /** Show how much smaller each file became. */
   showSaving?: boolean;
+  /** Show each result large, to judge it before paying. */
+  showPreview?: boolean;
+  /** What to do when a photo fails. */
+  advice?: string;
   process: (file: File) => Promise<Output>;
 }>) {
   const [files, setFiles] = useState<File[]>([]);
@@ -123,15 +129,18 @@ export function ImageTool({
 
       {!isWorking && failed.length > 0 && (
         <ErrorMessage>
-          This browser could not process {failed.join(', ')}. Try a JPEG or PNG
-          copy.
+          This browser could not process {failed.join(', ')}. {advice}
         </ErrorMessage>
       )}
 
       <ul aria-label="Results" className="space-y-3">
         {results.map((result) => (
           <li key={result.url}>
-            <ResultCard result={result} showSaving={showSaving} />
+            <ResultCard
+              result={result}
+              showPreview={showPreview}
+              showSaving={showSaving}
+            />
           </li>
         ))}
       </ul>

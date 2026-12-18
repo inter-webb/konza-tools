@@ -20,3 +20,5 @@ minimumReleaseAgeExclude:
 allowBuilds:
   # Its install script only prints a request for donations
   tesseract.js: false
+  # Its install script only warns about version numbers
+  protobufjs: false

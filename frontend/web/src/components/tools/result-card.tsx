@@ -2,28 +2,41 @@ import { useState } from 'react';
 
 import { Card } from '@/components/ui/card';
 import { formatFileSize } from '@/lib/files';
+import { cn } from '@/lib/utils';
 
 export type Result = { name: string; url: string; before: number; blob: Blob };
 
-/** One finished photo. `showSaving` adds a bar of how much of the size is left. */
+/**
+ * One finished photo. `showSaving` adds a bar of how much of the size is left.
+ * `showPreview` shows it large, with squares behind the clear parts.
+ */
 export function ResultCard({
   result,
   showSaving,
+  showPreview = false,
 }: {
   result: Result;
   showSaving: boolean;
+  showPreview?: boolean;
 }) {
   const [size, setSize] = useState('');
   const left = Math.min(result.blob.size / result.before, 1);
 
   return (
     <Card className="animate-rise p-4">
-      <div className="flex items-center gap-3">
+      <div
+        className={cn('flex gap-3', showPreview ? 'flex-col' : 'items-center')}
+      >
         {/* No pointer events: a long press would save it without paying */}
         {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
         <img
           alt=""
-          className="pointer-events-none size-16 rounded-xl object-cover select-none"
+          className={cn(
+            'pointer-events-none rounded-xl select-none',
+            showPreview
+              ? 'mx-auto max-h-80 max-w-full bg-[repeating-conic-gradient(var(--color-gray-200)_0_25%,white_0_50%)] bg-size-[20px_20px]'
+              : 'size-16 object-cover',
+          )}
           src={result.url}
           onLoad={({ currentTarget: image }) =>
             setSize(`${image.naturalWidth} × ${image.naturalHeight} pixels`)

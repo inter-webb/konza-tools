@@ -119,8 +119,8 @@ export const tools: Tool[] = [
     name: 'Background Removal',
     description: 'Cut the background out of a photo',
     category: 'image',
-    status: 'building',
-    keywords: ['photo', 'transparent', 'remove'],
+    status: 'ready',
+    keywords: ['photo', 'transparent', 'remove', 'cut', 'white'],
   },
   {
     id: 'text-extractor',

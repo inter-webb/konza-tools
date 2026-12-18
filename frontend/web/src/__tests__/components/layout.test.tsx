@@ -63,12 +63,12 @@ describe('ToolFinder', () => {
   });
 
   it('says when the best match is not built yet, without linking it', async () => {
-    await ask('remove photo background');
+    await ask('compress a pdf');
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Background Removal is coming soon. This may help for now:',
+      'PDF Compress is coming soon. This may help for now:',
     );
     expect(
-      screen.queryByRole('link', { name: 'Background Removal' }),
+      screen.queryByRole('link', { name: 'PDF Compress' }),
     ).not.toBeInTheDocument();
   });
 

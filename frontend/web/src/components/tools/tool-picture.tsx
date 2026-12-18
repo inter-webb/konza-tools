@@ -88,7 +88,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'passport-photo': {
-    field: 'bg-field-clay',
+    field: 'bg-field-sky',
     art: (
       <>
         {[0, 1, 2, 3].map((index) => (
@@ -168,7 +168,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'cv-builder': {
-    field: 'bg-field-sky',
+    field: 'bg-field-green',
     art: (
       <>
         <Sheet className="fill-accent" x={48} y={14} />
@@ -248,6 +248,32 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
       </>
     ),
   },
+  'background-removal': {
+    field: 'bg-field-sun',
+    art: (
+      <>
+        <rect fill="#fff" height="64" rx="6" width="84" x="18" y="16" />
+        <path
+          className="stroke-gray-300"
+          d="M26 24h68M34 32h68M26 40h68M34 48h68M26 56h68M34 64h68M26 72h68"
+          strokeDasharray="8 8"
+          strokeWidth="8"
+        />
+        <g className="fix" style={from('translate(-14px, 10px)')}>
+          <path
+            className="stroke-accent"
+            d="M74 40h6a9 9 0 0 1 0 18h-6"
+            fill="none"
+            strokeWidth="6"
+          />
+          <path
+            className="fill-accent"
+            d="M38 30h38v28a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12Z"
+          />
+        </g>
+      </>
+    ),
+  },
   'image-convert': {
     field: 'bg-field-sky',
     art: (
@@ -277,7 +303,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'pdf-merge': {
-    field: 'bg-field-sky',
+    field: 'bg-field-green',
     art: (
       <>
         <g className="fix" style={from('translate(-26px, 4px) rotate(-10deg)')}>
@@ -290,7 +316,7 @@ const pictures: Record<string, { field: string; art: ReactNode }> = {
     ),
   },
   'pdf-split': {
-    field: 'bg-field-sun',
+    field: 'bg-field-sky',
     art: (
       <>
         <Sheet className="fill-accent" x={18} y={20} />
