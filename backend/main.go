@@ -12,14 +12,19 @@ import (
 )
 
 func main() {
-	log.Fatal(run(os.Getenv, routes.New().Listen))
+	log.Fatal(run(os.Getenv, func(cfg config.Config) error {
+		return routes.New(cfg).Listen(":" + cfg.Port)
+	}))
 }
 
-// run loads the settings and serves until listen stops.
-func run(getenv func(string) string, listen func(addr string) error) error {
+// run loads the settings and serves until serve stops.
+func run(getenv func(string) string, serve func(config.Config) error) error {
 	cfg, err := config.Load(getenv)
 	if err != nil {
 		return err
 	}
-	return listen(":" + cfg.Port)
+	if cfg.LipilaKey == "" {
+		log.Print("payments are off: LIPILA_API_KEY and PRICE_ZMW are not set")
+	}
+	return serve(cfg)
 }
