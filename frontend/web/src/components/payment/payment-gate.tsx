@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { FreeTool } from '@/components/payment/free-tool';
+import { PaymentApproved } from '@/components/payment/payment-approved';
 import { ErrorMessage } from '@/components/tools/error-message';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -83,7 +84,9 @@ function Gate({ children }: PropsWithChildren) {
     };
   }, [stage, reference]);
 
-  if (stage === 'paid') return children;
+  if (stage === 'paid' && reference) {
+    return <PaymentApproved reference={reference}>{children}</PaymentApproved>;
+  }
 
   if (stage === 'form') {
     return (

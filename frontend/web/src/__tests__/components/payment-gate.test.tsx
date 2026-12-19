@@ -84,6 +84,13 @@ it('shows the price, takes the payment, then unlocks one use', async () => {
   expect(savedReference()).toBe(reference);
   expect(screen.getByText(/not used yet/)).toBeInTheDocument();
 
+  const dialog = screen.getByRole('dialog', { name: 'Payment approved' });
+
+  expect(dialog).toHaveAttribute('open');
+  expect(dialog).toHaveTextContent(reference!);
+  await click('Continue');
+  expect(dialog).not.toHaveAttribute('open');
+
   await click('Download a.pdf');
   expect(savedReference()).toBeNull();
   expect(screen.queryByText(/not used yet/)).toBeNull();
@@ -96,6 +103,7 @@ it('finds a payment again after the page was closed', async () => {
   vi.mocked(getPaymentStatus).mockResolvedValue('paid');
   await open();
   expect(getPaymentStatus).toHaveBeenCalledWith('konza-old');
+  expect(screen.getByRole('dialog')).toHaveAttribute('open');
   expect(downloadButton()).toBeInTheDocument();
   expect(startPayment).not.toHaveBeenCalled();
 });

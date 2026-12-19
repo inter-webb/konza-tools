@@ -348,6 +348,9 @@
   .m-0 {
     margin: 0px;
   }
+  .m-auto {
+    margin: auto;
+  }
   .-mx-2 {
     margin-inline: calc(var(--spacing) * -2);
   }
@@ -368,6 +371,9 @@
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
   }
   .mt-14 {
     margin-top: calc(var(--spacing) * 14);
@@ -462,6 +468,10 @@
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
   }
+  .size-22 {
+    width: calc(var(--spacing) * 22);
+    height: calc(var(--spacing) * 22);
+  }
   .size-28 {
     width: calc(var(--spacing) * 28);
     height: calc(var(--spacing) * 28);
@@ -537,6 +547,9 @@
   }
   .w-80 {
     width: calc(var(--spacing) * 80);
+  }
+  .w-\[calc\(100\%-2rem\)\] {
+    width: calc(100% - 2rem);
   }
   .w-full {
     width: 100%;
@@ -891,6 +904,12 @@
   }
   .bg-field-cyan {
     background-color: var(--color-field-cyan);
+  }
+  .bg-field-cyan\/50 {
+    background-color: color-mix(in srgb, #b4ecff 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-field-cyan) 50%, transparent);
+    }
   }
   .bg-field-violet {
     background-color: var(--color-field-violet);
@@ -1303,6 +1322,12 @@
   }
   .placeholder\:text-gray-500::placeholder {
     color: var(--color-gray-500);
+  }
+  .backdrop\:bg-gray-900\/55::backdrop {
+    background-color: color-mix(in srgb, #020101 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-gray-900) 55%, transparent);
+    }
   }
   .first\:pt-0:first-child {
     padding-top: 0px;

@@ -198,6 +198,9 @@ download.
 - When the work is done, the result heading takes focus and scrolls into view.
 - Result details stay outside `<PaymentGate>`. Download buttons go inside it and use
   `<DownloadButton>`. The gate is open in a tool with `isFree` in the registry.
+- When a payment is approved, a dialog says so with a check mark. Its one button leads to the
+  download. The menu and this are the only dialogs: do not add one for news that can stay on the
+  page.
 - Say on the tool screen that it is free, or that the price comes before payment.
 
 ## Words
