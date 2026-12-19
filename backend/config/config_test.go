@@ -15,10 +15,12 @@ func TestLoad(t *testing.T) {
 			env: map[string]string{
 				"APP_PORT": "9000", "WEB_ORIGIN": "https://example.com", "PROXY_HEADER": "X-Real-IP",
 				"LIPILA_API_KEY": " key ", "LIPILA_BASE_URL": LipilaLive, "PRICE_ZMW": "2.50",
+				"ANTHROPIC_API_KEY": "claude-key",
 			},
 			want: Config{
 				Port: "9000", WebOrigin: "https://example.com", ProxyHeader: "X-Real-IP",
 				LipilaKey: "key", LipilaURL: LipilaLive, Price: "2.50",
+				AnthropicKey: "claude-key",
 			},
 		},
 		"port is not a number":    {env: map[string]string{"APP_PORT": "abc"}, wantErr: true},

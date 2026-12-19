@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Privacy policy' };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="18 December 2026">
+    <LegalPage title="Privacy policy" updated="19 December 2026">
       <p>
         Konza has no accounts and no database. Your files stay on your device.
         This page lists the few places where information about you is used.
@@ -15,9 +15,25 @@ export default function PrivacyPage() {
       <h2>Your files and what you type</h2>
       <p>
         The tools work inside your browser. Your files, and what you type into a
-        tool, are not sent to us. They are held in your device&apos;s memory and
-        are gone when you close the page. Files you download stay on your device
+        tool, are not sent to us, except when you ask for writing help, as the
+        next part explains. They are held in your device&apos;s memory and are
+        gone when you close the page. Files you download stay on your device
         until you delete them.
+      </p>
+
+      <h2>Writing help in the CV tool</h2>
+      <p>
+        Where the CV tool offers to fit your words to a job, this happens only
+        when you press its button. Our server then passes the job advert and
+        what you typed about your work, education, skills, languages and
+        yourself to Anthropic, the company whose AI does the writing. For a
+        letter, it also passes the job, the company and your draft. The boxes
+        for your name, phone, email, address, references and the reader&apos;s
+        name are not sent, so please do not type those details in other boxes.
+        We do not save or log the text. Anthropic is outside Zambia and may keep
+        the text for a limited time under its own policy. To limit how often the
+        button is used, our server holds your internet (IP) address in its
+        memory for about 10 minutes.
       </p>
 
       <h2>When you pay</h2>

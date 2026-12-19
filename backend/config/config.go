@@ -29,6 +29,8 @@ type Config struct {
 	LipilaURL string
 	// Price of one use in kwacha, such as "5" or "2.50".
 	Price string
+	// AnthropicKey turns on writing help in the CV tool. Empty means none.
+	AnthropicKey string
 }
 
 var priceRE = regexp.MustCompile(`^(0|[1-9]\d{0,3})(\.\d{1,2})?$`)
@@ -48,6 +50,8 @@ func Load(getenv func(string) string) (Config, error) {
 		LipilaKey:   get("LIPILA_API_KEY", ""),
 		LipilaURL:   get("LIPILA_BASE_URL", LipilaSandbox),
 		Price:       get("PRICE_ZMW", ""),
+
+		AnthropicKey: get("ANTHROPIC_API_KEY", ""),
 	}
 
 	if n, err := strconv.Atoi(cfg.Port); err != nil || n < 1 || n > 65535 {

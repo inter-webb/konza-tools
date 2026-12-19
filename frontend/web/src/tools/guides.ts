@@ -73,7 +73,7 @@ export const guides: Record<string, Guide> = {
       {
         ask: 'Is my CV saved on your website?',
         answer:
-          'No. What you type stays on your device and is gone when you close the page. Save the PDF before you leave.',
+          'No. We do not save what you type, and it is gone when you close the page. Save the PDF before you leave.',
       },
     ],
   },

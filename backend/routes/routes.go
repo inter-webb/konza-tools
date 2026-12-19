@@ -15,7 +15,8 @@ import (
 	"github.com/thompsonmanda08/konza-tools/backend/services"
 )
 
-// New builds the app. Without a Lipila key there are no payment routes.
+// New builds the app. Without a Lipila key there are no payment routes, and
+// without an Anthropic key there is no writing help.
 func New(cfg config.Config) *fiber.App {
 	app := fiber.New(fiber.Config{
 		AppName:      "konza",
@@ -40,8 +41,22 @@ func New(cfg config.Config) *fiber.App {
 			Price:   cfg.Price,
 		})
 	}
+	if cfg.AnthropicKey != "" {
+		addDrafts(app, handlers.Drafts{Writer: services.NewWriter(cfg.AnthropicKey)})
+	}
 
 	return app
+}
+
+// addDrafts registers the writing help. Each call costs us money before anyone
+// pays, so there is a limit for one address and one for everybody together.
+// shortcut: counts restart with the server, so also set a spend limit in the
+// Anthropic Console, and move the counts to a shared store to run two servers.
+func addDrafts(app *fiber.App, drafts handlers.Drafts) {
+	app.Post("/cv/draft",
+		limit(10, 10*time.Minute, func(c *fiber.Ctx) string { return c.IP() }),
+		limit(200, 24*time.Hour, func(*fiber.Ctx) string { return "everybody" }),
+		drafts.Create)
 }
 
 // addPayments registers the payment routes. The limits stop people from

@@ -28,8 +28,25 @@ run out of memory quickly.
 ## Backend
 
 Go with Fiber, in layers: `routes/` registers paths, `handlers/` deals with HTTP, `services/` does
-the work. It answers `GET /health` and, when a Lipila key is set, the payment routes. Settings are
-listed in `backend/.env.example`.
+the work. It answers `GET /health` and, when their keys are set, the payment routes and the CV
+writing help. Settings are listed in `backend/.env.example`.
+
+## Writing help
+
+The CV tool can fit the user's words to a job advert. It is off unless the API has
+`ANTHROPIC_API_KEY` and the web app is built with `NEXT_PUBLIC_WRITER_URL`. These do not turn
+payments on.
+
+- **One call, nothing stored.** `POST /cv/draft` sends the advert and the user's facts to Claude and
+  returns new wording, which goes into the form. There is no account, upload or database.
+- **Less is sent.** The name, contact details, references and reader's name stay in the browser.
+- **The writer cannot change facts with a field of their own.** The answer has no job titles,
+  employers, dates or courses, and text for a job without details is dropped. The rules forbid
+  invented facts, but free text can still be wrong, so the page tells the user to read every line
+  and can put their own words back.
+- **Each call costs us money before anyone pays.** Limits: 10 per IP address in 10 minutes, and 200
+  a day for everybody. They are in memory and restart with the server, so set a spend limit in the
+  Anthropic Console too.
 
 ## Payment
 

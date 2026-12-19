@@ -1,7 +1,7 @@
 # Terms and privacy: what to review
 
 The drafts are the pages themselves: `frontend/web/src/app/(tools)/terms/page.tsx` and
-`privacy/page.tsx`. They describe what the code does on 2026-12-18. Nobody with legal training has
+`privacy/page.tsx`. They describe what the code does on 2026-12-19. Nobody with legal training has
 read them. Both pages say that they are drafts; remove that line from
 `components/layout/legal-page.tsx` after the review.
 
@@ -16,6 +16,9 @@ read them. Both pages say that they are drafts; remove that line from
 
 - Does the business have to register under the Data Protection Act, 2021, and does it need consent
   or only a notice before it passes a phone number to Lipila?
+- Writing help in the CV tool sends what a person typed about their work to Anthropic, outside
+  Zambia. Is a notice beside the button enough, or is consent or an approval for the transfer
+  needed?
 - "We store nothing" covers our own systems. Lipila and the mobile networks keep payment records,
   and we can see them in the Lipila dashboard. Is the wording clear enough?
 - Do consumer protection and electronic commerce laws give buyers of a digital result more rights

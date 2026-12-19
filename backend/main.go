@@ -26,5 +26,8 @@ func run(getenv func(string) string, serve func(config.Config) error) error {
 	if cfg.LipilaKey == "" {
 		log.Print("payments are off: LIPILA_API_KEY and PRICE_ZMW are not set")
 	}
+	if cfg.AnthropicKey == "" {
+		log.Print("writing help is off: ANTHROPIC_API_KEY is not set")
+	}
 	return serve(cfg)
 }

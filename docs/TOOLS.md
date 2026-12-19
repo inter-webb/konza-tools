@@ -1,6 +1,6 @@
 # Tool checklist
 
-Updated 2026-12-18. Change a tool's row in the same commit as the tool.
+Updated 2026-12-19. Change a tool's row in the same commit as the tool.
 
 | Box             | Ticked when                                          |
 | --------------- | ---------------------------------------------------- |
@@ -50,7 +50,8 @@ Built first, in this order. None of these needs a server.
   invoice (see [legal review](legal-review.md)). The PDF shows Western letters only; other
   characters are refused with a message. No logo, discount or VAT.
 - **CV and cover letter:** a check on a real phone. Three styles, no photo. Western letters only, as
-  in the invoice tool. Nothing typed is saved, so a closed page means typing it again.
+  in the invoice tool. Nothing typed is saved, so a closed page means typing it again. Writing help
+  is built but off: see stage 2.
 - **QR Code:** a check on a real phone, including a scan of a printed code. Links and text only.
 - **Passport photos:** a check on a real phone, and a printed sheet measured with a ruler. The size
   for a Zambian passport is not confirmed: photo websites disagree and no official page was found.
@@ -78,6 +79,7 @@ Built first, in this order. None of these needs a server.
 | Job                        | Why a browser cannot do it                            | Done                         |
 | -------------------------- | ----------------------------------------------------- | ---------------------------- |
 | Payment                    | The provider's secret key must stay on a server       | Built, not tried with Lipila |
+| CV writing help            | The AI company's secret key must stay on a server     | Built, not tried with Claude |
 | Word to PDF                | Needs a program such as LibreOffice                   | 0%                           |
 | Transcription, translation | Needs a paid service or a model too large for a phone | 0%                           |
 

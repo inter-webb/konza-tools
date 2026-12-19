@@ -214,3 +214,110 @@ describe('the screen', () => {
     expect(localStorage).toHaveLength(0);
   });
 });
+
+describe('writing help', () => {
+  const box = (name: string) =>
+    document.getElementById(name) as HTMLTextAreaElement;
+  const type = (name: string, value: string) =>
+    fireEvent.change(box(name), { target: { value } });
+  const click = (name: string) =>
+    userEvent.click(screen.getByRole('button', { name }));
+  const answer = (status: number, body: unknown) =>
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(body), { status })),
+    );
+  const sent = () =>
+    JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string);
+
+  beforeEach(() => vi.stubEnv('NEXT_PUBLIC_WRITER_URL', 'https://api.example'));
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('is not shown without a server', () => {
+    vi.stubEnv('NEXT_PUBLIC_WRITER_URL', '');
+    render(<CvPage />);
+    expect(screen.queryByLabelText('Job advert')).toBeNull();
+  });
+
+  it('changes the words, and puts the old ones back', async () => {
+    answer(200, {
+      about: 'New about',
+      work: [{ number: 2, details: 'New details' }],
+    });
+    render(<CvPage />);
+    type('name', 'Mary Banda');
+    type('phone', '0971234567');
+    type('references', 'Mr Phiri');
+    type('about', 'Old about');
+    type('skills', 'Driving');
+    type('work-1-details', 'First job');
+    await click('Add a job');
+    type('work-2-title', 'Driver');
+    type('work-2-details', 'Old details');
+    expect(
+      screen.getByRole('button', { name: 'Fit my CV to this job' }),
+    ).toBeDisabled();
+    type('ad', 'Cashier wanted');
+    await click('Fit my CV to this job');
+
+    expect(await screen.findByText(/read every line/)).toBeInTheDocument();
+    expect(box('about')).toHaveValue('New about');
+    expect(box('skills')).toHaveValue('Driving');
+    expect(box('work-1-details')).toHaveValue('First job');
+    expect(box('work-2-details')).toHaveValue('New details');
+    expect(sent()).toMatchObject({ kind: 'cv', ad: 'Cashier wanted' });
+    expect(JSON.stringify(sent())).not.toMatch(/Mary|097|Phiri/);
+
+    // Text typed after the change stays
+    type('skills', 'Driving, cooking');
+    await click('Put my own words back');
+    expect(box('about')).toHaveValue('Old about');
+    expect(box('work-2-details')).toHaveValue('Old details');
+    expect(box('skills')).toHaveValue('Driving, cooking');
+    expect(screen.queryByText(/read every line/)).toBeNull();
+  });
+
+  it('cannot put words back after a job is removed', async () => {
+    answer(200, { work: [{ number: 1, details: 'New' }] });
+    render(<CvPage />);
+    type('ad', 'Cashier');
+    await click('Add a job');
+    await click('Fit my CV to this job');
+    await screen.findByText(/read every line/);
+    await click('Remove job 1');
+    expect(
+      screen.queryByRole('button', { name: 'Put my own words back' }),
+    ).toBeNull();
+  });
+
+  it('writes a letter', async () => {
+    answer(200, { letter: 'I would like this job.' });
+    render(<CvPage />);
+    await userEvent.click(screen.getByRole('radio', { name: 'Cover letter' }));
+    type('reader', 'Mrs Phiri');
+    type('job', 'Cashier');
+    type('letter', 'my notes');
+    type('ad', 'Cashier wanted');
+    await click('Write the letter for this job');
+    await screen.findByText(/read every line/);
+    expect(box('letter')).toHaveValue('I would like this job.');
+    expect(sent()).toMatchObject({ job: 'Cashier', letter: 'my notes' });
+    expect(JSON.stringify(sent())).not.toContain('Phiri');
+  });
+
+  it.each([
+    [400, { error: 'Add your work first.' }, 'Add your work first.'],
+    [500, 'broken', 'Could not write the text'],
+  ])('keeps the words when it fails with %i', async (status, body, says) => {
+    answer(status, body);
+    render(<CvPage />);
+    type('about', 'Old about');
+    type('ad', 'Cashier');
+    await click('Fit my CV to this job');
+    expect(await screen.findByRole('alert')).toHaveTextContent(says);
+    expect(box('about')).toHaveValue('Old about');
+  });
+});

@@ -15,6 +15,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { FormProblem } from '@/lib/pdf-text';
 
 import { type CvForm, drawCv, type Entry, type Look } from './draw-cv';
+import {
+  applyDraft,
+  type Draft,
+  wordsBefore,
+  writeDraft,
+  writerOn,
+} from './write-draft';
 
 const kinds: { value: CvForm['kind']; label: string }[] = [
   { value: 'cv', label: 'CV' },
@@ -145,11 +152,86 @@ function EntryList({
   );
 }
 
+/** Words the form for a job advert. The user checks the result in the form. */
+function WritingHelp({
+  ad,
+  isLetter,
+  isWriting,
+  onAdChange,
+  onWrite,
+  onUndo,
+}: {
+  ad: string;
+  isLetter: boolean;
+  isWriting: boolean;
+  onAdChange: (ad: string) => void;
+  onWrite: () => void;
+  /** Only there after the words were changed. */
+  onUndo?: () => void;
+}) {
+  return (
+    <Card className="space-y-4 p-4">
+      <div>
+        <h2 className="text-lg font-medium">Fit it to a job, if you like</h2>
+        <p className="text-sm text-gray-600">
+          {isLetter
+            ? 'Paste the job advert. AI writes the letter from your notes above and what you filled in under CV.'
+            : 'Paste the job advert. AI rewrites your own words above to suit it. Job titles, employers and dates stay as they are.'}
+        </p>
+      </div>
+      <Textarea
+        label="Job advert"
+        maxLength={6000}
+        name="ad"
+        rows={6}
+        value={ad}
+        onChange={(event) => onAdChange(event.target.value)}
+      />
+      <p className="text-sm text-gray-600">
+        When you press the button, we send the advert and your work, education,
+        skills, languages{isLetter ? ', letter, job, company' : ''} and words
+        about you to Anthropic, the AI company that does the writing. We do not
+        send the name, phone, email, address or references boxes. We do not save
+        any of it.
+      </p>
+      <Button
+        className="w-full"
+        isDisabled={!ad.trim()}
+        variant="outline"
+        onClick={onWrite}
+      >
+        {isWriting ? (
+          <Working>Up to a minute.</Working>
+        ) : isLetter ? (
+          'Write the letter for this job'
+        ) : (
+          'Fit my CV to this job'
+        )}
+      </Button>
+      <div role="status">
+        {onUndo && (
+          <p className="text-sm font-medium">
+            We changed your words above. AI makes mistakes: read every line, and
+            take out anything that is not true.
+          </p>
+        )}
+      </div>
+      {onUndo && (
+        <Button className="w-full" variant="ghost" onClick={onUndo}>
+          Put my own words back
+        </Button>
+      )}
+    </Card>
+  );
+}
+
 export function CvBuilder() {
   const [form, setForm] = useState(emptyForm);
   const [output, setOutput] = useState<PdfOutput | null>(null);
   const [error, setError] = useState('');
-  const [isWorking, setIsWorking] = useState(false);
+  const [busy, setBusy] = useState<'pdf' | 'words' | null>(null);
+  const [ad, setAd] = useState('');
+  const [before, setBefore] = useState<Draft | null>(null);
   const isLetter = form.kind === 'letter';
   const isTouched = form !== emptyForm;
 
@@ -167,6 +249,10 @@ export function CvBuilder() {
     setForm((previous) => ({ ...previous, ...next }));
     setOutput(null);
     setError('');
+    // The old words go back by the place of a job, so not after jobs move
+    if (next.kind || (next.work && next.work.length !== form.work.length)) {
+      setBefore(null);
+    }
   };
   const field = (
     key: Exclude<keyof CvForm, 'kind' | 'look' | 'work' | 'education'>,
@@ -181,7 +267,7 @@ export function CvBuilder() {
     event.preventDefault();
     setOutput(null);
     setError('');
-    setIsWorking(true);
+    setBusy('pdf');
     try {
       const result = await drawCv(form);
       const name = form.name.trim().replace(/[^\p{L}\p{N}]+/gu, '-');
@@ -197,13 +283,33 @@ export function CvBuilder() {
           : 'Could not make the PDF. Check your connection and try again.',
       );
     }
-    setIsWorking(false);
+    setBusy(null);
+  };
+
+  const handleWrite = async () => {
+    setOutput(null);
+    setError('');
+    setBefore(null);
+    setBusy('words');
+    try {
+      const draft = await writeDraft(form, ad);
+
+      setForm(applyDraft(form, draft));
+      setBefore(wordsBefore(form, draft));
+    } catch (reason) {
+      setError(
+        reason instanceof FormProblem
+          ? reason.message
+          : 'Could not write the text. Check your connection and try again. Your own words are still here.',
+      );
+    }
+    setBusy(null);
   };
 
   return (
     <ToolPage id="cv-builder">
       <form onSubmit={handleSubmit}>
-        <fieldset className="space-y-5" disabled={isWorking}>
+        <fieldset className="space-y-5" disabled={busy !== null}>
           <Card className="space-y-4 p-4">
             <ChoicePicker
               legend="What do you need?"
@@ -354,8 +460,26 @@ export function CvBuilder() {
             </>
           )}
 
+          {writerOn() && (
+            <WritingHelp
+              ad={ad}
+              isLetter={isLetter}
+              isWriting={busy === 'words'}
+              onAdChange={setAd}
+              onUndo={
+                before
+                  ? () => {
+                      change(applyDraft(form, before));
+                      setBefore(null);
+                    }
+                  : undefined
+              }
+              onWrite={handleWrite}
+            />
+          )}
+
           <Button className="w-full" type="submit">
-            {isWorking ? (
+            {busy === 'pdf' ? (
               <Working />
             ) : isLetter ? (
               'Make the letter'

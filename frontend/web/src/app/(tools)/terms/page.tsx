@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Terms of use' };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="18 December 2026">
+    <LegalPage title="Terms of use" updated="19 December 2026">
       <p>
         These terms apply when you use Konza. If you do not agree with them,
         please do not use it.
@@ -66,6 +66,13 @@ export default function TermsPage() {
         that they will always work or suit every purpose. As far as the law
         allows, our responsibility for a loss is limited to the amount you paid
         for that use.
+      </p>
+
+      <h2>Writing help</h2>
+      <p>
+        Where the CV tool offers writing help, the text comes from AI and can be
+        wrong. Read it and correct it before you use it. You are responsible for
+        what your CV or letter says.
       </p>
 
       <h2>Invoices and tax</h2>
