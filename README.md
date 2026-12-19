@@ -16,7 +16,7 @@ Needs Node 24.15+ and pnpm 12. The backend also needs Go 1.27+.
 pnpm install
 pnpm dev                    # web app on http://localhost:3000
 
-pnpm dev:api                # API on http://localhost:8080; only payments need it
+pnpm dev:api                # API on http://localhost:8080; only payments need it!!!!
 ```
 
 `pnpm dev:api` reads `backend/.env`; copy it from `backend/.env.example` first. Payments are off by
