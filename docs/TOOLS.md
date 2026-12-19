@@ -9,7 +9,7 @@ Updated 2026-12-18. Change a tool's row in the same commit as the tool.
 | **Download**    | The user can save the result                         |
 | **Tests**       | It has tests and counts toward the 85% coverage gate |
 | **Phone**       | Someone has used it on a real, cheap Android phone   |
-| **Payment**     | It can be paid for                                   |
+| **Payment**     | It can be paid for, or is free (`isFree`)            |
 
 A tool is shown as ready once the first four are ticked.
 
@@ -51,8 +51,7 @@ Built first, in this order. None of these needs a server.
   characters are refused with a message. No logo, discount or VAT.
 - **CV and cover letter:** a check on a real phone. Three styles, no photo. Western letters only, as
   in the invoice tool. Nothing typed is saved, so a closed page means typing it again.
-- **QR Code:** a check on a real phone, including a scan of a printed code. Links and text only. The
-  picture shows after payment, because a code works from the screen too.
+- **QR Code:** a check on a real phone, including a scan of a printed code. Links and text only.
 - **Passport photos:** a check on a real phone, and a printed sheet measured with a ruler. The size
   for a Zambian passport is not confirmed: photo websites disagree and no official page was found.
   The tool tells people to ask their office. Ask the Passport Office, then name the size. The

@@ -53,8 +53,10 @@ first download: forget the reference
 - **Nobody is charged twice for one reference.** Lipila refuses a repeated reference. After an
   unclear answer the page checks the status; it never sends a second prompt by itself. Lipila does
   not expire an unanswered prompt, so after 3 minutes the user can check again or start again.
-- **One price for every tool,** set by `PRICE_ZMW` on the server. The browser sends back the price
-  it showed, and the server refuses a different one.
+- **Some tools are free.** They have `isFree` in `registry.ts`, never ask for payment, and leave an
+  unused payment alone.
+- **One price for every other tool,** set by `PRICE_ZMW` on the server. The browser sends back the
+  price it showed, and the server refuses a different one.
 - **No webhook.** A status check is the only proof of payment.
 - **Limits against flooding a phone with prompts:** 5 tries per number and 30 per IP address in 10
   minutes. The counts are in memory, so they work per server: run one, or move them to a shared

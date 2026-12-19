@@ -194,7 +194,7 @@ download.
   short lines. The picture shows from 640px. The work is what people came for.
 - When the work is done, the result heading takes focus and scrolls into view.
 - Result details stay outside `<PaymentGate>`. Download buttons go inside it and use
-  `<DownloadButton>`.
+  `<DownloadButton>`. The gate is open in a tool with `isFree` in the registry.
 - Say on the tool screen that it is free, or that the price comes before payment.
 
 ## Words

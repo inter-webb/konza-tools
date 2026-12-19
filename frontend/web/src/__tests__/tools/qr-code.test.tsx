@@ -130,7 +130,7 @@ describe('the screen', () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:qr');
   });
 
-  it('hides the code until it is paid for', async () => {
+  it('shows the code at once when payments are on', async () => {
     vi.stubEnv('NEXT_PUBLIC_API_URL', 'http://api.test');
     vi.stubGlobal(
       'fetch',
@@ -140,10 +140,9 @@ describe('the screen', () => {
     type('konza.com');
     await make();
     expect(await screen.findByText('https://konza.com/')).toBeInTheDocument();
-    expect(
-      await screen.findByLabelText(/Mobile money number/),
-    ).toBeInTheDocument();
-    expect(screen.queryByAltText('Your QR code')).toBeNull();
+    expect(screen.getByAltText('Your QR code')).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Mobile money number/)).toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it('says what to fix', async () => {

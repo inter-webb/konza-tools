@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import type { PropsWithChildren } from 'react';
 
+import { FreeTool } from '@/components/payment/free-tool';
 import { UnusedPayment } from '@/components/payment/unused-payment';
 import { ToolPicture } from '@/components/tools/tool-picture';
 import { paymentsOn } from '@/lib/payments';
@@ -12,6 +13,10 @@ export function ToolPage({ id, children }: PropsWithChildren<{ id: string }>) {
   const tool = tools.find((item) => item.id === id);
 
   if (!tool) throw new Error(`Tool "${id}" is not in src/tools/registry.ts`);
+
+  const priceNote = paymentsOn()
+    ? 'You see the price before you pay.'
+    : 'Free for now.';
 
   return (
     <div className="mx-auto max-w-2xl px-4 pt-2 pb-16 lg:pt-6">
@@ -35,13 +40,12 @@ export function ToolPage({ id, children }: PropsWithChildren<{ id: string }>) {
           {tool.name}
         </h1>
         <p className="col-span-2 animate-rise text-sm leading-snug text-gray-600 sm:col-span-1 sm:mt-2 sm:self-start sm:text-base">
-          {tool.description}.{' '}
-          {paymentsOn() ? 'You see the price before you pay.' : 'Free for now.'}
+          {tool.description}. {tool.isFree ? 'Free to use.' : priceNote}
         </p>
       </div>
       <div className="space-y-5">
-        <UnusedPayment />
-        {children}
+        {!tool.isFree && <UnusedPayment />}
+        <FreeTool value={Boolean(tool.isFree)}>{children}</FreeTool>
       </div>
     </div>
   );

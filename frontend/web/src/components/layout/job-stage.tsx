@@ -170,7 +170,9 @@ export function JobStage() {
         </h1>
         <p className="mt-3 text-gray-600 lg:text-lg">
           Pick a job to see an example.{' '}
-          {paymentsOn() ? 'Pay only when you use it.' : 'Free for now.'}
+          {paymentsOn()
+            ? 'Many tools are free. Pay only for the rest.'
+            : 'Free for now.'}
         </p>
       </div>
 

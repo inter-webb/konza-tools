@@ -21,6 +21,8 @@ export type Tool = {
   description: string;
   category: (typeof categories)[number]['id'];
   status: ToolStatus;
+  /** Never asks for payment, even when payments are on. */
+  isFree?: boolean;
   /** Extra words people may type in the tool finder. */
   keywords: string[];
 };
@@ -64,6 +66,7 @@ export const tools: Tool[] = [
     description: 'Combine several PDF files into one',
     category: 'pdf',
     status: 'ready',
+    isFree: true,
     keywords: ['combine', 'join'],
   },
   {
@@ -72,6 +75,7 @@ export const tools: Tool[] = [
     description: 'Take the pages you need out of a PDF',
     category: 'pdf',
     status: 'ready',
+    isFree: true,
     keywords: ['extract', 'pages', 'separate'],
   },
   {
@@ -88,6 +92,7 @@ export const tools: Tool[] = [
     description: 'Turn photos and scans into one PDF',
     category: 'pdf',
     status: 'ready',
+    isFree: true,
     keywords: ['convert', 'photo', 'picture', 'scan', 'jpg'],
   },
   {
@@ -96,6 +101,7 @@ export const tools: Tool[] = [
     description: 'Make photos smaller for web, email and WhatsApp',
     category: 'image',
     status: 'ready',
+    isFree: true,
     keywords: ['photo', 'picture', 'smaller', 'reduce', 'size', 'webp'],
   },
   {
@@ -104,6 +110,7 @@ export const tools: Tool[] = [
     description: 'Change the width and height of a picture',
     category: 'image',
     status: 'ready',
+    isFree: true,
     keywords: ['photo', 'crop', 'dimensions'],
   },
   {
@@ -112,6 +119,7 @@ export const tools: Tool[] = [
     description: 'Switch a picture between JPEG, PNG and WebP',
     category: 'image',
     status: 'ready',
+    isFree: true,
     keywords: ['photo', 'format', 'jpg'],
   },
   {
@@ -136,6 +144,7 @@ export const tools: Tool[] = [
     description: 'Make a QR code for a link or text',
     category: 'business',
     status: 'ready',
+    isFree: true,
     keywords: ['link', 'barcode', 'scan'],
   },
 ];

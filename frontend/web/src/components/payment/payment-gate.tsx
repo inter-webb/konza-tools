@@ -3,10 +3,12 @@
 import {
   type FormEvent,
   type PropsWithChildren,
+  useContext,
   useEffect,
   useState,
 } from 'react';
 
+import { FreeTool } from '@/components/payment/free-tool';
 import { ErrorMessage } from '@/components/tools/error-message';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -29,11 +31,14 @@ const MAX_CHECKS = 36; // three minutes
 const NOT_FOUND_CHECKS = 6; // the request may still be on its way
 
 /**
- * Shows its children, normally download buttons, once the user has paid.
+ * Shows its children, normally download buttons, once the user has paid. In a
+ * free tool it shows them at once.
  * Render it only when there is a result: each new result is a new use.
  */
 export function PaymentGate({ children }: PropsWithChildren) {
-  return paymentsOn() ? <Gate>{children}</Gate> : children;
+  const isFree = useContext(FreeTool);
+
+  return paymentsOn() && !isFree ? <Gate>{children}</Gate> : children;
 }
 
 function Gate({ children }: PropsWithChildren) {

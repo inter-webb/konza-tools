@@ -134,7 +134,7 @@ export function QrCode() {
             {formatFileSize(output.blob.size)}
           </p>
           <PaymentGate>
-            {/* Behind payment, because a code works from the screen too */}
+            {/* Inside the gate: if this tool is paid again, the code is the result */}
             <Card className="animate-rise space-y-3 p-4 text-center">
               {/* eslint-disable-next-line @next/next/no-img-element -- local object URL */}
               <img
