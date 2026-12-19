@@ -66,8 +66,8 @@ Built first, in this order. None of these needs a server.
   CMYK, black and white, with few colors, or packed with a predictor. A digital signature in the PDF
   stops being valid. Files locked with a password are refused.
 - **Estimator:** built at `/materials-estimator`, but not linked. A quantity surveyor has to confirm
-  [the figures](materials-estimator.md) first: those for mortar and plaster have no good source. No
-  prices, because nobody keeps a price list up to date.
+  [the figures](materials-estimator.md) first: those for mortar and plaster rest on one cement maker
+  in Namibia. No prices, because nobody keeps a price list up to date.
 - **Text Extractor:** a check on a real phone, with real photos and a slow connection. Uses
   `tesseract.js`. The first use downloads about 4.5 MB, all from our own server; the page says so.
   English only: Zambian languages use the same letters and come out with more mistakes. No

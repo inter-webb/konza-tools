@@ -45,6 +45,14 @@ describe('estimate', () => {
     expect(parseFloat(thick[1])).toBeGreaterThan(parseFloat(thin[1]));
   });
 
+  it('is a little above the mortar table of a cement maker', () => {
+    // Ohorongo: 1000 blocks 140 mm wide take 5.5 bags and 1.1 m³ of sand.
+    // Ours are 150 mm wide, with 10% extra
+    const [, bags, sand] = amounts({ length: '80', height: '1' });
+
+    expect([bags, sand]).toEqual(['7 bags of 50 kg', '1.3 m³']);
+  });
+
   it.each([
     ['15', ['20 bags of 50 kg', '2.9 m³', '2.9 m³']],
     ['25', ['26 bags of 50 kg', '2.7 m³', '2.7 m³']],
@@ -58,7 +66,7 @@ describe('estimate', () => {
   it('plaster, on one side or both', () => {
     const job = { job: 'plaster', length: '40', height: '2.5' } as const;
 
-    expect(amounts(job)).toEqual(['11 bags of 50 kg', '1.8 m³']);
+    expect(amounts(job)).toEqual(['13 bags of 50 kg', '2.1 m³']);
     expect(estimate({ ...wall, ...job, sides: '2' }).title).toBe(
       'Plaster, 200 m²',
     );

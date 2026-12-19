@@ -36,7 +36,7 @@ const BAG = 0.033; // m³ in a 50 kg bag of cement
 const BARROW = 0.065; // m³ in a builder's wheelbarrow, filled level
 const WASTE = 1.1; // blocks, sand, stone and mortar
 const CEMENT_WASTE = 1.03; // cement in concrete
-const DRY = 1.3; // loose cement and sand shrink when they are mixed wet
+const DRY = 1.5; // loose cement and sand shrink when they are mixed wet
 
 /** Bags of cement, and m³ of sand and of stone, for 1 m³ of concrete. */
 const concrete: Record<
