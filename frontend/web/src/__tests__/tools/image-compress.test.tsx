@@ -91,7 +91,7 @@ it('frees the images when the user leaves', async () => {
   unmount();
 
   await waitFor(() =>
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:1'),
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:2'),
   );
 });
 
@@ -119,11 +119,13 @@ it('names a file it cannot use and keeps the finished photos', async () => {
 });
 
 it('shows the new size in pixels', async () => {
-  const { container } = render(<ImageCompress />);
+  render(<ImageCompress />);
 
   await choose(photo('a.png'));
   await makeSmaller();
   await screen.findByText('a_compressed.jpg', { selector: 'p' });
-  fireEvent.load(container.querySelector('img')!);
+  fireEvent.load(
+    screen.getByRole('list', { name: 'Results' }).querySelector('img')!,
+  );
   expect(screen.getByText(/pixels/)).toBeInTheDocument();
 });

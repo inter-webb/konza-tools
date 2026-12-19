@@ -25,6 +25,7 @@ const found = (text: string, confidence = 90) => ({
 });
 
 beforeEach(() => {
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:photo');
   vi.stubGlobal(
     'fetch',
     vi.fn(async () => new Response('file')),

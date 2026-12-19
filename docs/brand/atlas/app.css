@@ -454,6 +454,10 @@
     width: calc(var(--spacing) * 11);
     height: calc(var(--spacing) * 11);
   }
+  .size-14 {
+    width: calc(var(--spacing) * 14);
+    height: calc(var(--spacing) * 14);
+  }
   .size-16 {
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
@@ -937,6 +941,9 @@
   }
   .stroke-gray-300 {
     stroke: var(--color-gray-300);
+  }
+  .object-contain {
+    object-fit: contain;
   }
   .object-cover {
     object-fit: cover;
@@ -1446,6 +1453,13 @@
     }
     .sm\:grid {
       display: grid;
+    }
+    .sm\:size-20 {
+      width: calc(var(--spacing) * 20);
+      height: calc(var(--spacing) * 20);
+    }
+    .sm\:h-64 {
+      height: calc(var(--spacing) * 64);
     }
     .sm\:w-auto {
       width: auto;

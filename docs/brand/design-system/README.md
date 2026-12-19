@@ -141,6 +141,9 @@ something: open a tool, choose a file, download. The label says what will happen
 cyan panel with one ink button. It turns amber while a file is held over it. It names any file it
 refuses and keeps the work already done.
 
+Pass `photos` in a photo tool: one photo shows large in place of the icon, up to four show as small
+squares, and more than four show three and a count. A photo the browser cannot show keeps the icon.
+
 ### Input
 
 `src/components/ui/input.tsx`. Always give it a `label` and a `name`. The placeholder is an example,

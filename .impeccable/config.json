@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-18T22:18:55.722Z",
         "reason": "False positive: the ref callback sets src to a local object URL"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/web/src/components/tools/photo-preview.tsx"
+        ],
+        "createdAt": "2026-12-19T09:52:35.565Z",
+        "reason": "False positive: the effect sets src to a local object URL"
       }
     ]
   }

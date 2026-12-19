@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 
 import { ErrorMessage } from '@/components/tools/error-message';
+import { PhotoPreview } from '@/components/tools/photo-preview';
 import { ShortName } from '@/components/tools/short-name';
 import { cn } from '@/lib/utils';
 
@@ -14,6 +15,7 @@ export function FilePicker({
   label,
   text,
   chosen,
+  photos = [],
   accept,
   multiple = true,
   disabled,
@@ -25,6 +27,8 @@ export function FilePicker({
   text: string;
   /** Name of the chosen file, for a tool that takes one. */
   chosen?: string;
+  /** The chosen photos, to show in place of the icon. */
+  photos?: File[];
   accept: Record<string, string[]>;
   multiple?: boolean;
   disabled?: boolean;
@@ -65,13 +69,17 @@ export function FilePicker({
         })}
       >
         <input {...getInputProps({ 'aria-label': label })} />
-        <Icon
-          aria-hidden
-          className={cn(
-            'size-10 text-accent transition-transform duration-300 ease-out-strong group-hover:-translate-y-1',
-            isDragActive && '-translate-y-1 scale-110',
-          )}
-        />
+        {photos.length > 0 ? (
+          <PhotoPreview icon={Icon} photos={photos} />
+        ) : (
+          <Icon
+            aria-hidden
+            className={cn(
+              'size-10 text-accent transition-transform duration-300 ease-out-strong group-hover:-translate-y-1',
+              isDragActive && '-translate-y-1 scale-110',
+            )}
+          />
+        )}
         <p className="flex min-h-14 max-w-full items-center gap-4 rounded-4xl bg-gray-900 py-1.5 pr-1.5 pl-6 font-semibold text-white">
           <span className="min-w-0 leading-tight">
             {text} {chosen && <ShortName>{chosen}</ShortName>}

@@ -100,6 +100,7 @@ export function TextExtractor() {
         disabled={isWorking}
         icon={ImageIcon}
         label="Choose photos"
+        photos={files}
         text={
           files.length > 0
             ? `${files.length} chosen. Tap to change`
