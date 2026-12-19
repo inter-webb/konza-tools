@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { Invoice } from '@/tools/invoice/invoice';
 
-export const metadata: Metadata = { title: 'Invoices & Receipts' };
+export const metadata = toolMetadata('invoice');
 
 export default function Page() {
-  return <Invoice />;
+  return (
+    <>
+      <Invoice />
+      <ToolGuide id="invoice" />
+    </>
+  );
 }

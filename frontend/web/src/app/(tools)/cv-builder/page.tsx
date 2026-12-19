@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { CvBuilder } from '@/tools/cv-builder/cv-builder';
 
-export const metadata: Metadata = { title: 'CV & Cover Letter' };
+export const metadata = toolMetadata('cv-builder');
 
 export default function Page() {
-  return <CvBuilder />;
+  return (
+    <>
+      <CvBuilder />
+      <ToolGuide id="cv-builder" />
+    </>
+  );
 }

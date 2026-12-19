@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { PDFConvert } from '@/tools/pdf-convert/pdf-convert';
 
-export const metadata: Metadata = { title: 'Images to PDF' };
+export const metadata = toolMetadata('pdf-convert');
 
 export default function Page() {
-  return <PDFConvert />;
+  return (
+    <>
+      <PDFConvert />
+      <ToolGuide id="pdf-convert" />
+    </>
+  );
 }

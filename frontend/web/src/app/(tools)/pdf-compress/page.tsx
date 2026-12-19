@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { PDFCompress } from '@/tools/pdf-compress/pdf-compress';
 
-export const metadata: Metadata = { title: 'PDF Compress' };
+export const metadata = toolMetadata('pdf-compress');
 
 export default function Page() {
-  return <PDFCompress />;
+  return (
+    <>
+      <PDFCompress />
+      <ToolGuide id="pdf-compress" />
+    </>
+  );
 }

@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react';
 
+// Lives in site.ts, so that server pages can use it too
+export { paymentsOn } from '@/lib/site';
+
 export type PaymentStatus = 'paid' | 'pending' | 'failed' | 'not_found';
 
 /** No payment was started, so it is safe to try again. */
 export class PaymentRefused extends Error {}
-
-/** Without an API address there are no payments and downloads are free. */
-export const paymentsOn = () => Boolean(process.env.NEXT_PUBLIC_API_URL);
 
 function request(path: string, body?: object): Promise<Response> {
   return fetch(`${process.env.NEXT_PUBLIC_API_URL}/payments${path}`, {

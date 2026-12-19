@@ -1,22 +1,30 @@
 import type { Metadata, Viewport } from 'next';
 import type { PropsWithChildren } from 'react';
 
+import { siteUrl } from '@/lib/site';
+
 import './globals.css';
 
 import Providers from './providers';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 export const metadata: Metadata = {
   // WhatsApp and Facebook need the full address of the share image
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  metadataBase: new URL(siteUrl),
   title: {
     template: '%s | Konza',
-    default: 'Konza - Sort it. Pay only when you use it.',
+    default: 'Konza: Invoice, CV, PDF and Photo Tools for Zambia',
   },
   description:
-    'Pay-per-use tools for Zambia. Sort it. Pay only when you use it.',
+    'Make invoices and CVs, join and shrink PDFs, and fix photos on your phone. Made for Zambia. No account, and your files stay on your device.',
   applicationName: 'Konza',
+  // './' is each page's own address
+  alternates: { canonical: './' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Konza',
+    locale: 'en_ZM',
+    url: './',
+  },
 };
 
 export const viewport: Viewport = { themeColor: '#fcfcfc' };

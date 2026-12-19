@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { ImageResize } from '@/tools/image-resize/image-resize';
 
-export const metadata: Metadata = { title: 'Image Resize' };
+export const metadata = toolMetadata('image-resize');
 
 export default function Page() {
-  return <ImageResize />;
+  return (
+    <>
+      <ImageResize />
+      <ToolGuide id="image-resize" />
+    </>
+  );
 }

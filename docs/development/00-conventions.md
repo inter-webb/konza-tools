@@ -6,7 +6,7 @@
 src/tools/<id>/
 ├── <id>.tsx            the screen
 └── <verb>-<thing>.ts   the work, as plain functions with no React
-src/app/(tools)/<id>/page.tsx    renders the screen, nothing else
+src/app/(tools)/<id>/page.tsx    renders the screen and its <ToolGuide>, nothing else
 src/__tests__/tools/             tests for both
 ```
 
@@ -17,7 +17,7 @@ The same `<id>` is the folder, the URL and the registry entry.
 1. Add it to `src/tools/registry.ts` with status `planned` or `building`.
 2. Write the work as plain functions, with tests.
 3. Write the screen inside `<ToolPage id="...">`. Copy `image-compress`.
-4. Add the page.
+4. Write its search title, steps and questions in `src/tools/guides.ts`. Add the page.
 5. Set its status to `ready` and update its row in [TOOLS.md](../TOOLS.md).
 
 ## Screens

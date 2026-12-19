@@ -90,4 +90,5 @@ Built first, in this order. None of these needs a server.
 - [x] A support contact: support@inter-webb.com
 - [x] Final icon
 - [x] Share image. Its source, with the command that draws it, is `docs/brand/share-image.html`
-- [ ] The live site's address in `NEXT_PUBLIC_SITE_URL`. Without it, shared links show no picture
+- [ ] The site live at the address in `frontend/web/src/lib/site.ts`
+- [ ] The site added to Google Search Console and Bing Webmaster Tools, with `/sitemap.xml`

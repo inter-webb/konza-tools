@@ -169,7 +169,8 @@ export function JobStage() {
           Paperwork, fixed on the spot.
         </h1>
         <p className="mt-3 text-gray-600 lg:text-lg">
-          Pick a job to see an example.{' '}
+          Invoices, CVs, PDFs and photos, for Zambia. Pick a job to see an
+          example.{' '}
           {paymentsOn()
             ? 'Many tools are free. Pay only for the rest.'
             : 'Free for now.'}

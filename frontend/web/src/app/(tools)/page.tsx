@@ -1,6 +1,8 @@
 import { JobStage } from '@/components/layout/job-stage';
 import { ToolFinder } from '@/components/layout/tool-finder';
+import { StructuredData } from '@/components/tools/structured-data';
 import { ToolCard } from '@/components/tools/tool-card';
+import { siteUrl } from '@/lib/site';
 import { categories, tools } from '@/tools/registry';
 
 const soon = tools.filter((tool) => tool.status !== 'ready');
@@ -8,6 +10,9 @@ const soon = tools.filter((tool) => tool.status !== 'ready');
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 pb-4 lg:pb-8">
+      <StructuredData
+        data={{ '@type': 'WebSite', name: 'Konza', url: siteUrl }}
+      />
       <JobStage />
 
       <section className="pt-14 lg:pt-20">

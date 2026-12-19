@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { PDFSplit } from '@/tools/pdf-split/pdf-split';
 
-export const metadata: Metadata = { title: 'PDF Split' };
+export const metadata = toolMetadata('pdf-split');
 
 export default function Page() {
-  return <PDFSplit />;
+  return (
+    <>
+      <PDFSplit />
+      <ToolGuide id="pdf-split" />
+    </>
+  );
 }

@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { BackgroundRemoval } from '@/tools/background-removal/background-removal';
 
-export const metadata: Metadata = { title: 'Background Removal' };
+export const metadata = toolMetadata('background-removal');
 
 export default function Page() {
-  return <BackgroundRemoval />;
+  return (
+    <>
+      <BackgroundRemoval />
+      <ToolGuide id="background-removal" />
+    </>
+  );
 }

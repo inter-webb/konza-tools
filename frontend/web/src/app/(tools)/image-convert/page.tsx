@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { ImageConvert } from '@/tools/image-convert/image-convert';
 
-export const metadata: Metadata = { title: 'Image Convert' };
+export const metadata = toolMetadata('image-convert');
 
 export default function Page() {
-  return <ImageConvert />;
+  return (
+    <>
+      <ImageConvert />
+      <ToolGuide id="image-convert" />
+    </>
+  );
 }

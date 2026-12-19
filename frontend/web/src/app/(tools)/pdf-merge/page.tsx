@@ -1,9 +1,14 @@
-import type { Metadata } from 'next';
-
+import { ToolGuide } from '@/components/tools/tool-guide';
+import { toolMetadata } from '@/tools/guides';
 import { PDFMerge } from '@/tools/pdf-merge/pdf-merge';
 
-export const metadata: Metadata = { title: 'PDF Merge' };
+export const metadata = toolMetadata('pdf-merge');
 
 export default function Page() {
-  return <PDFMerge />;
+  return (
+    <>
+      <PDFMerge />
+      <ToolGuide id="pdf-merge" />
+    </>
+  );
 }

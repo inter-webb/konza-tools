@@ -1,6 +1,8 @@
 {
   "name": "Konza",
   "short_name": "Konza",
+  "description": "Invoice, CV, PDF and photo tools for Zambia",
+  "start_url": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
